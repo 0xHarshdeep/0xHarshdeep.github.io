@@ -17,8 +17,10 @@ python3 -m http.server 8080
 - `https://0xharshdeep.github.io/` — GitHub Pages, built from `main` of
   `0xHarshdeep/0xHarshdeep.github.io` (this repo).
 - `https://harshdeep.me` — custom domain from Namecheap via GitHub Student Pack.
-  `CNAME` is committed; DNS records still need to be added in Namecheap
-  (Domain List → harshdeep.me → Manage → Advanced DNS):
+  Domain verified in GitHub profile Settings → Pages, `CNAME` committed, Pages
+  custom domain set, HTTPS enforced (cert approved); `www` 301s to the apex.
+
+  Active DNS (Namecheap BasicDNS):
 
   ```
   A     @      185.199.108.153
@@ -26,10 +28,8 @@ python3 -m http.server 8080
   A     @      185.199.110.153
   A     @      185.199.111.153
   CNAME www    0xharshdeep.github.io
+  TXT   _github-pages-challenge-0xHarshdeep  <verification token>
   ```
-
-  Remove any default Namecheap parking records and set nameservers to Namecheap
-  BasicDNS (`dns1.registrar-servers.com` / `dns2.registrar-servers.com`, already active).
 
 Deploy = commit + `git push origin main`; Pages rebuilds automatically.
 
