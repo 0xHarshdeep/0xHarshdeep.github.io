@@ -897,7 +897,7 @@ code {
   .t-date { padding-top: 0; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .nav-toggle { display: block; }
   .nav-cta { display: none; }
   .nav-links {
