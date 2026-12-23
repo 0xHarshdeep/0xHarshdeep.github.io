@@ -1,0 +1,28 @@
+/* Design tokens — one source of truth. Dark cinematic theme.
+   Five base UI tokens. Derive every surface, border and hover from these. */
+:root {
+  --ui-primary: #63d6ad;
+  --ui-accent: #ef8a68;
+  --ui-almost-black: #0b0e0d;
+  --ui-almost-white: #f0f2ec;
+  --ui-secondary-text: #9aa39a;
+
+  /* Derived surfaces (no new hex values) */
+  --surface-1: color-mix(in srgb, var(--ui-almost-black), var(--ui-almost-white) 4%);
+  --surface-2: color-mix(in srgb, var(--ui-almost-black), var(--ui-almost-white) 7.5%);
+  --surface-3: color-mix(in srgb, var(--ui-almost-black), var(--ui-almost-white) 11%);
+  --ink: var(--ui-almost-white);
+  --ink-soft: var(--ui-secondary-text);
+  --paper: var(--ui-almost-black);
+  --line: color-mix(in srgb, var(--ui-almost-white) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--ui-almost-white) 26%, transparent);
+  --primary-tint: color-mix(in srgb, var(--ui-primary) 12%, var(--ui-almost-black));
+  --accent-tint: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-almost-black));
+  --on-primary: var(--ui-almost-black);
+  --shadow-card: 0 28px 60px -34px color-mix(in srgb, #000 78%, transparent);
+
+  /* Motion curves (cinetic grammar: exponential, no linear) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+}
