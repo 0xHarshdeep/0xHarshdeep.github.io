@@ -12,20 +12,26 @@ python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-## Publish (GitHub Pages)
+## Live
 
-The repo is already initialized and committed on `main`. Push it and enable Pages:
+- `https://0xharshdeep.github.io/` — GitHub Pages, built from `main` of
+  `0xHarshdeep/0xHarshdeep.github.io` (this repo).
+- `https://harshdeep.me` — custom domain from Namecheap via GitHub Student Pack.
+  `CNAME` is committed; DNS records still need to be added in Namecheap
+  (Domain List → harshdeep.me → Manage → Advanced DNS):
 
-```bash
-cd ~/portfolio
-gh repo create portfolio --public --source=. --push
-gh api -X POST repos/0xHarshdeep/portfolio/pages -f source[branch]=main -f source[path]=/
-```
+  ```
+  A     @      185.199.108.153
+  A     @      185.199.109.153
+  A     @      185.199.110.153
+  A     @      185.199.111.153
+  CNAME www    0xharshdeep.github.io
+  ```
 
-Site: `https://0xharshdeep.github.io/portfolio/` (or `https://harshdeepsingh.me` once the
-Namecheap Student Pack `.me` domain is claimed and a `CNAME` file with `harshdeepsingh.me`
-is committed; DNS: `A @ 185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
-`185.199.111.153` + `CNAME www → 0xharshdeep.github.io`).
+  Remove any default Namecheap parking records and set nameservers to Namecheap
+  BasicDNS (`dns1.registrar-servers.com` / `dns2.registrar-servers.com`, already active).
+
+Deploy = commit + `git push origin main`; Pages rebuilds automatically.
 
 CI: `.github/workflows/checks.yml` runs `scripts/check.py` (local assets, anchors,
 resume paths, project ids, JS syntax), Gitleaks secret scan, and Semgrep SAST on every
