@@ -59,6 +59,9 @@ Every surface, border and tint is derived from the five tokens via `color-mix()`
 - Blog index at `/blog/`, individual posts at `/blog/<slug>/`, RSS at `/blog/feed.xml`.
 - Markdown source stays in `blog/posts/`; generated HTML is committed and checked
   by CI (`scripts/build_blog.py --check` + `scripts/check.py`).
+- `blog/blog.css` mirrors the portfolio's type stack, tokens and expo motion:
+  sticky nav, index rows with mono metadata, serif article headers, 72ch body
+  measure, code blocks, scrollable tables, pull-quote blocks and post footer nav.
 
 ## Forbidden patterns (checked)
 

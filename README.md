@@ -28,8 +28,16 @@ python3 -m http.server 8080
   A     @      185.199.110.153
   A     @      185.199.111.153
   CNAME www    0xharshdeep.github.io
-  TXT   _github-pages-challenge-0xHarshdeep  <verification token>
+  TXT   _github-pages-challenge-0xharshdeep  <verification token>
+
+  MX    @      mx.zoho.in (10), mx2.zoho.in (20), mx3.zoho.in (50)
+  TXT   @      v=spf1 include:zohomail.in ~all
+  TXT   zmail._domainkey  v=DKIM1; k=rsa; p=<Zoho public key>
+  TXT   _dmarc v=DMARC1; p=none; rua=mailto:harshdeep.singh@harshdeep.me
   ```
+
+  Email: `harshdeep@harshdeep.me` (Zoho Mail India, default mailbox address);
+  `harshdeep.singh@harshdeep.me` remains an alias on the same mailbox.
 
 Deploy = commit + `git push origin main`; Pages rebuilds automatically.
 
@@ -58,7 +66,8 @@ Live at `https://harshdeep.me/blog/`, feed at `https://harshdeep.me/blog/feed.xm
 
 - `index.html` — hero, dossier, stats rail, ticker, recruiter role-matcher + interactive triage demo, in-browser JD fit check, five projects, about, toolkit, timeline, resume rail, contact
 - `blog/posts/` — Markdown source for writeups; `blog/<slug>/index.html`, `blog/index.html`, `blog/feed.xml`, `sitemap.xml` are generated
-- `blog/blog.css` — editorial dark theme for the blog, consuming the same five tokens
+- `blog/blog.css` — editorial dark theme for the blog, consuming the same five tokens (nav, index rows, article body, code/tables, CTA, footer)
+- `favicon.svg` — monogram favicon using the same palette (referenced from portfolio + generated blog pages)
 - `scripts/build_blog.py` — zero-dependency markdown-to-static-blog generator (`--check` for CI freshness)
 - `scripts/check.py` — local asset/anchor checks across home + blog, resume/role-matcher checks, blog freshness, `node --check`
 - `design-system/tokens.css` — the five UI tokens (`--ui-primary`, `--ui-accent`, `--ui-almost-black`, `--ui-almost-white`, `--ui-secondary-text`); every surface/border derives from them

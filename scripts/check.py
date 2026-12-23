@@ -83,6 +83,12 @@ for post in sorted((ROOT / "blog" / "posts").glob("*.md")):
     if not (ROOT / "blog" / slug / "index.html").exists():
         errors.append(f"blog post not generated (run scripts/build_blog.py): {slug}")
 
+# Blog styles must cover the generated markup (guards against a truncated stylesheet).
+blog_css = (ROOT / "blog" / "blog.css").read_text(encoding="utf-8")
+for selector in (".blog-nav", ".blog-hero", ".post-row", ".post-body", ".table-wrap", ".post-nav", ".blog-cta", ".blog-footer"):
+    if selector not in blog_css:
+        errors.append(f"blog/blog.css missing required selector {selector}")
+
 # Generated blog + sitemap are up to date.
 blog_check = subprocess.run(
     [sys.executable, str(ROOT / "scripts" / "build_blog.py"), "--check"],
