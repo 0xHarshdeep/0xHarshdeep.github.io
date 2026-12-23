@@ -20,7 +20,9 @@ jobs:
       - name: Blog + sitemap
         run: python3 scripts/build_blog.py --check
       - name: Portfolio integrity checks
-        run: python3 scripts/check.py
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          python3 scripts/check.py
 
   secrets:
     runs-on: ubuntu-latest

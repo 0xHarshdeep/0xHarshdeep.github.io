@@ -41,7 +41,7 @@
       <p class="post-summary">The free .me domain from the GitHub Student Pack was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</p>
       <div class="post-meta">
         <time datetime="2026-12-23">Dec 23, 2026</time>
-        <span>4 min read</span>
+        <span>5 min read</span>
         <div class="tag-row"><span>GitHub Pages</span><span>DNS</span><span>Security</span><span>Building in public</span></div>
       </div>
     </header>
@@ -84,8 +84,22 @@ Value: &lt;one-time verification token&gt;</code></pre>
   --jq &#x27;{status,cname,https_enforced,cert:.https_certificate.state}&#x27;</code></pre>
 <pre><code class="language-json">{&quot;status&quot;:&quot;built&quot;,&quot;cname&quot;:&quot;harshdeep.me&quot;,&quot;https_enforced&quot;:true,&quot;cert&quot;:&quot;approved&quot;}</code></pre>
 <p>The fresh TLS certificate was issued automatically. One last wrinkle: for a few minutes after the mapping changed, <code>http://harshdeep.me</code> kept serving the old 2021 page from edge cache while <code>https://harshdeep.me</code> already served the new portfolio. Once that cached response aged out, HTTP started returning <code>301</code> to HTTPS like it should.</p>
+<h2>Locking the domain down</h2>
+<p>Getting the site live is half the job. The other half is making sure nobody else can serve on <code>harshdeep.me</code> or send mail as it:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Control</th><th style="text-align:left">State</th></tr></thead><tbody><tr><td style="text-align:left">GitHub Pages domain</td><td style="text-align:left"><code>protected_domain_state: verified</code>, <code>https_enforced: true</code></td></tr><tr><td style="text-align:left">CAA</td><td style="text-align:left"><code>0 issue &quot;letsencrypt.org&quot;</code> — only the CA GitHub Pages already uses</td></tr><tr><td style="text-align:left">SPF + DKIM</td><td style="text-align:left">Zoho Mail India (<code>include:zohomail.in</code>, <code>zmail._domainkey</code>)</td></tr><tr><td style="text-align:left">DMARC</td><td style="text-align:left"><code>v=DMARC1; p=quarantine; pct=100; rua=mailto:...</code></td></tr><tr><td style="text-align:left">Registrar</td><td style="text-align:left">Namecheap Domain Lock ON, WHOIS privacy ON, auto-renew ON</td></tr></tbody></table></div>
+<p>Two deliberate choices there. CAA is pinned to Let&#x27;s Encrypt because that is the CA GitHub Pages issues with today; adding a second <code>issue</code> entry would let another CA mint certificates for the domain, which is the opposite of the point. DMARC sits at <code>p=quarantine</code> rather than <code>p=reject</code> while the mailbox is new — one stray sender should be quarantined and reported to <code>rua</code>, not silently bounced. Once the reports look clean, move it to <code>reject</code>.</p>
+<p>DNSSEC is the one control I left off. It needs DS records at the registry and a working chain from Namecheap BasicDNS; the takeover risk was HTTPS/TLS issuance and stale Pages mappings, both of which are already covered. A half-configured DNSSEC chain breaks the whole domain, so it stays an optional step, not a checklist box.</p>
+<p>Verification:</p>
+<pre><code class="language-bash">dig +short CAA harshdeep.me @1.1.1.1
+# 0 issue &quot;letsencrypt.org&quot;
+
+dig +short TXT _dmarc.harshdeep.me @1.1.1.1
+# &quot;v=DMARC1; p=quarantine; pct=100; rua=mailto:harshdeep.singh@harshdeep.me&quot;
+
+gh api repos/0xHarshdeep/0xHarshdeep.github.io/pages \
+  --jq &#x27;{protected_domain_state,https_enforced}&#x27;</code></pre>
 <h2>What I&#x27;d check next time</h2>
-<ol><li><strong>Verify the domain before pointing DNS at it.</strong> The TXT challenge is quick, and it is the difference between &quot;my site is live&quot; and &quot;someone else&#x27;s site is live on my domain.&quot;</li><li><strong>Test all four combinations:</strong> <code>http://</code> and <code>https://</code>, apex and <code>www</code>. A cached HTTP response on port 80 can hide a correct HTTPS deployment for the cache TTL.</li><li><strong>Check the Pages API state, not just DNS.</strong> <code>cname</code> and <code>https_certificate.state</code> tell you what GitHub thinks is true.</li><li><strong>Keep the TXT record.</strong> Removing it can let the domain be claimed elsewhere if the Pages site is ever detached.</li><li><strong>Automate the boring checks.</strong> This repo now runs a small integrity script plus Gitleaks and Semgrep on every push, so broken links, missing resumes or leaked secrets fail before deploy.</li></ol>
+<ol><li><strong>Verify the domain before pointing DNS at it.</strong> The TXT challenge is quick, and it is the difference between &quot;my site is live&quot; and &quot;someone else&#x27;s site is live on my domain.&quot;</li><li><strong>Test all four combinations:</strong> <code>http://</code> and <code>https://</code>, apex and <code>www</code>. A cached HTTP response on port 80 can hide a correct HTTPS deployment for the cache TTL.</li><li><strong>Check the Pages API state, not just DNS.</strong> <code>cname</code> and <code>https_certificate.state</code> tell you what GitHub thinks is true.</li><li><strong>Keep the TXT record.</strong> Removing it can let the domain be claimed elsewhere if the Pages site is ever detached.</li><li><strong>Pin certificate issuance with CAA.</strong> A new domain with no CAA record lets any public CA issue for it; <code>0 issue &quot;&lt;your CA&gt;&quot;</code> closes that without touching the live site.</li><li><strong>Automate the boring checks.</strong> This repo now runs a small integrity script plus Gitleaks and Semgrep on every push, so broken links, missing resumes or leaked secrets fail before deploy. The integrity script also scans the resume PDFs, since the phone number had quietly stayed there after I removed it from the site.</li></ol>
 <p>The portfolio is live at <a href="https://harshdeep.me" target="_blank" rel="noopener">harshdeep.me</a>, and this blog is generated by a small dependency-free Python script from Markdown files. Feed is at <a href="/blog/feed.xml">/blog/feed.xml</a>.</p>
     </div>
   </article>

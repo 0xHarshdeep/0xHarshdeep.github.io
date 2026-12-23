@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -121,7 +122,12 @@ for slug in WORK_PAGES:
     if len(re.findall(r'<p class="project-limit"', text)) != 1:
         errors.append(f"work/{slug}/index.html should state its limit exactly once")
 
-# No public phone number in any text source (resumes may retain it in the PDFs).
+# No public phone number in any text source or resume PDF.
+pdftotext = shutil.which("pdftotext")
+if not pdftotext:
+    errors.append("pdftotext not found (install poppler-utils to scan resume PDFs)")
+
+
 for path in ROOT.rglob("*"):
     if not path.is_file() or ".git" in path.parts or "assets" in path.parts:
         continue
@@ -130,6 +136,11 @@ for path in ROOT.rglob("*"):
     text = path.read_text(encoding="utf-8", errors="ignore")
     if PHONE_LOCAL in re.sub(r"\D", "", text):
         errors.append(f"public phone number found in {path.relative_to(ROOT)}")
+if pdftotext:
+    for path in sorted((ROOT / "assets" / "resumes").glob("*.pdf")):
+        text = subprocess.run([pdftotext, str(path), "-"], capture_output=True, text=True).stdout
+        if PHONE_LOCAL in re.sub(r"\D", "", text) or "90414" in text or "95575" in text:
+            errors.append(f"public phone number found in {path.relative_to(ROOT)}")
 for page in pages:
     if not page.exists():
         continue

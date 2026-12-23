@@ -46,8 +46,8 @@ python3 -m http.server 8080
 
   Email: `harshdeep@harshdeep.me` (Zoho Mail India, default mailbox and public
   contact); `harshdeep.singh@harshdeep.me` remains an alias on the same mailbox.
-  The public phone number is removed from the site, structured data and scripts;
-  resume PDFs in `assets/resumes/` may still carry it.
+  The public phone number is removed from the site, structured data, scripts and
+  all 7 resume PDFs (`scripts/check.py` scans the resume PDFs too).
 
   Takeover hardening: Namecheap Domain Lock ON, WHOIS privacy ON, auto-renew ON;
   GitHub Pages custom domain verified with HTTPS enforced; CAA restricts issuance
@@ -67,7 +67,7 @@ python3 scripts/build_blog.py --check && python3 scripts/check.py
 `scripts/check.py` verifies local links/anchors on the home page, five case studies
 and generated blog; required sections and media; distinct screenshots per project;
 one limit statement per case study; sitemap coverage; absence of the public phone
-number in text sources; resume paths; blog freshness and `node --check script.js`.
+number in text sources and resume PDFs; resume paths; blog freshness and `node --check script.js`.
 
 ## Writing / blog
 
