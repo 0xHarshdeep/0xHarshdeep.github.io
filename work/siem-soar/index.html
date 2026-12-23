@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise SIEM, EDR &amp; SOAR lab · Harshdeep Singh</title>
+<meta name="description" content="Containerised Wazuh 4.8, Suricata, Sysmon and auditd lab with five ATT&amp;CK-mapped Sigma rules and a Python SOAR responder gated at severity 10+.">
+<meta property="og:title" content="Enterprise SIEM, EDR &amp; SOAR lab · Harshdeep Singh">
+<meta property="og:description" content="Containerised Wazuh 4.8, Suricata, Sysmon and auditd lab with five ATT&amp;CK-mapped Sigma rules and a Python SOAR responder gated at severity 10+.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/siem-soar/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/siem-soar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/siem-soar/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">02</span>
+      <span class="project-date">Sep 2026</span>
+      <span class="status-tag tag-lab">Lab</span>
+      <span class="status-tag">Wazuh 4.8</span>
+    </div>
+    <h1 class="case-title">Enterprise SIEM, EDR<br><em>&amp; automated SOAR lab.</em></h1>
+    <p class="case-lead">Wazuh 4.8, Suricata, Sysmon and auditd wired into one containerised lab, with Sigma rules mapped to ATT&amp;CK and a Python responder for high-severity alerts.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">wazuh · suricata · sysmon</span>
+    </div>
+    <img src="/assets/shots/siem-soar.jpg" alt="Enterprise SIEM dashboard showing MITRE ATT&amp;CK alerts and a SOAR containment log" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>5</b><span>Sigma rules mapped to ATT&amp;CK</span></div>
+    <div class="case-stat"><b>≥ 10</b><span>alert severity gate for SOAR</span></div>
+    <div class="case-stat"><b>1 h</b><span>per-source response cooldown</span></div>
+    <div class="case-stat"><b>2</b><span>Atomic Red Team tests validated</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>Endpoint process telemetry and network events sat in different tools, while high-severity detections waited for a human to copy an IP into a firewall rule. The lab tests a narrower loop: detect with endpoint and network context, then contain only the alerts that clear a severity and allowlist policy.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>A containerised security lab plus a small Python responder, kept in its own repo with configuration and report.</p>
+      <ul>
+        <li><strong>Telemetry:</strong> Wazuh 4.8 manager/dashboard, Suricata network rules, Sysmon process/network/LSASS events and auditd on Linux endpoints.</li>
+        <li><strong>Detection engineering:</strong> five Sigma-style rules mapped to ATT&amp;CK — T1059.001 (PowerShell), T1003.001 (LSASS access), T1071 (outbound C2), T1110 (brute force) and T1059.004 (Unix shell). Suricata watches TCP SYN bursts and cleartext Basic auth.</li>
+        <li><strong>SOAR responder:</strong> evaluates incoming alerts, triggers at severity ≥ 10, extracts the source IP, skips allowlisted/internal addresses, enforces a one-hour per-source cooldown, issues <code>iptables</code> or <code>netsh</code> drop rules, and appends a JSON audit record.</li>
+        <li><strong>Validation:</strong> Atomic Red Team T1003.001 and T1059.001 runs exercise the alert-to-response path; the responder logs are attached as evidence in the report.</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Telemetry</b><em>Sysmon · auditd · Suricata</em></li>
+        <li><span class="flow-step">02</span><b>Wazuh rules</b><em>5 Sigma-style detections</em></li>
+        <li><span class="flow-step">03</span><b>Severity ≥ 10?</b><em>extract source IP</em></li>
+        <li><span class="flow-step">04</span><b>Allowlist + cooldown</b><em>internal IPs skipped · 1 h</em></li>
+        <li><span class="flow-step">05</span><b>Firewall drop</b><em>iptables · netsh</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Audit trail</b><em>JSON log per action</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p>The dashboard shows MITRE ATT&amp;CK-tagged alerts alongside the SOAR responder log. Five detections cover credential dumping, encoded PowerShell, outbound C2, SSH brute force and Unix shell activity; the responder produced structured JSON records for each qualifying alert and the allowlist/cooldown prevented repeat actions.</p>
+      <ul>
+        <li>Severity gate: Level ≥ 10 triggers the responder; lower-severity alerts stay in the SIEM queue.</li>
+        <li>Internal / allowlisted addresses are skipped before any firewall call.</li>
+        <li>Every action is recorded with timestamp, action, target, reason, status and mode.</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> Lab environment validated in DRY_RUN on containerised hosts. The responder records <code>simulated_success</code> in its JSON audit trail rather than changing a production firewall.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/enterprise-siem-soar-lab" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/dfir-workbench/">Next: DFIR forensics workbench <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

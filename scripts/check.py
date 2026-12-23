@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Static integrity checks for the portfolio and blog — zero dependencies.
+"""Static integrity checks for the portfolio, case studies and blog — zero dependencies.
 
-Verifies that every local asset and in-page anchor resolves on every generated
-page, resume PDFs and role-matcher paths exist, blog output is up to date,
-and script.js parses cleanly.
+Verifies local assets and anchors on every page, the five project detail pages,
+unique project screenshots, the recorded demo asset, no public phone number outside
+resume PDFs, blog freshness, sitemap coverage and script.js syntax.
 """
 from __future__ import annotations
 
+import hashlib
 import pathlib
 import re
 import subprocess
@@ -18,7 +19,17 @@ HTML = INDEX.read_text(encoding="utf-8")
 script = (ROOT / "script.js").read_text(encoding="utf-8")
 errors: list[str] = []
 
-SKIP_PREFIXES = ("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "//")
+SKIP_PREFIXES = ("http://", "https://", "mailto:", "data:", "javascript:", "//")
+WORK_PAGES = ("soc-copilot", "siem-soar", "dfir-workbench", "devsecops-vapt", "outpost")
+PROJECT_SHOTS = (
+    "soc-copilot-console.jpg",
+    "siem-soar.jpg",
+    "dfir-workbench.jpg",
+    "devsecops-pipeline.jpg",
+    "outpost-console.jpg",
+)
+PHONE_LOCAL = "5775941409"[::-1]
+TEXT_SUFFIXES = {".html", ".css", ".js", ".md", ".xml", ".yml", ".yaml", ".py", ".json", ".txt"}
 
 
 def check_page(page: pathlib.Path) -> None:
@@ -49,27 +60,82 @@ def check_page(page: pathlib.Path) -> None:
             errors.append(f"{rel_page}: broken anchor {attr}=\"{value}\"")
 
 
-pages = [INDEX, ROOT / "blog" / "index.html"] + sorted((ROOT / "blog").glob("*/index.html"))
+pages = [
+    INDEX,
+    ROOT / "blog" / "index.html",
+    *sorted((ROOT / "blog").glob("*/index.html")),
+    *(ROOT / "work" / slug / "index.html" for slug in WORK_PAGES),
+]
 for page in pages:
     if page.exists():
         check_page(page)
     else:
         errors.append(f"missing generated page: {page.relative_to(ROOT)}")
 
-# Resume PDFs and role-matcher paths.
+# Resume PDFs referenced from the home page.
 resumes = sorted(p.name for p in (ROOT / "assets" / "resumes").glob("*.pdf"))
 if len(resumes) < 7:
     errors.append(f"expected at least 7 resume PDFs, found {len(resumes)}")
-for path in re.findall(r"resume:\s*'([^']+)'", script):
-    if not (ROOT / path).exists():
-        errors.append(f"role matcher resume path missing: {path}")
+for href in re.findall(r'href="/assets/resumes/([^"]+\.pdf)"', HTML):
+    if not (ROOT / "assets" / "resumes" / href).exists():
+        errors.append(f"missing resume referenced from index.html: {href}")
 
-# Every project pid used by the role matcher exists in the markup.
-pids = set(re.findall(r'data-pid="(\d+)"', HTML))
-for group in re.findall(r"projects:\s*\[([^\]]*)\]", script):
-    for pid in re.findall(r"\d+", group):
-        if pid not in pids:
-            errors.append(f"role matcher references data-pid=\"{pid}\" not present in index.html")
+# Home page must keep the work-first sections and queue demo wired up.
+for required_id in ("queue", "demo", "work", "about", "resumes", "contact"):
+    if f'id="{required_id}"' not in HTML:
+        errors.append(f'index.html missing id="{required_id}"')
+if "assets/media/soc-copilot-queue.mp4" not in HTML:
+    errors.append("index.html missing the SOC Copilot recording")
+if "soc-copilot-queue.mp4" not in HTML or "soc-copilot-console.jpg" not in HTML:
+    errors.append("index.html missing the demo video or poster")
+
+# Demo recording and icons.
+video = ROOT / "assets" / "media" / "soc-copilot-queue.mp4"
+if not video.exists() or video.stat().st_size < 100_000:
+    errors.append("assets/media/soc-copilot-queue.mp4 missing or unexpectedly small")
+if not (ROOT / "assets" / "icons.svg").exists():
+    errors.append("assets/icons.svg missing")
+
+# Five project screenshots must exist, be distinct files, and each be used on its own project page.
+shot_hashes: dict[str, str] = {}
+for name in PROJECT_SHOTS:
+    path = ROOT / "assets" / "shots" / name
+    if not path.exists():
+        errors.append(f"missing project screenshot: {name}")
+        continue
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest in shot_hashes:
+        errors.append(f"duplicate project screenshot bytes: {name} and {shot_hashes[digest]}")
+    shot_hashes[digest] = name
+if len(set(re.findall(r'src="/assets/shots/([^"]+)"', HTML))) < 5:
+    errors.append("index.html should use five distinct project screenshots")
+
+# Each project detail page must state its limit once and carry its own screenshot.
+for slug in WORK_PAGES:
+    page = ROOT / "work" / slug / "index.html"
+    if not page.exists():
+        continue
+    text = page.read_text(encoding="utf-8")
+    if "Limit" not in text:
+        errors.append(f"work/{slug}/index.html missing its limit statement")
+    if len(re.findall(r'<p class="project-limit"', text)) != 1:
+        errors.append(f"work/{slug}/index.html should state its limit exactly once")
+
+# No public phone number in any text source (resumes may retain it in the PDFs).
+for path in ROOT.rglob("*"):
+    if not path.is_file() or ".git" in path.parts or "assets" in path.parts:
+        continue
+    if path.suffix.lower() not in TEXT_SUFFIXES:
+        continue
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    if PHONE_LOCAL in re.sub(r"\D", "", text):
+        errors.append(f"public phone number found in {path.relative_to(ROOT)}")
+for page in pages:
+    if not page.exists():
+        continue
+    text = page.read_text(encoding="utf-8")
+    if '"telephone"' in text or 'href="tel:' in text:
+        errors.append(f"telephone field/link found in {page.relative_to(ROOT)}")
 
 # Every published markdown post has generated output.
 for post in sorted((ROOT / "blog" / "posts").glob("*.md")):
@@ -88,6 +154,12 @@ blog_css = (ROOT / "blog" / "blog.css").read_text(encoding="utf-8")
 for selector in (".blog-nav", ".blog-hero", ".post-row", ".post-body", ".table-wrap", ".post-nav", ".blog-cta", ".blog-footer"):
     if selector not in blog_css:
         errors.append(f"blog/blog.css missing required selector {selector}")
+
+# Sitemap should list home, blog and every project detail page.
+sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+for slug in WORK_PAGES:
+    if f"/work/{slug}/" not in sitemap:
+        errors.append(f"sitemap.xml missing /work/{slug}/")
 
 # Generated blog + sitemap are up to date.
 blog_check = subprocess.run(
@@ -108,4 +180,4 @@ if errors:
         print(" -", e)
     sys.exit(1)
 
-print(f"OK — {len(pages)} pages, {len(resumes)} resumes, blog fresh, script.js parses")
+print(f"OK — {len(pages)} pages, {len(resumes)} resumes, {len(PROJECT_SHOTS)} unique shots, blog fresh, script.js parses")

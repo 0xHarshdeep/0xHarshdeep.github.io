@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevSecOps CI/CD pipeline &amp; VAPT · Harshdeep Singh</title>
+<meta name="description" content="Five-gate GitHub Actions security pipeline — Gitleaks, Semgrep, Trivy, OWASP ZAP and a Python CVSS policy engine — plus SQL injection, secret and base-image fixes.">
+<meta property="og:title" content="DevSecOps CI/CD pipeline &amp; VAPT · Harshdeep Singh">
+<meta property="og:description" content="Five-gate GitHub Actions security pipeline — Gitleaks, Semgrep, Trivy, OWASP ZAP and a Python CVSS policy engine — plus SQL injection, secret and base-image fixes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/devsecops-vapt/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/devsecops-pipeline.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/devsecops-vapt/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">04</span>
+      <span class="project-date">Sep 2026</span>
+      <span class="status-tag tag-lab">Lab</span>
+      <span class="status-tag">GitHub Actions</span>
+    </div>
+    <h1 class="case-title">DevSecOps CI/CD<br><em>pipeline &amp; VAPT.</em></h1>
+    <p class="case-lead">Five GitHub Actions security gates wrap a small vulnerability assessment: Gitleaks, Semgrep, Trivy, OWASP ZAP and a Python policy engine that fails the build at CVSS ≥ 7.0.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">github actions · five security gates</span>
+    </div>
+    <img src="/assets/shots/devsecops-pipeline.jpg" alt="DevSecOps CI/CD pipeline dashboard with scan gates and policy findings" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>5</b><span>CI security gates</span></div>
+    <div class="case-stat"><b>7.0</b><span>CVSS fail threshold</span></div>
+    <div class="case-stat"><b>3</b><span>seeded issues found</span></div>
+    <div class="case-stat"><b>2</b><span>high-severity build failures</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>Periodic penetration tests leave long windows of exposure between assessments. The lab tests whether secrets, static analysis, dependency/container scanning and dynamic testing can run on every push, while only High and Critical findings block a build.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>A local containerised demo app plus a five-job GitHub Actions workflow that produces machine-readable scan artifacts for a policy gate.</p>
+      <ul>
+        <li><strong>secret-scan:</strong> Gitleaks with redacted output catches committed credentials before merge.</li>
+        <li><strong>sast-scan:</strong> Semgrep with <code>p/owasp-top-ten</code> and <code>p/ci</code> rulesets; SARIF/JSON artifacts feed the policy engine.</li>
+        <li><strong>container-scan:</strong> builds the Docker image and runs Trivy against OS packages and dependencies.</li>
+        <li><strong>dast-scan:</strong> boots the containerised service on port 5000 and runs OWASP ZAP baseline against its API endpoints.</li>
+        <li><strong>security-gate:</strong> <code>scripts/triage_engine.py</code> normalises JSON from all tools, computes CVSS v3.1 scores, fails the build at ≥ 7.0, and writes a Markdown audit report mapped to OWASP Top 10, NIST 800-53 (RA-5, SI-2) and PCI-DSS v4.0 (6.3).</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Commit / PR</b><em>Gitleaks secret scan</em></li>
+        <li><span class="flow-step">02</span><b>SAST</b><em>Semgrep OWASP + CI</em></li>
+        <li><span class="flow-step">03</span><b>Container SCA</b><em>Trivy image + deps</em></li>
+        <li><span class="flow-step">04</span><b>DAST</b><em>OWASP ZAP baseline :5000</em></li>
+        <li><span class="flow-step">05</span><b>Policy engine</b><em>CVSS ≥ 7.0 → fail</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Audit report</b><em>JSON + Markdown mapping</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p>The seeded demo app produced three findings: <strong>SQL injection at CVSS 8.5</strong> (Semgrep), a <strong>hardcoded JWT secret at 7.8</strong> (Gitleaks) and a <strong>medium 5.3 zlib CVE-2023-45853</strong> (Trivy). The policy engine failed the build on the two High findings and let the Medium through as a warning. Remediation replaced string-formatted SQL with parameterised <code>?</code> placeholders, moved the JWT secret to an environment variable with a startup check, and upgraded the base image from <code>python:3.9-slim</code> to <code>python:3.11-slim-bookworm</code>.</p>
+      <ul>
+        <li>Build failed with 2 High findings above the 7.0 CVSS threshold.</li>
+        <li>SQL injection reproduced, then fixed with prepared statement parameters.</li>
+        <li>Secret removed from source; JWT secret loaded from the environment at boot.</li>
+        <li>CVE-2023-45853 cleared by upgrading the base image to python:3.11-slim-bookworm.</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> Local Dockerised demo app; the scans ran against that example service, not a production fleet or an external target.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/devsecops-vapt-pipeline" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/outpost/">Next: Outpost operations platform <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

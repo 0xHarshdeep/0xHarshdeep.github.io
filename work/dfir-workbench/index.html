@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ransomware &amp; memory forensics workbench · Harshdeep Singh</title>
+<meta name="description" content="DFIR case study: WinPmem and Volatility 3 analysis of a simulated Cobalt Strike intrusion on WS-FIN-04, with YARA, IOC enrichment and a NIST SP 800-61r2 report.">
+<meta property="og:title" content="Ransomware &amp; memory forensics workbench · Harshdeep Singh">
+<meta property="og:description" content="DFIR case study: WinPmem and Volatility 3 analysis of a simulated Cobalt Strike intrusion on WS-FIN-04, with YARA, IOC enrichment and a NIST SP 800-61r2 report.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/dfir-workbench/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/dfir-workbench.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/dfir-workbench/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">03</span>
+      <span class="project-date">Sep 2026</span>
+      <span class="status-tag tag-lab">Lab</span>
+      <span class="status-tag">Volatility 3</span>
+    </div>
+    <h1 class="case-title">Ransomware &amp; memory<br><em>forensics workbench.</em></h1>
+    <p class="case-lead">A simulated spear-phishing → Cobalt Strike intrusion on finance workstation WS-FIN-04, handled from WinPmem acquisition to a NIST SP 800-61r2 report.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">dfir · investigation timeline</span>
+    </div>
+    <img src="/assets/shots/dfir-workbench.jpg" alt="DFIR investigation workbench showing memory injection analysis and IOC timeline" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>PID 4012</b><span>hidden PowerShell process</span></div>
+    <div class="case-stat"><b>:4444</b><span>outbound C2 port from netscan</span></div>
+    <div class="case-stat"><b>92–100</b><span>IOC risk scores (0–100)</span></div>
+    <div class="case-stat"><b>SHA-256</b><span>evidence chain of custody</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>A memory-resident intrusion leaves little on disk. The workbench starts from volatile memory and triage artefacts, preserves evidence hashes, and builds a timeline that ties process injection to an external C2 socket and a prioritised set of IOCs.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>An end-to-end incident-response case package: acquisition notes, memory and disk analysis, custom detections, IOC extraction, enrichment and a formal report.</p>
+      <ul>
+        <li><strong>Acquisition:</strong> WinPmem physical memory capture and KAPE triage artefacts from WS-FIN-04, with SHA-256 hashes recorded for chain of custody.</li>
+        <li><strong>Volatility 3:</strong> <code>windows.pslist</code> / <code>psscan</code> identified hidden PID 4012 under an illegitimate parent; <code>windows.malfind</code> exposed unbacked RWX pages with an MZ header; <code>windows.netscan</code> mapped PID 4012 to <code>45.33.32.156:4444</code>.</li>
+        <li><strong>YARA:</strong> custom rules for Cobalt Strike Beacon in memory (watermark strings, XOR loops, reflective stager) and PowerShell web-cradle behaviour (hidden window, <code>Net.WebClient.DownloadString</code>, Base64 payload).</li>
+        <li><strong>IOC extraction &amp; enrichment:</strong> Python regex extractor for IPv4, SHA-256, MD5, FQDNs and registry Run keys; enricher scores 0–100 and maps indicators to MITRE ATT&amp;CK techniques.</li>
+        <li><strong>Reporting:</strong> NIST SP 800-61r2 incident report covering detection, containment, eradication/recovery, lessons learned and a WDAC hardening recommendation.</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Acquire</b><em>WinPmem · KAPE · SHA-256</em></li>
+        <li><span class="flow-step">02</span><b>Memory triage</b><em>pslist · malfind · netscan</em></li>
+        <li><span class="flow-step">03</span><b>YARA</b><em>beacon + web-cradle rules</em></li>
+        <li><span class="flow-step">04</span><b>IOC extraction</b><em>IPs · hashes · domains · Run keys</em></li>
+        <li><span class="flow-step">05</span><b>Enrichment</b><em>0–100 risk · ATT&amp;CK map</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Report</b><em>NIST SP 800-61r2 · custody</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p>Volatility 3 linked hidden PID 4012 to an RWX, unbacked memory region and an established C2 socket on port 4444. IOC enrichment scored the C2 IP <strong>92/100</strong>, the Cobalt Strike DLL hash <strong>100/100</strong> and the phishing staging domain <strong>95/100</strong>, mapping them to T1071.001, T1055 and T1566.002. The case wraps with a chronological timeline, custody hashes and a post-incident hardening plan.</p>
+      <ul>
+        <li>45.33.32.156:4444 mapped to PID 4012 via netscan and extracted as a high-confidence IOC.</li>
+        <li>Cobalt Strike Beacon DLL hash (SHA-256) scored 100/100 and mapped to T1055 process injection.</li>
+        <li>darknet-c2-update.xyz scored 95/100 and mapped to T1566.002 spear-phishing link.</li>
+        <li>NIST SP 800-61r2 phases documented, including WDAC application-whitelisting recommendation.</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> Single simulated case with a supplied memory image and artefact set. Enrichment scores come from static offline reputation data, not live VirusTotal or AbuseIPDB lookups.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/dfir-forensics-workbench" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/devsecops-vapt/">Next: DevSecOps CI/CD &amp; VAPT <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

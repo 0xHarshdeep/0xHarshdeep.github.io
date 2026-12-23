@@ -403,12 +403,24 @@ def render_feed(posts: list[dict]) -> str:
 """
 
 
+WORK_PAGES = (
+    "soc-copilot",
+    "siem-soar",
+    "dfir-workbench",
+    "devsecops-vapt",
+    "outpost",
+)
+SITE_REVISED = "2026-12-23"
+
+
 def render_sitemap(posts: list[dict]) -> str:
+    latest_post = max((p["date_iso"] for p in posts), default=SITE_REVISED)
     urls = [
-        (f"{SITE_URL}/", dt.date.today().isoformat()),
-        (f"{SITE_URL}/blog/", posts[0]["date_iso"] if posts else dt.date.today().isoformat()),
+        (f"{SITE_URL}/", SITE_REVISED),
+        (f"{SITE_URL}/blog/", latest_post),
     ]
     urls += [(f"{SITE_URL}/blog/{p['slug']}/", p["date_iso"]) for p in posts]
+    urls += [(f"{SITE_URL}/work/{slug}/", SITE_REVISED) for slug in WORK_PAGES]
     body = "\n".join(
         f"  <url>\n    <loc>{esc(url)}</loc>\n    <lastmod>{mod}</lastmod>\n  </url>"
         for url, mod in urls

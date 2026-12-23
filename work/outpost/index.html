@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outpost — operations &amp; payout platform · Harshdeep Singh</title>
+<meta name="description" content="Operations, analytics and reporting layer of Outpost: a 20-page TypeScript / PostgreSQL admin console for a payout platform across UPI, PayPal, GCash and USDT.">
+<meta property="og:title" content="Outpost — operations &amp; payout platform · Harshdeep Singh">
+<meta property="og:description" content="Operations, analytics and reporting layer of Outpost: a 20-page TypeScript / PostgreSQL admin console for a payout platform across UPI, PayPal, GCash and USDT.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/outpost/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/outpost-console.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/outpost/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">05</span>
+      <span class="project-date">May – Dec 2026</span>
+      <span class="status-tag tag-team">Team</span>
+      <span class="status-tag">TypeScript · PostgreSQL</span>
+    </div>
+    <h1 class="case-title">Outpost — operations<br><em>&amp; payout platform.</em></h1>
+    <p class="case-lead">Operations, analytics and reporting layer of a 20-page TypeScript / PostgreSQL admin console for a payout platform covering UPI, PayPal, GCash and USDT.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">outpost admin · bulk check tool</span>
+    </div>
+    <img src="/assets/shots/outpost-console.jpg" alt="Outpost admin dashboard showing the Reddit bulk-check tool and operations sidebar" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>20</b><span>admin console pages</span></div>
+    <div class="case-stat"><b>4</b><span>payout rails supported</span></div>
+    <div class="case-stat"><b>51 KB</b><span>operator guide</span></div>
+    <div class="case-stat"><b>SQL</b><span>percentile analytics</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>Payout operations need one place to see queue state across several payment rails, check volumes and turnaround, and export records for reconciliation. Operators also need documentation that matches the console they actually use.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>I worked in a team monorepo on the operations, analytics and reporting layer of a 20-page TypeScript / PostgreSQL admin console.</p>
+      <ul>
+        <li><strong>Payout operations:</strong> admin views for payout queues across UPI, PayPal, GCash and USDT.</li>
+        <li><strong>Analytics:</strong> SQL percentile queries for volume and turnaround reporting.</li>
+        <li><strong>Reporting &amp; exports:</strong> CSV exports for offline audits and operator hand-offs.</li>
+        <li><strong>Documentation:</strong> a 51 KB operator guide covering the console workflows.</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Payout queue</b><em>UPI · PayPal · GCash · USDT</em></li>
+        <li><span class="flow-step">02</span><b>Ops views</b><em>status · filters · operator actions</em></li>
+        <li><span class="flow-step">03</span><b>Analytics</b><em>SQL percentile queries</em></li>
+        <li><span class="flow-step">04</span><b>Reporting</b><em>CSV exports · audit checks</em></li>
+        <li><span class="flow-step">05</span><b>Operator guide</b><em>51 KB documentation</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Admin console</b><em>20-page TypeScript / PostgreSQL app</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p>The admin console supported payout operations across four rails, with SQL percentile analytics, CSV exports and a 51 KB operator guide. The dashboard screenshot above shows the admin shell and one of its internal operations tools.</p>
+      <ul>
+        <li>20-page admin console built with TypeScript and PostgreSQL.</li>
+        <li>Payout queues for UPI, PayPal, GCash and USDT.</li>
+        <li>CSV exports and SQL percentile reporting for operations review.</li>
+        <li>No public repository — this was a team codebase.</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> Team monorepo; my scope was the operations, analytics and reporting layer, not the full platform or its UI kit.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <p class="mono-label" style="margin:0">No public repository — team codebase</p>
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/soc-copilot/">Next: SOC Copilot <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

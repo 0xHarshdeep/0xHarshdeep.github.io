@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC Copilot — LLM-assisted alert triage · Harshdeep Singh</title>
+<meta name="description" content="SOC Copilot case study: gradient-boosted routing, retrieval over 44 ATT&amp;CK / Sigma / NIST chunks, an approval-gated agent, 0.94 F1 on synthetic data and 12/12 injection payloads flagged.">
+<meta property="og:title" content="SOC Copilot — LLM-assisted alert triage · Harshdeep Singh">
+<meta property="og:description" content="SOC Copilot case study: gradient-boosted routing, retrieval over 44 ATT&amp;CK / Sigma / NIST chunks, an approval-gated agent, 0.94 F1 on synthetic data and 12/12 injection payloads flagged.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/soc-copilot/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/soc-copilot-console.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/soc-copilot/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">01</span>
+      <span class="project-date">Dec 2026</span>
+      <span class="status-tag tag-shipped">Shipped</span>
+      <span class="status-tag">Python stdlib</span>
+    </div>
+    <h1 class="case-title">SOC Copilot —<br><em>triage, with a human gate.</em></h1>
+    <p class="case-lead">A synthetic SOC queue where a gradient-boosted router, retrieval over 44 ATT&CK / Sigma / NIST chunks and a tool-using agent triage 620 alerts — and every state-changing action waits for a human.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">triage console · captured frame 00:09</span>
+    </div>
+    <img src="/assets/shots/soc-copilot-console.jpg" alt="SOC Copilot triage console showing the SSH brute-force alert, router evidence and human approval gate" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>0.94 F1</b><span>synthetic data · 93-alert held-out split</span></div>
+    <div class="case-stat"><b>1.6 ms</b><span>mean router latency per alert</span></div>
+    <div class="case-stat"><b>12 / 12</b><span>injection payloads flagged · 0 bypasses</span></div>
+    <div class="case-stat"><b>38</b><span>tests gating the pipeline</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>SOC queues are mostly easy calls mixed with a few alerts that need evidence, escalation or containment. Sending every alert through an expensive model is wasteful; automating state changes from raw log text is worse.</p>
+      <p>The project asks a narrower question: can a router short-circuit the routine alerts, retrieve grounded evidence for the ones that remain, and keep every mutating tool behind an explicit approval step?</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>A Python stdlib pipeline with a synthetic corpus of 620 Wazuh / Suricata-shaped alerts (300 attack, 320 benign) and a 93-alert held-out split.</p>
+      <ul>
+        <li><strong>Router:</strong> gradient-boosted baseline over 41 numeric features, with an explicit guard path and an optional LLM middle path. The recorded run had no LLM key configured, so the middle path was not exercised.</li>
+        <li><strong>Retrieval:</strong> hybrid search over 44 chunks from ATT&amp;CK, Sigma and NIST 800-61 material; evaluated with full-text and harsher message-only queries (message-only recall@5 0.843).</li>
+        <li><strong>Investigation agent:</strong> read-only tools (<code>lookup_asset</code>, <code>search_history</code>, <code>check_blocklist</code>, <code>retrieve_runbook</code>) plus mutating calls (<code>propose_block</code>, <code>close_alert</code>) that return <code>awaiting-approval</code> until a human approves.</li>
+        <li><strong>Injection guard:</strong> normalises untrusted log and ticket text; flags 12 payload classes including instruction overrides, role markers, verdict nudges, Unicode tags, zero-width characters, base64 blobs, nested JSON and tool-call instructions; redacts the text and routes to guard.</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Logs</b><em>Wazuh · Suricata</em></li>
+        <li><span class="flow-step">02</span><b>Normalize</b><em>41 features · injection scan</em></li>
+        <li><span class="flow-step">03</span><b>Router</b><em>ML · RAG · guard</em></li>
+        <li><span class="flow-step">04</span><b>Retrieval</b><em>44 ATT&amp;CK / Sigma chunks</em></li>
+        <li><span class="flow-step">05</span><b>Agent</b><em>read-only until approval</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Approval gate</b><em>human approves → block + close</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p>On the 93-alert held-out split of the synthetic corpus, the ML baseline scored <strong>0.94 F1</strong> (0.90 precision, 0.98 recall) and the router averaged <strong>1.58 ms per alert</strong> with no model calls. Routing reached 0.8824 precision, 1.0 recall and 0.9375 F1 for true positives, with 1.0 technique accuracy across 45 attack alerts.</p>
+      <p>The injection suite flagged <strong>12 of 12</strong> payloads with zero bypasses; the benign control still resolved to false positive. The 26-second recording shows three held-out alerts through the real <code>Router</code> + <code>investigate()</code> path: SSH brute force with an approval gate, a benign backup alert short-circuited below threshold, and an injected SCCM alert redacted and locked on the guard route.</p>
+      <ul>
+        <li>0.9362 test F1 · 0.8980 precision · 0.9778 recall on 93 held-out alerts.</li>
+        <li>Routing: true-positive precision 0.8824, recall 1.0000, F1 0.9375; mean latency 1.58 ms; $0.0000 per 1,000 alerts with no LLM key.</li>
+        <li>Retrieval: recall@5 0.8433 in message-only mode; full-query mode saturates at 1.0.</li>
+        <li>38 unit/integration tests pass (schema, technique allowlist, evidence grounding, injection).</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> All numbers come from a 620-alert synthetic corpus and its 93-alert held-out split, not a live SOC feed. The optional LLM middle route was disabled in the recorded run because no key was configured. The recording replays held-out alert records through the real Router + investigate() code path.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/soc-copilot" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+        <a class="text-link" href="/#demo">Watch the 26 s recording <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/siem-soar/">Next: Enterprise SIEM / SOAR lab <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
