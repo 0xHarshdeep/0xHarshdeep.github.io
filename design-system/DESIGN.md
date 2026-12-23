@@ -54,6 +54,12 @@ Every surface, border and tint is derived from the five tokens via `color-mix()`
   percentage, matched/missing signal chips, matching projects and the right resume
   download — all client-side, no upload, no model call. Includes two sample JDs.
 
+## Writing
+
+- Blog index at `/blog/`, individual posts at `/blog/<slug>/`, RSS at `/blog/feed.xml`.
+- Markdown source stays in `blog/posts/`; generated HTML is committed and checked
+  by CI (`scripts/build_blog.py --check` + `scripts/check.py`).
+
 ## Forbidden patterns (checked)
 
 No glow blobs, no vignette, no emoji, no status eyebrow pills, no stock gradients

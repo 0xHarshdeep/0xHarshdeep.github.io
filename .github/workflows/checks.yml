@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Blog + sitemap
+        run: python3 scripts/build_blog.py --check
       - name: Portfolio integrity checks
         run: python3 scripts/check.py
 

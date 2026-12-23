@@ -1,0 +1,2 @@
+/* Post body aligns with the article header; text itself stays at 72ch. */
+.post-body { max-width: 1120px; }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Harshdeep Singh — Writing</title>
+    <link>https://harshdeep.me/blog/</link>
+    <description>Security engineering, detection &amp; operations — notes and writeups.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>I gave my portfolio its own domain — and hit a stale GitHub Pages takeover</title>
+      <link>https://harshdeep.me/blog/harshdeep-me-domain-takeover/</link>
+      <guid isPermaLink="true">https://harshdeep.me/blog/harshdeep-me-domain-takeover/</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The free .me domain from the GitHub Student Pack was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,111 @@
+---
+title: I gave my portfolio its own domain — and hit a stale GitHub Pages takeover
+summary: The free .me domain from the GitHub Student Pack was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.
+date: 2026-12-23
+tags: GitHub Pages, DNS, Security, Building in public
+---
+
+I moved my portfolio to `https://harshdeep.me` this week. The site itself is still plain HTML, CSS and JavaScript with no build step and no trackers. The interesting part was everything around it: claiming a free `.me` domain through the GitHub Student Developer Pack, pointing it at GitHub Pages, and finding out that a completely different portfolio was already being served on my new domain.
+
+This is the full sequence, including the failure.
+
+## The setup
+
+- Portfolio repo: static files on `main`, deployed by GitHub Pages.
+- Domain: `harshdeep.me`, registered through Namecheap's education flow from the Student Pack.
+- DNS: four `A` records on the apex and a `CNAME` for `www`.
+- TLS: Let's Encrypt certificate issued by GitHub Pages.
+
+The Namecheap flow created a `0xHarshdeep.github.io` repository and committed a `CNAME` file for `harshdeep.me` before I had even touched DNS. That part was convenient. The rest was a lesson in how long a custom-domain mapping can outlive its owner.
+
+## DNS records
+
+In Namecheap → Domain List → `harshdeep.me` → Manage → Advanced DNS, I added:
+
+| Type | Host | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `0xharshdeep.github.io` |
+
+The first draft of the `www` record pointed at `harshdeep.me` instead of `0xharshdeep.github.io`, which is a subtle way to make GitHub Pages unhappy. The values above are the corrected set. TTL 30 minutes or Automatic is fine.
+
+## The new domain served an old portfolio
+
+Once the `A` records propagated, I fetched the apex over HTTP and got back a 2021 portfolio:
+
+> Harshdeep's Portfolio — Product Designer & Creative Developer
+
+Last-Modified: November 2021. Different design, different copy, same domain.
+
+Over HTTPS the certificate didn't exist yet, and the GitHub Pages API still reported `"cname": null`. I tried to set the custom domain through the API:
+
+```bash
+gh api -X PUT repos/0xHarshdeep/0xHarshdeep.github.io/pages \
+  -f cname=harshdeep.me
+```
+
+It refused:
+
+```text
+Invalid cname: The custom domain `harshdeep.me` is already taken.
+If you are the owner of this domain, check out verifying your custom domain.
+```
+
+The domain had been registered before. It expired, Namecheap re-registered it fresh today, but GitHub Pages still had the old custom-domain mapping sitting on someone else's old site. DNS pointing at GitHub Pages is not enough: GitHub routes requests by the `Host` header, and an old mapping can keep answering for as long as it exists.
+
+## The fix: prove ownership with a TXT record
+
+GitHub's domain verification does not touch DNS routing first — it asks you to prove control of the domain, then releases the mapping from the other account.
+
+In GitHub: **profile Settings → Pages → Add a domain**, enter `harshdeep.me`. GitHub displays a TXT challenge like this:
+
+```text
+Host:  _github-pages-challenge-<username>
+Value: <one-time verification token>
+```
+
+In my case:
+
+| Type | Host | Value |
+|---|---|---|
+| TXT | `_github-pages-challenge-0xHarshdeep` | `<verification token>` |
+
+After the TXT record resolved, I clicked **Verify** on that GitHub page. GitHub confirmed:
+
+```text
+Successfully verified harshdeep.me
+```
+
+That immediately released the stale mapping. Then the same Pages API call that had failed before worked, and HTTPS was enforced at the same time:
+
+```bash
+gh api -X PUT repos/0xHarshdeep/0xHarshdeep.github.io/pages \
+  -F cname=harshdeep.me \
+  -F https_enforced=true
+```
+
+Checking the Page state:
+
+```bash
+gh api repos/0xHarshdeep/0xHarshdeep.github.io/pages \
+  --jq '{status,cname,https_enforced,cert:.https_certificate.state}'
+```
+
+```json
+{"status":"built","cname":"harshdeep.me","https_enforced":true,"cert":"approved"}
+```
+
+The fresh TLS certificate was issued automatically. One last wrinkle: for a few minutes after the mapping changed, `http://harshdeep.me` kept serving the old 2021 page from edge cache while `https://harshdeep.me` already served the new portfolio. Once that cached response aged out, HTTP started returning `301` to HTTPS like it should.
+
+## What I'd check next time
+
+1. **Verify the domain before pointing DNS at it.** The TXT challenge is quick, and it is the difference between "my site is live" and "someone else's site is live on my domain."
+2. **Test all four combinations:** `http://` and `https://`, apex and `www`. A cached HTTP response on port 80 can hide a correct HTTPS deployment for the cache TTL.
+3. **Check the Pages API state, not just DNS.** `cname` and `https_certificate.state` tell you what GitHub thinks is true.
+4. **Keep the TXT record.** Removing it can let the domain be claimed elsewhere if the Pages site is ever detached.
+5. **Automate the boring checks.** This repo now runs a small integrity script plus Gitleaks and Semgrep on every push, so broken links, missing resumes or leaked secrets fail before deploy.
+
+The portfolio is live at [harshdeep.me](https://harshdeep.me), and this blog is generated by a small dependency-free Python script from Markdown files. Feed is at [/blog/feed.xml](/blog/feed.xml).

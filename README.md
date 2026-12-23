@@ -37,9 +37,30 @@ CI: `.github/workflows/checks.yml` runs `scripts/check.py` (local assets, anchor
 resume paths, project ids, JS syntax), Gitleaks secret scan, and Semgrep SAST on every
 push. Run locally with `python3 scripts/check.py`.
 
+## Writing / blog
+
+Markdown posts live in `blog/posts/YYYY-MM-DD-slug.md` (see `_TEMPLATE.md`).
+There is no framework or dependency — a small script generates the static pages,
+blog index, RSS feed and sitemap:
+
+```bash
+cd ~/portfolio
+cp blog/posts/_TEMPLATE.md blog/posts/2026-12-24-my-writeup.md
+# edit the front matter + body, then:
+python3 scripts/build_blog.py        # writes blog/<slug>/index.html, blog/index.html, blog/feed.xml, sitemap.xml
+python3 scripts/check.py             # verifies links/assets + checks generated output is fresh
+git add -A && git commit -m "post: my writeup" && git push
+```
+
+Live at `https://harshdeep.me/blog/`, feed at `https://harshdeep.me/blog/feed.xml`.
+
 ## Files
 
 - `index.html` — hero, dossier, stats rail, ticker, recruiter role-matcher + interactive triage demo, in-browser JD fit check, five projects, about, toolkit, timeline, resume rail, contact
+- `blog/posts/` — Markdown source for writeups; `blog/<slug>/index.html`, `blog/index.html`, `blog/feed.xml`, `sitemap.xml` are generated
+- `blog/blog.css` — editorial dark theme for the blog, consuming the same five tokens
+- `scripts/build_blog.py` — zero-dependency markdown-to-static-blog generator (`--check` for CI freshness)
+- `scripts/check.py` — local asset/anchor checks across home + blog, resume/role-matcher checks, blog freshness, `node --check`
 - `design-system/tokens.css` — the five UI tokens (`--ui-primary`, `--ui-accent`, `--ui-almost-black`, `--ui-almost-white`, `--ui-secondary-text`); every surface/border derives from them
 - `design-system/DESIGN.md` — references studied, tokens, type, motion, forbidden patterns
 - `styles.css` — cinematic dark theme consuming the tokens, with load choreography, reveal/mask/parallax motion
