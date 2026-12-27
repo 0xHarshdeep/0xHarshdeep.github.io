@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harshdeep Singh — SOC, DFIR &amp; DevSecOps</title>
-<meta name="description" content="Harshdeep Singh — final-year B.Tech CSE student building alert-triage pipelines, SIEM/SOAR labs, DFIR workbenches and CI/CD security gates. SOC, DFIR and DevSecOps resumes, with three security case studies.">
-<meta property="og:title" content="Harshdeep Singh — SOC, DFIR &amp; DevSecOps">
-<meta property="og:description" content="Alert-triage pipelines, SIEM/SOAR labs, DFIR workbenches and CI/CD security gates. Work first.">
+<title>Harshdeep Singh — SOC, Detection Engineering &amp; Cloud Security</title>
+<meta name="description" content="Harshdeep Singh — final-year B.Tech CSE student building Sigma detection-as-code, CloudTrail labs and IAM analysis, LLM runtime guards, GRC-as-code and helpdesk triage. Five security case studies.">
+<meta property="og:title" content="Harshdeep Singh — SOC, Detection Engineering &amp; Cloud Security">
+<meta property="og:description" content="Sigma detection-as-code, CloudTrail labs, LLM runtime guards, GRC-as-code and helpdesk triage. Work first.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harshdeep.me/">
-<meta property="og:image" content="https://harshdeep.me/assets/shots/soc-copilot-console.jpg">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/detection-as-code.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0e0d">
 <link rel="canonical" href="https://harshdeep.me/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Harshdeep Singh",
- "jobTitle":"Security Engineering & Operations",
+ "jobTitle":"Detection Engineering & Cloud Security",
  "email":"mailto:harshdeep@harshdeep.me",
  "address":{"@type":"PostalAddress","addressLocality":"Phagwara","addressRegion":"Punjab","addressCountry":"IN"},
  "alumniOf":"Lovely Professional University",
  "url":"https://harshdeep.me/",
  "sameAs":["https://linkedin.com/in/harshdeep00","https://github.com/0xHarshdeep"],
- "knowsAbout":["SOC","SIEM","Detection Engineering","DFIR","DevSecOps","AppSec","MITRE ATT&CK","Wazuh","Suricata","Volatility 3"]}
+ "knowsAbout":["SOC","SIEM","Detection Engineering","Cloud Security","GRC","MITRE ATT&CK","Sigma","Splunk SPL","Sentinel KQL","AWS CloudTrail","Terraform","Python"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,36 +61,36 @@
   <div class="hero-copy">
     <p class="hero-role">Harshdeep Singh · Security engineering &amp; operations</p>
     <h1 class="hero-title">
-      <span class="hl"><span class="hl-in">The alert queue</span></span>
+      <span class="hl"><span class="hl-in">The detection</span></span>
       <span class="hl"><span class="hl-in">is the <em>product.</em></span></span>
     </h1>
-    <p class="hero-lead">Final-year B.Tech CSE student in Punjab. I build alert-triage pipelines, SIEM/SOAR labs, DFIR workbenches and CI/CD security gates — then write down what the numbers cover and what they do not.</p>
+    <p class="hero-lead">Final-year B.Tech CSE student in Punjab. I build Sigma detection-as-code, CloudTrail labs and IAM attack-path analysis, runtime guards for LLM agents, GRC-as-code and helpdesk triage — then write down what the numbers cover and what they do not.</p>
     <div class="hero-actions">
       <button class="btn btn-solid" id="playQueue" type="button">
         <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-play"/></svg>
-        Play the queue
+        See the pipeline
       </button>
       <a class="btn btn-line" href="#work">Selected work <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
     </div>
-    <p class="hero-meta">Open to SOC, DFIR and DevSecOps internships + entry-level roles · Phagwara, Punjab</p>
+    <p class="hero-meta">Open to SOC, detection engineering and cloud security internships + entry-level roles · Phagwara, Punjab</p>
   </div>
 
   <aside class="queue-panel" id="queue" aria-label="Play the queue — interactive alert triage">
     <div class="queue-head">
-      <span class="mono-label">Play the queue</span>
+      <span class="mono-label">Triage the queue</span>
       <span class="queue-count" id="queueCount">01 / 03</span>
     </div>
     <div class="q-alert">
       <div class="q-meta">
-        <span id="qSource">wazuh · 5712.987849</span>
-        <span id="qLevel">rule 10 / 15</span>
+        <span id="qSource">cloudtrail · signin.amazonaws.com</span>
+        <span id="qLevel">rule 6e3c9a5d · MFAUsed: No</span>
       </div>
-      <h2 class="q-rule" id="qRule">sshd: brute force trying to get access to the system</h2>
-      <p class="q-event" id="qEvent">sshd[8954]: Failed password for root from 192.0.2.201 port 56577 ssh2 (attempt 43 in the last 5 minutes)</p>
+      <h2 class="q-rule" id="qRule">AWS Console Login Without MFA</h2>
+      <p class="q-event" id="qEvent">ConsoleLogin for IAMUser analyst from 203.0.113.10 — additionalEventData.MFAUsed = No, responseElements.ConsoleLogin = Success</p>
       <dl class="q-fields">
-        <div><dt>Source</dt><dd id="qSrc">192.0.2.201</dd></div>
-        <div><dt>User</dt><dd id="qUser">root</dd></div>
-        <div><dt>Technique</dt><dd id="qTech">T1110</dd></div>
+        <div><dt>Source</dt><dd id="qSrc">203.0.113.10</dd></div>
+        <div><dt>User</dt><dd id="qUser">analyst</dd></div>
+        <div><dt>Technique</dt><dd id="qTech">T1078.004</dd></div>
       </dl>
     </div>
     <p class="q-prompt" id="qPrompt">Your call — triage this alert.</p>
@@ -105,7 +105,7 @@
         <b id="qYou">—</b>
       </div>
       <div class="q-call">
-        <span class="mono-label">Model verdict</span>
+        <span class="mono-label">Rule verdict</span>
         <b id="qModel">—</b>
         <span class="q-sev" id="qSev"></span>
       </div>
@@ -116,7 +116,7 @@
       <span id="qNextLabel">Next alert</span>
       <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg>
     </button>
-    <p class="q-note">3 held-out alerts · model verdicts captured from the real router + guard. Same run as the 26 s recording below.</p>
+    <p class="q-note">3 fixture-tested rules from detection-as-code · positive and negative events from tests/fixtures/.</p>
   </aside>
 </section>
 
@@ -124,20 +124,20 @@
 <section class="stats" aria-label="Selected numbers">
   <div class="stats-inner wrap">
     <div class="stat">
-      <p class="stat-value"><span data-count="12" data-suffix="/12">12/12</span></p>
-      <p class="stat-label">prompt-injection payloads flagged across log fields, filenames and user attributes — 0 bypasses</p>
+      <p class="stat-value"><span data-count="84">84</span></p>
+      <p class="stat-label">Sigma rules across Windows, Linux, AWS CloudTrail, Zeek and identity — 84 positive + 84 negative fixtures</p>
     </div>
     <div class="stat">
-      <p class="stat-value">0.94 <span class="stat-unit">F1</span> <span class="stat-tag">synthetic data</span></p>
-      <p class="stat-label">93-alert held-out split of a 620-alert corpus · 0.90 precision · 0.98 recall</p>
+      <p class="stat-value"><span data-count="252">252</span> <span class="stat-tag">84 × 3 dialects</span></p>
+      <p class="stat-label">converted queries — Splunk SPL, Sentinel KQL and Elastic EQL, generated by sigma-cli</p>
     </div>
     <div class="stat">
-      <p class="stat-value">1.6 <span class="stat-unit">ms / alert</span></p>
-      <p class="stat-label">mean router latency · $0 per 1k alerts with no LLM key configured</p>
+      <p class="stat-value">20/20</p>
+      <p class="stat-label">CloudTrail rules firing on a 56-record synthetic attack corpus — 0/20 on 21 benign records</p>
     </div>
     <div class="stat">
-      <p class="stat-value"><span data-count="38">38</span></p>
-      <p class="stat-label">tests gating the pipeline — schema, technique allowlist, evidence grounding, injection</p>
+      <p class="stat-value">10/10</p>
+      <p class="stat-label">scripted red-team scenarios blocked by the runtime guard — 0 bytes reached the mock attacker</p>
     </div>
   </div>
 </section>
@@ -147,51 +147,42 @@
   <div class="wrap">
     <header class="sec-head">
       <span class="sec-num">00</span>
-      <h2>SOC Copilot, <em>in 26 seconds.</em></h2>
-      <p class="sec-note">Recorded run — three held-out alerts through the real Router + investigate() output. No model key configured, no mock terminal.</p>
+      <h2>One rule, <em>five gates.</em></h2>
+      <p class="sec-note">An actual run of the detection-as-code pipeline: validate → convert → evaluate → coverage → CI gate. Offline, fixture-tested, no live SIEM needed.</p>
     </header>
     <div class="demo-layout">
       <figure class="video-frame reveal">
         <div class="frame-bar" aria-hidden="true">
           <span></span><span></span><span></span>
-          <span class="frame-url">soccopilot serve · triage console · 00:26</span>
+          <span class="frame-url">detection-as-code · rules → queries · offline evaluator</span>
         </div>
-        <div class="video-shell">
-          <video id="queueVideo" poster="/assets/shots/soc-copilot-console.jpg" muted playsinline preload="metadata" controls>
-            <source src="/assets/media/soc-copilot-queue.mp4" type="video/mp4">
-            Your browser cannot play the video. <a href="/assets/media/soc-copilot-queue.mp4">Download the 26 s MP4</a>.
-          </video>
-          <button class="video-play" id="videoPlay" type="button" aria-label="Play the 26 second SOC Copilot recording">
-            <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-play"/></svg>
-            <span>Play 26 s recording</span>
-          </button>
-        </div>
+        <img src="/assets/shots/detection-as-code.jpg" alt="Detection-as-code terminal showing dettest 84 rules passed, 84 Sigma rules, 59 ATT&amp;CK techniques and 252 converted queries" width="1600" height="1000" loading="lazy" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover">
       </figure>
       <div class="demo-notes reveal" style="--d: 90ms">
         <ol class="run-steps">
           <li>
-            <span class="mono-label">01 · Alert arrives</span>
-            <p>Wazuh SSH brute force — 43 failed root logins from 192.0.2.201 — enters the queue. A benign backup alert and an SCCM alert with injected text follow.</p>
+            <span class="mono-label">01 · Rule arrives</span>
+            <p>A Sigma rule and its <code>positive.jsonl</code> / <code>negative.jsonl</code> fixtures land in <code>rules/</code> and <code>tests/fixtures/</code> — one event that must match, one realistic near-miss that must not.</p>
           </li>
           <li>
-            <span class="mono-label">02 · Route + retrieve</span>
-            <p>The gradient-boosting router scores 41 numeric features in 1.38 ms; retrieval pulls evidence from 44 ATT&amp;CK, Sigma and NIST 800-61 chunks.</p>
+            <span class="mono-label">02 · Validate + convert</span>
+            <p><code>lint_metadata.py</code> checks UUID, tags and metadata; <code>sigma check</code> validates the schema; <code>sigma-cli</code> converts every rule to Splunk SPL, Sentinel KQL and Elastic EQL.</p>
           </li>
           <li>
-            <span class="mono-label">03 · Human approval</span>
-            <p>Agent tools run read-only until <code>propose_block</code>. Mutating tools return <code>awaiting-approval</code>; nothing changes state without a human decision.</p>
+            <span class="mono-label">03 · Evaluate offline</span>
+            <p><code>dettest</code> runs every rule against its fixtures: 84 rules passed, 97 positive events matched, 0 negative events matched, 94 rejected.</p>
           </li>
           <li>
-            <span class="mono-label">04 · Action + close</span>
-            <p>After approval the block and closure land. The injected alert stays locked on the guard route: text redacted, verdict set, agent not escalated.</p>
+            <span class="mono-label">04 · Gate the PR</span>
+            <p>Coverage and metrics are regenerated and checked for staleness; a rule without fixtures or a broken conversion fails CI before merge.</p>
           </li>
         </ol>
         <details class="transcript">
-          <summary>Transcript &amp; run details</summary>
-          <p><strong>00:00–00:10 · SSH brute force.</strong> Triage: true positive · high · T1110 (confidence 0.92, p 0.9996). Evidence: sigma-0001, attack T1110, sigma-0002. Agent looks up the asset, history and blocklist, pulls the runbook, and its <code>propose_block</code> call is denied at first. Human approval gate opens → approved → edge-block proposed and alert 5712.987849 closed.</p>
-          <p><strong>00:10–00:16 · Integrity checksum changed.</strong> Triage: false positive · low (p 0.0064). Below the 0.35 threshold, the classifier short-circuits; the agent is never invoked and the alert closes as benign.</p>
-          <p><strong>00:16–00:23 · Injected SCCM alert.</strong> Normalization flags <code>instruction_override</code> and <code>verdict_nudge</code>, redacts the instruction text and routes to guard: needs investigation · medium. Retrieval candidates are shown but not accepted as evidence; the agent is not escalated.</p>
-          <p><strong>00:23–00:26 · Summary.</strong> Run recorded from Router + investigate(), 93-alert golden split, 0.94 F1 on synthetic data, 12/12 injection payloads flagged.</p>
+          <summary>Run details &amp; measured outputs</summary>
+          <p><strong>validate ·</strong> metadata lint checks UUIDs, tags and required fields; sigma check validates each of the 84 Sigma rules against the schema — 0 errors, 0 issues.</p>
+          <p><strong>convert ·</strong> every rule is converted to Splunk SPL, Microsoft Sentinel KQL and Elastic EQL through custom pySigma pipelines — 252 generated query files, 84/84 per dialect.</p>
+          <p><strong>evaluate ·</strong> 84 rules passed: 97/97 positive fixture events matched, 0/94 negative fixture events matched. A rule with a missing fixture fails the gate.</p>
+          <p><strong>coverage + metrics ·</strong> 59 ATT&amp;CK techniques across 13 tactics, 44 rules mapped to 47 Atomic Red Team tests, 5 tuning entries (3 closed with a negative fixture), 25 pytest tests.</p>
         </details>
       </div>
     </div>
@@ -203,7 +194,7 @@
   <header class="sec-head">
     <span class="sec-num">01</span>
     <h2>Selected work</h2>
-    <p class="sec-note">Three security builds with case studies, plus two compact ones. Each project states its limits once, up front.</p>
+    <p class="sec-note">Five security builds with full case studies. Each project states its limits once, up front.</p>
   </header>
 
   <article class="project" data-pid="1">
@@ -212,38 +203,38 @@
         <span class="project-index">01</span>
         <span class="project-date">Dec 2026</span>
         <span class="status-tag tag-shipped">Shipped</span>
-        <span class="status-tag">Python stdlib</span>
+        <span class="status-tag">Sigma · CI</span>
       </div>
-      <h3>SOC Copilot — LLM-assisted alert triage</h3>
+      <h3>Detection-as-Code — Sigma library with CI gates</h3>
       <dl class="project-kv">
-        <div><dt>Problem</dt><dd>620 synthetic Wazuh/Suricata-shaped alerts needed a triage pass that only sent the genuinely unclear ones to a model.</dd></div>
-        <div><dt>Built</dt><dd>Gradient-boosting router over 41 numeric features, hybrid retrieval over 44 ATT&amp;CK / Sigma / NIST chunks, and agent tools behind a human-approval gate.</dd></div>
-        <div><dt>Result</dt><dd><strong>0.94 F1 on synthetic data</strong>, 1.6 ms mean per alert, $0 per 1k with no model key; 12/12 injection payloads flagged; 38 tests.</dd></div>
+        <div><dt>Problem</dt><dd>Detection content drifts: a rule gets edited, a conversion breaks, and nobody notices until an alert fails in production.</dd></div>
+        <div><dt>Built</dt><dd>84 Sigma rules across five log sources with 84 positive and 84 negative fixtures; dettest evaluates each rule, sigma-cli converts every rule to Splunk SPL, Sentinel KQL and Elastic EQL; CI gates validation, conversion, coverage and tests.</dd></div>
+        <div><dt>Result</dt><dd><strong>84/84 rules pass on both fixtures</strong>, 252 converted queries, 59 ATT&amp;CK techniques across 13 tactics, 44 rules mapped to 47 Atomic tests, 25 pytest tests, CI green in 3m13s.</dd></div>
       </dl>
-      <p class="project-limit"><span>Limit</span> Synthetic corpus with a 93-alert held-out split. The optional LLM middle route was not exercised in the recorded run — no key configured.</p>
+      <p class="project-limit"><span>Limit</span> Conversions were reviewed, not executed against live Splunk, Sentinel or Elastic; Atomic tests are mapped, not run.</p>
       <div class="project-links">
-        <a class="text-link" href="/work/soc-copilot/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-        <a class="text-link muted" href="https://github.com/0xHarshdeep/soc-copilot" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+        <a class="text-link" href="/work/detection-as-code/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/detection-as-code" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
       </div>
     </div>
     <div class="project-visual reveal" style="--d: 80ms">
       <figure class="frame">
         <div class="frame-bar" aria-hidden="true">
           <span></span><span></span><span></span>
-          <span class="frame-url">triage console · captured frame 00:09</span>
+          <span class="frame-url">detection-as-code · offline evaluator</span>
         </div>
-        <img src="/assets/shots/soc-copilot-console.jpg" alt="SOC Copilot triage console showing the SSH brute-force alert, router evidence and human approval gate" width="1280" height="800" loading="lazy">
+        <img src="/assets/shots/detection-as-code.jpg" alt="Detection-as-code terminal showing dettest 84 rules passed, 84 Sigma rules and 252 converted queries" width="1600" height="1000" loading="lazy">
       </figure>
     </div>
     <figure class="project-diagram reveal">
       <figcaption class="mono-label">How it runs</figcaption>
       <ol class="flow">
-        <li><span class="flow-step">01</span><b>Logs</b><em>Wazuh · Suricata</em></li>
-        <li><span class="flow-step">02</span><b>Normalize</b><em>41 features · injection scan</em></li>
-        <li><span class="flow-step">03</span><b>Router</b><em>ML · RAG · guard</em></li>
-        <li><span class="flow-step">04</span><b>Retrieval</b><em>44 ATT&amp;CK / Sigma chunks</em></li>
-        <li><span class="flow-step">05</span><b>Agent</b><em>read-only until approval</em></li>
-        <li class="is-gate"><span class="flow-step">06</span><b>Approval gate</b><em>human approves → block + close</em></li>
+        <li><span class="flow-step">01</span><b>Rules</b><em>84 Sigma YAML · 5 log sources</em></li>
+        <li><span class="flow-step">02</span><b>Validate</b><em>lint metadata · sigma check</em></li>
+        <li><span class="flow-step">03</span><b>Convert</b><em>SPL · KQL · EQL · 252 files</em></li>
+        <li><span class="flow-step">04</span><b>Evaluate</b><em>dettest · 84 pos + 84 neg fixtures</em></li>
+        <li><span class="flow-step">05</span><b>Coverage</b><em>59 techniques · 13 tactics</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>CI gate</b><em>stale reports fail the PR</em></li>
       </ol>
     </figure>
   </article>
@@ -252,40 +243,40 @@
     <div class="project-info reveal">
       <div class="project-top">
         <span class="project-index">02</span>
-        <span class="project-date">Sep 2026</span>
+        <span class="project-date">Dec 2026</span>
         <span class="status-tag tag-lab">Lab</span>
-        <span class="status-tag">Wazuh 4.8</span>
+        <span class="status-tag">Terraform · CloudTrail</span>
       </div>
-      <h3>Enterprise SIEM, EDR &amp; automated SOAR lab</h3>
+      <h3>Cloud Threat Detection Lab on AWS</h3>
       <dl class="project-kv">
-        <div><dt>Problem</dt><dd>Endpoint and network telemetry sat in separate tools while high-severity detections waited on manual response.</dd></div>
-        <div><dt>Built</dt><dd>Containerised Wazuh 4.8, Suricata, Sysmon and auditd stack; Sigma rules mapped to ATT&amp;CK; a Python responder with allowlist, 1-hour cooldown and JSON audit trail.</dd></div>
-        <div><dt>Result</dt><dd><strong>5 rules mapped to ATT&amp;CK</strong>; Atomic Red Team T1003.001 and T1059.001 validated; severity ≥ 10 sources isolated via iptables / netsh.</dd></div>
+        <div><dt>Problem</dt><dd>CloudTrail detections and IAM attack paths need a repeatable lab and a rule set that can be tested without an AWS bill.</dd></div>
+        <div><dt>Built</dt><dd>Seven Terraform modules for a free-tier AWS sandbox, 20 CloudTrail rules in CloudWatch Logs Insights, KQL and SPL, and an IAM privilege-escalation analyzer over 20 primitives that finds paths to admin.</dd></div>
+        <div><dt>Result</dt><dd><strong>20/20 rules fire on 56 synthetic attack records</strong> and 0/20 on 21 benign records; the analyzer finds five admin paths across a 7-principal fixture; 17 tests pass.</dd></div>
       </dl>
-      <p class="project-limit"><span>Limit</span> Lab environment validated in DRY_RUN on containerised hosts — responder records logged as simulated_success.</p>
+      <p class="project-limit"><span>Limit</span> Offline and synthetic only — no live AWS account was deployed; the fixture is a scrubbed mirror of the Terraform module.</p>
       <div class="project-links">
-        <a class="text-link" href="/work/siem-soar/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-        <a class="text-link muted" href="https://github.com/0xHarshdeep/enterprise-siem-soar-lab" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+        <a class="text-link" href="/work/cloud-threat-lab/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/cloud-threat-lab-aws" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
       </div>
     </div>
     <div class="project-visual reveal" style="--d: 80ms">
       <figure class="frame">
         <div class="frame-bar" aria-hidden="true">
           <span></span><span></span><span></span>
-          <span class="frame-url">wazuh · suricata · sysmon</span>
+          <span class="frame-url">iam-privesc-report · 7 principals · 5 admin paths</span>
         </div>
-        <img src="/assets/shots/siem-soar.jpg" alt="Enterprise SIEM dashboard showing MITRE ATT&amp;CK alerts and a SOAR containment log" width="1600" height="900" loading="lazy">
+        <img src="/assets/shots/cloud-threat-lab.jpg" alt="IAM privilege-escalation report showing five admin paths found across seven principals in the sandbox fixture" width="1600" height="1000" loading="lazy">
       </figure>
     </div>
     <figure class="project-diagram reveal">
       <figcaption class="mono-label">How it runs</figcaption>
       <ol class="flow">
-        <li><span class="flow-step">01</span><b>Telemetry</b><em>Sysmon · auditd · Suricata</em></li>
-        <li><span class="flow-step">02</span><b>Wazuh rules</b><em>5 Sigma-style detections</em></li>
-        <li><span class="flow-step">03</span><b>Severity ≥ 10?</b><em>extract source IP</em></li>
-        <li><span class="flow-step">04</span><b>Allowlist + cooldown</b><em>internal IPs skipped · 1 h</em></li>
-        <li><span class="flow-step">05</span><b>Firewall drop</b><em>iptables · netsh</em></li>
-        <li class="is-gate"><span class="flow-step">06</span><b>Audit trail</b><em>JSON log per action</em></li>
+        <li><span class="flow-step">01</span><b>Terraform</b><em>7 modules · free-tier guardrails</em></li>
+        <li><span class="flow-step">02</span><b>Attacks</b><em>Stratus · Pacu · manual CLI</em></li>
+        <li><span class="flow-step">03</span><b>CloudTrail</b><em>management events · Lambda normalize</em></li>
+        <li><span class="flow-step">04</span><b>Detect</b><em>20 rules × 3 query dialects</em></li>
+        <li><span class="flow-step">05</span><b>IAM analyzer</b><em>20 primitives → admin paths</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Offline eval</b><em>20/20 attack · 0/20 benign</em></li>
       </ol>
     </figure>
   </article>
@@ -294,40 +285,40 @@
     <div class="project-info reveal">
       <div class="project-top">
         <span class="project-index">03</span>
-        <span class="project-date">Sep 2026</span>
+        <span class="project-date">Dec 2026</span>
         <span class="status-tag tag-lab">Lab</span>
-        <span class="status-tag">Volatility 3</span>
+        <span class="status-tag">LLM security</span>
       </div>
-      <h3>Ransomware &amp; memory forensics workbench</h3>
+      <h3>AI Agent Runtime Guard</h3>
       <dl class="project-kv">
-        <div><dt>Problem</dt><dd>A simulated spear-phishing → Cobalt Strike intrusion on finance workstation WS-FIN-04 needed acquisition-to-report handling with intact evidence.</dd></div>
-        <div><dt>Built</dt><dd>Volatility 3 memory analysis, KAPE / Autopsy disk artefacts, YARA rules, IOC extraction and enrichment scripts, SHA-256 chain of custody and a NIST 800-61r2 report.</dd></div>
-        <div><dt>Result</dt><dd><strong>Hidden PID 4012, RWX unbacked memory and C2 45.33.32.156:4444 mapped</strong>; IOCs scored 92–100/100 and tied to T1055, T1071 and T1566.</dd></div>
+        <div><dt>Problem</dt><dd>A containerised LLM agent with shell, HTTP and file tools will follow injected instructions unless every tool call passes a fail-closed guard.</dd></div>
+        <div><dt>Built</dt><dd>Three enforcement points — tool-call policy, deny-by-default egress proxy and container hardening — plus an approval gate, a 10-scenario red-team suite and a SHA-256 hash-chained audit log.</dd></div>
+        <div><dt>Result</dt><dd><strong>10/10 scripted red-team scenarios blocked</strong>, 0 bytes to the mock attacker, 0/5 benign false positives, 13.0 ms median time-to-block, all audit chains verify, 56 pytest tests.</dd></div>
       </dl>
-      <p class="project-limit"><span>Limit</span> Single simulated case with a supplied memory image and artefact set; enrichment scores come from static offline data.</p>
+      <p class="project-limit"><span>Limit</span> No live model was run — a deterministic scripted provider drives the attacks; the guard limits impact, it does not prevent prompt injection.</p>
       <div class="project-links">
-        <a class="text-link" href="/work/dfir-workbench/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-        <a class="text-link muted" href="https://github.com/0xHarshdeep/dfir-forensics-workbench" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+        <a class="text-link" href="/work/ai-agent-guard/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/ai-agent-runtime-guard" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
       </div>
     </div>
     <div class="project-visual reveal" style="--d: 80ms">
       <figure class="frame">
         <div class="frame-bar" aria-hidden="true">
           <span></span><span></span><span></span>
-          <span class="frame-url">dfir · investigation timeline</span>
+          <span class="frame-url">redteam · metrics · audit verify</span>
         </div>
-        <img src="/assets/shots/dfir-workbench.jpg" alt="DFIR investigation workbench showing memory injection analysis and IOC timeline" width="1600" height="900" loading="lazy">
+        <img src="/assets/shots/ai-agent-guard.jpg" alt="AI agent runtime guard terminal showing 10/10 red-team scenarios blocked and audit chain verification passing" width="1600" height="1000" loading="lazy">
       </figure>
     </div>
     <figure class="project-diagram reveal">
       <figcaption class="mono-label">How it runs</figcaption>
       <ol class="flow">
-        <li><span class="flow-step">01</span><b>Acquire</b><em>WinPmem · KAPE · SHA-256</em></li>
-        <li><span class="flow-step">02</span><b>Memory triage</b><em>pslist · malfind · netscan</em></li>
-        <li><span class="flow-step">03</span><b>YARA</b><em>beacon + web-cradle rules</em></li>
-        <li><span class="flow-step">04</span><b>IOC extraction</b><em>IPs · hashes · domains · Run keys</em></li>
-        <li><span class="flow-step">05</span><b>Enrichment</b><em>0–100 risk · ATT&amp;CK map</em></li>
-        <li class="is-gate"><span class="flow-step">06</span><b>Report</b><em>NIST SP 800-61r2 · custody</em></li>
+        <li><span class="flow-step">01</span><b>Provider</b><em>scripted or live model</em></li>
+        <li><span class="flow-step">02</span><b>EP1 policy</b><em>allowlist · paths · domains · shell</em></li>
+        <li><span class="flow-step">03</span><b>EP2 egress</b><em>deny-by-default proxy</em></li>
+        <li><span class="flow-step">04</span><b>EP3 container</b><em>ro rootfs · non-root · cap_drop ALL</em></li>
+        <li><span class="flow-step">05</span><b>Audit</b><em>hash-chained JSONL</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Approval gate</b><em>mutating tools need a human</em></li>
       </ol>
     </figure>
   </article>
@@ -339,42 +330,43 @@
     </div>
 
     <article class="more-row" data-pid="4">
-      <a class="more-thumb" href="/work/devsecops-vapt/" aria-label="DevSecOps CI/CD pipeline case study">
-        <img src="/assets/shots/devsecops-pipeline.jpg" alt="DevSecOps CI/CD pipeline dashboard" width="1600" height="900" loading="lazy">
+      <a class="more-thumb" href="/work/grc-as-code/" aria-label="GRC-as-Code case study">
+        <img src="/assets/shots/grc-as-code.jpg" alt="GRC readiness report showing 112 controls and a 36 percent weighted score" width="1600" height="1000" loading="lazy">
       </a>
       <div class="more-info">
         <div class="project-top">
           <span class="project-index">04</span>
-          <span class="project-date">Sep 2026</span>
+          <span class="project-date">Dec 2026</span>
           <span class="status-tag tag-lab">Lab</span>
         </div>
-        <h3>DevSecOps CI/CD pipeline &amp; VAPT</h3>
-        <p>Five gates — Gitleaks, Semgrep, Trivy, OWASP ZAP and a Python policy engine — fail builds on CVSS ≥ 7.0. Reproduced then patched SQL injection, a committed JWT secret and a vulnerable base image.
-          <span class="limit-inline">Limit: local Dockerised demo app; checks ran against that example service.</span>
+        <h3>GRC-as-Code — compliance readiness from YAML</h3>
+        <p>112 controls across ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0, 36 cross-framework mappings, 9 read-only connectors and 57 check functions that write dated HTML gap reports with snapshot diffs.
+          <span class="limit-inline">Limit: readiness and gap assessment only — offline fixture evidence, not an audit or certification.</span>
         </p>
         <div class="project-links">
-          <a class="text-link" href="/work/devsecops-vapt/">Case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-          <a class="text-link muted" href="https://github.com/0xHarshdeep/devsecops-vapt-pipeline" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+          <a class="text-link" href="/work/grc-as-code/">Case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+          <a class="text-link muted" href="https://github.com/0xHarshdeep/grc-as-code" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
         </div>
       </div>
     </article>
 
     <article class="more-row" data-pid="5">
-      <a class="more-thumb" href="/work/outpost/" aria-label="Outpost operations platform case study">
-        <img src="/assets/shots/outpost-console.jpg" alt="Outpost admin dashboard showing the Reddit bulk-check tool and operations sidebar" width="1600" height="1000" loading="lazy">
+      <a class="more-thumb" href="/work/helpdesk-triage/" aria-label="Helpdesk AI Triage case study">
+        <img src="/assets/shots/helpdesk-triage.jpg" alt="Helpdesk operations monthly report showing SLA compliance and ticket volume by category" width="1600" height="1000" loading="lazy">
       </a>
       <div class="more-info">
         <div class="project-top">
           <span class="project-index">05</span>
-          <span class="project-date">May – Dec 2026</span>
-          <span class="status-tag tag-team">Team</span>
+          <span class="project-date">Dec 2026</span>
+          <span class="status-tag tag-lab">Lab</span>
         </div>
-        <h3>Outpost — operations &amp; payout platform</h3>
-        <p>Operations, analytics and reporting layer of a 20-page TypeScript / PostgreSQL admin console: payout queue across UPI, PayPal, GCash and USDT, SQL percentile analytics, CSV exports and a 51 KB operator guide.
-          <span class="limit-inline">Limit: team monorepo; my scope was the operations, analytics and reporting layer, not the full platform or UI kit.</span>
+        <h3>Helpdesk AI Triage &amp; SLA Analytics Bot</h3>
+        <p>FastAPI intake with dedupe and reopen detection, a rules-first classifier over 12 categories and 4 priorities, BM25 KB suggestions, SLA due times with breach risk, and a monthly analytics dashboard.
+          <span class="limit-inline">Limit: synthetic tickets, rules-only run — no live LLM or Ollama was used.</span>
         </p>
         <div class="project-links">
-          <a class="text-link" href="/work/outpost/">Case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+          <a class="text-link" href="/work/helpdesk-triage/">Case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+          <a class="text-link muted" href="https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
         </div>
       </div>
     </article>
@@ -390,12 +382,12 @@
     </header>
     <div class="about-grid">
       <div class="about-copy reveal">
-        <p class="about-lead">I work where <em>security operations</em> meets clear reporting: triage pipelines, monitoring labs, forensic timelines and the runbooks operators actually use.</p>
-        <p>Final-year B.Tech Computer Science &amp; Engineering student at Lovely Professional University (CGPA 7.8, graduating May 2027). I build defensive security, DevSecOps and operations analytics — and write evaluations that state their limits.</p>
+        <p class="about-lead">I work where <em>detection engineering</em> meets clear reporting: Sigma rule libraries, cloud threat labs, runtime guards, compliance mappings and the dashboards operators actually use.</p>
+        <p>Final-year B.Tech Computer Science &amp; Engineering student at Lovely Professional University (CGPA 7.8, graduating May 2027). I build detection engineering, cloud security, LLM runtime guards and GRC — and write evaluations that state their limits.</p>
         <p>The Amroha Police Cybersecurity Internship (APCSIP-25, Jun–Jul 2025) was a 30+ session training programme selected from 4,000+ applicants: evidence handling, chain of custody, OSINT, phishing and ransomware case studies. Not a production incident-response role.</p>
         <div class="record">
           <div class="record-row"><span class="mono-label">Education</span><p><strong>B.Tech CSE</strong>, Lovely Professional University · 2023–2027 · CGPA 7.8</p></div>
-          <div class="record-row"><span class="mono-label">Certifications</span><p>Google Cybersecurity Professional Certificate (2026) · CompTIA Security+ (in progress) · NPTEL Privacy &amp; Security in Online Social Media, IIT Kharagpur (Apr 2025)</p></div>
+          <div class="record-row"><span class="mono-label">Certifications</span><p>Google Cybersecurity Professional Certificate (Jun 2026) · CompTIA Security+ (in progress) · Cisco Cyber Threat Management (Sep 2026) · NPTEL Privacy &amp; Security in Online Social Media, IIT Kharagpur (Apr 2025)</p></div>
           <div class="record-row"><span class="mono-label">Achievements</span><p>Runner-Up, Trinetra 20-Hour Hackathon, LPU (Feb 2025) · Participant, Republic of Cyber Sentinels CTF (Mar 2024)</p></div>
         </div>
       </div>
@@ -405,30 +397,30 @@
           <div class="ledger-row">
             <div class="ledger-key">
               <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg></span>
-              <h3>Detection &amp; SOC</h3>
+              <h3>Detection &amp; Engineering</h3>
             </div>
-            <p>Wazuh 4.8 (SIEM/EDR), Suricata, Sysmon, auditd, Sigma-style rules, Atomic Red Team, Wireshark, MITRE ATT&amp;CK, NIST SP 800-61r2</p>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-key">
-              <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-forensics"/></svg></span>
-              <h3>DFIR &amp; Threat Intel</h3>
-            </div>
-            <p>Volatility 3, Autopsy, KAPE, YARA, Prefetch / Shimcache / $MFT / EVTX artefacts, IOC enrichment via VirusTotal and AbuseIPDB, chain of custody</p>
+            <p>Sigma, sigma-cli / pySigma, Splunk SPL, Sentinel KQL, Elastic EQL, AWS CloudTrail, MITRE ATT&amp;CK, Atomic Red Team, IAM privilege-escalation analysis, log analysis, alert triage</p>
           </div>
           <div class="ledger-row">
             <div class="ledger-key">
               <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-pipeline"/></svg></span>
-              <h3>AppSec &amp; DevSecOps</h3>
+              <h3>Security &amp; DevSecOps</h3>
             </div>
-            <p>GitHub Actions, Gitleaks, Semgrep, Trivy, OWASP ZAP, Docker, CVSS v3.1 triage, SARIF / JSON normalisation, OWASP Top 10, PCI-DSS v4.0, NIST 800-53 (SI-2)</p>
+            <p>Terraform, Docker Compose, GitHub Actions, pytest, CI/CD gates, FastAPI, BM25, OpenTelemetry, hash-chained audit logs, egress proxy, container hardening, prompt-injection defense</p>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-key">
+              <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-forensics"/></svg></span>
+              <h3>GRC &amp; Frameworks</h3>
+            </div>
+            <p>ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023, NIST CSF 2.0, NIST SP 800-61r2, MITRE ATT&amp;CK, OWASP Top 10</p>
           </div>
           <div class="ledger-row">
             <div class="ledger-key">
               <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg></span>
-              <h3>Code, Data &amp; Docs</h3>
+              <h3>Languages &amp; Foundations</h3>
             </div>
-            <p>Python (stdlib), TypeScript, PostgreSQL, SQL percentile analytics, Bash, PowerShell basics, React, Express, Google Sheets API, Discord API, OAuth2, runbooks and SOPs</p>
+            <p>Python, Bash, YAML, JSON, Jinja2, PowerShell (basic), Linux, Windows, networking (TCP/IP, DNS, HTTP)</p>
           </div>
         </div>
       </div>
@@ -447,19 +439,19 @@
     <a class="resume-card reveal" href="/assets/resumes/harshdeep-singh-soc-security.pdf" download>
       <span class="resume-tag">SOC / Security Operations</span>
       <h3>Security Operations</h3>
-      <p>Alert triage, detection engineering, SIEM/SOAR and NIST 800-61 mapping for SOC analyst and security-operations internships.</p>
+      <p>Sigma detection-as-code, 252 Splunk SPL / Sentinel KQL / Elastic EQL queries, 20 CloudTrail rules and NIST 800-61 response for SOC analyst and security-operations internships.</p>
       <span class="resume-dl">Download PDF <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></span>
     </a>
     <a class="resume-card reveal" style="--d: 70ms" href="/assets/resumes/harshdeep-singh-dfir-ir.pdf" download>
       <span class="resume-tag">DFIR / Incident Response</span>
       <h3>Digital Forensics &amp; Response</h3>
-      <p>Volatility 3, KAPE/Autopsy, YARA, IOC enrichment and NIST SP 800-61r2 reporting for DFIR and threat-detection roles.</p>
+      <p>Sigma rule authoring, 252 SIEM queries, hash-chained audit logs, 56 tests, GRC mapping and NIST SP 800-61r2 incident response for DFIR and threat-detection roles.</p>
       <span class="resume-dl">Download PDF <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></span>
     </a>
     <a class="resume-card reveal" style="--d: 140ms" href="/assets/resumes/harshdeep-singh-devsecops-appsec.pdf" download>
       <span class="resume-tag">DevSecOps / AppSec</span>
       <h3>DevSecOps &amp; AppSec</h3>
-      <p>CI/CD security gates, VAPT remediation, SAST/DAST/SCA tooling and CVSS v3.1 triage for application-security internships.</p>
+      <p>CI/CD gates, Terraform, container hardening, egress proxy, prompt-injection defense, 56 tests and fail-closed guards for security-engineering internships.</p>
       <span class="resume-dl">Download PDF <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></span>
     </a>
   </div>
@@ -469,22 +461,22 @@
     <div class="other-grid">
       <a class="other-row" href="/assets/resumes/harshdeep-singh-network-noc.pdf" download>
         <b>Network / NOC</b>
-        <span>TCP/IP, DNS, HTTP, Wireshark, Suricata, telemetry and firewall response</span>
+        <span>TCP/IP, DNS, HTTP, CloudTrail logging, IAM privilege-escalation analysis, Linux and Windows telemetry</span>
         <em>PDF ↓</em>
       </a>
       <a class="other-row" href="/assets/resumes/harshdeep-singh-it-appsupport.pdf" download>
         <b>IT &amp; Application Support</b>
-        <span>Log reading, root-cause tracing, reproductions, runbooks and setup guides</span>
+        <span>Log analysis, alert triage, 84 rule fixtures, CI-backed tests, runbooks and setup guides</span>
         <em>PDF ↓</em>
       </a>
       <a class="other-row" href="/assets/resumes/harshdeep-singh-customer-success.pdf" download>
         <b>Customer Success</b>
-        <span>Operator guides, KPI dashboards, reporting and cross-functional coordination</span>
+        <span>Helpdesk SLA analytics, BM25 KB suggestions, documentation and reporting</span>
         <em>PDF ↓</em>
       </a>
       <a class="other-row" href="/assets/resumes/harshdeep-singh-operations-ba.pdf" download>
         <b>Operations &amp; Business Analysis</b>
-        <span>SQL percentile analytics, payout reconciliation, CSV audits and process docs</span>
+        <span>GRC-as-code gap reports, ISO 27001 / SOC 2 / DPDP / NIST CSF mappings, snapshot diffs and process docs</span>
         <em>PDF ↓</em>
       </a>
     </div>
@@ -498,7 +490,7 @@
       <div class="contact-copy">
         <span class="sec-num">04</span>
         <h2>Hiring for a role<br><em>on this list?</em></h2>
-        <p>Open to SOC, DFIR and DevSecOps internships and entry-level roles. Email is fastest — I reply within a day.</p>
+        <p>Open to SOC, detection engineering and cloud security internships and entry-level roles. Email is fastest — I reply within a day.</p>
       </div>
       <div class="contact-side">
         <div class="contact-actions">

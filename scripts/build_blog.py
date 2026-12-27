@@ -304,7 +304,7 @@ def render_index(posts: list[dict]) -> str:
 
     return f"""{page_head(
         f"Writing — {SITE_TITLE}",
-        "Writeups on detection engineering, SOC triage, DFIR, DevSecOps and building in public.",
+        "Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.",
         f"{SITE_URL}/blog/",
     )}
 <body class="blog">
@@ -314,7 +314,7 @@ def render_index(posts: list[dict]) -> str:
   <section class="blog-hero wrap">
     <p class="blog-eyebrow">Writing / Writeups</p>
     <h1>Field notes from<br><em>security and operations.</em></h1>
-    <p class="blog-intro">Things I build, break, measure and fix — written down with the commands, failures and limits included. Long-form notes on SOC triage, detection engineering, DFIR, DevSecOps and shipping on the open web.</p>
+    <p class="blog-intro">Things I build, break, measure and fix — written down with the commands, failures and limits included. Long-form notes on detection engineering, cloud security, LLM runtime guards, GRC and shipping on the open web.</p>
     <p class="blog-sub"><a href="/blog/feed.xml">RSS feed</a> · {len(posts)} published</p>
   </section>
   <section class="blog-list wrap" aria-label="Posts">
@@ -404,13 +404,13 @@ def render_feed(posts: list[dict]) -> str:
 
 
 WORK_PAGES = (
-    "soc-copilot",
-    "siem-soar",
-    "dfir-workbench",
-    "devsecops-vapt",
-    "outpost",
+    "detection-as-code",
+    "cloud-threat-lab",
+    "ai-agent-guard",
+    "grc-as-code",
+    "helpdesk-triage",
 )
-SITE_REVISED = "2026-12-23"
+SITE_REVISED = "2026-12-27"
 
 
 def render_sitemap(posts: list[dict]) -> str:

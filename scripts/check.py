@@ -21,13 +21,13 @@ script = (ROOT / "script.js").read_text(encoding="utf-8")
 errors: list[str] = []
 
 SKIP_PREFIXES = ("http://", "https://", "mailto:", "data:", "javascript:", "//")
-WORK_PAGES = ("soc-copilot", "siem-soar", "dfir-workbench", "devsecops-vapt", "outpost")
+WORK_PAGES = ("detection-as-code", "cloud-threat-lab", "ai-agent-guard", "grc-as-code", "helpdesk-triage")
 PROJECT_SHOTS = (
-    "soc-copilot-console.jpg",
-    "siem-soar.jpg",
-    "dfir-workbench.jpg",
-    "devsecops-pipeline.jpg",
-    "outpost-console.jpg",
+    "detection-as-code.jpg",
+    "cloud-threat-lab.jpg",
+    "ai-agent-guard.jpg",
+    "grc-as-code.jpg",
+    "helpdesk-triage.jpg",
 )
 PHONE_LOCAL = "5775941409"[::-1]
 TEXT_SUFFIXES = {".html", ".css", ".js", ".md", ".xml", ".yml", ".yaml", ".py", ".json", ".txt"}
@@ -85,15 +85,10 @@ for href in re.findall(r'href="/assets/resumes/([^"]+\.pdf)"', HTML):
 for required_id in ("queue", "demo", "work", "about", "resumes", "contact"):
     if f'id="{required_id}"' not in HTML:
         errors.append(f'index.html missing id="{required_id}"')
-if "assets/media/soc-copilot-queue.mp4" not in HTML:
-    errors.append("index.html missing the SOC Copilot recording")
-if "soc-copilot-queue.mp4" not in HTML or "soc-copilot-console.jpg" not in HTML:
-    errors.append("index.html missing the demo video or poster")
+if "detection-as-code.jpg" not in HTML:
+    errors.append("index.html missing the detection-as-code visual")
 
-# Demo recording and icons.
-video = ROOT / "assets" / "media" / "soc-copilot-queue.mp4"
-if not video.exists() or video.stat().st_size < 100_000:
-    errors.append("assets/media/soc-copilot-queue.mp4 missing or unexpectedly small")
+# Icons.
 if not (ROOT / "assets" / "icons.svg").exists():
     errors.append("assets/icons.svg missing")
 

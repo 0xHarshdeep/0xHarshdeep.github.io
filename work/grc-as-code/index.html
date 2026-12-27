@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRC-as-Code — compliance readiness from YAML · Harshdeep Singh</title>
+<meta name="description" content="GRC-as-Code case study: 112 controls across ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0, 36 cross-framework mappings, 57 check functions, HTML gap reports and snapshot diffs.">
+<meta property="og:title" content="GRC-as-Code — compliance readiness from YAML · Harshdeep Singh">
+<meta property="og:description" content="GRC-as-Code case study: 112 controls across ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0, 36 cross-framework mappings, 57 check functions, HTML gap reports and snapshot diffs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/grc-as-code/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/grc-as-code.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/grc-as-code/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">04</span>
+      <span class="project-date">Dec 2026</span>
+      <span class="status-tag tag-lab">Lab</span>
+      <span class="status-tag">ISO 27001 · SOC 2</span>
+    </div>
+    <h1 class="case-title">GRC-as-Code —<br><em>readiness, not a spreadsheet.</em></h1>
+    <p class="case-lead">Compliance-as-code for ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0: YAML controls, read-only connectors, deterministic checks and dated HTML gap reports with snapshot diffs.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">report/out/2026-12-27 · demo fixture profile</span>
+    </div>
+    <img src="/assets/shots/grc-as-code.jpg" alt="GRC readiness report showing 112 controls, a 36 percent weighted score and the fixture-data banner" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>112</b><span>controls across four frameworks</span></div>
+    <div class="case-stat"><b>57</b><span>check functions implemented</span></div>
+    <div class="case-stat"><b>36% → 100%</b><span>demo fixture → clean fixture</span></div>
+    <div class="case-stat"><b>111</b><span>pytest tests passing</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>Compliance evidence lives in spreadsheets, gets copied between audit cycles and goes stale the day after an audit. Different frameworks ask the same control questions in different words.</p>
+      <p>The project asks: can controls be YAML, evidence come from read-only connectors, scoring be deterministic, and every run leave a dated report and a diff you can review?</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>A Python compliance engine with a control catalogue, a connector layer, a report generator and a cross-framework crosswalk.</p>
+      <ul>
+        <li><strong>Catalogue:</strong> 112 controls — ISO/IEC 27001:2022 (55), SOC 2 TSC (25), India DPDP Act 2023 (15) and NIST CSF 2.0 (17) — 56 automated and 56 manual-evidence.</li>
+        <li><strong>Checks:</strong> 57 deterministic check functions (32 referenced by the catalogue) over 9 read-only connectors; pass / partial / fail / n/a / error states with severity weights.</li>
+        <li><strong>Crosswalk:</strong> 36 cross-framework mappings across the four frameworks, rendered into a crosswalk document.</li>
+        <li><strong>Reports:</strong> self-contained dated HTML gap report with findings, owners, remediation and evidence links; a snapshot diff tracks drift; GitHub Actions runs it daily.</li>
+        <li><strong>Policy mapper:</strong> dry-run chunks a sample policy into 9 chunks (980 tokens) with no network call or API key.</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Controls</b><em>112 YAML · 4 frameworks</em></li>
+        <li><span class="flow-step">02</span><b>Connectors</b><em>9 read-only · 57 checks</em></li>
+        <li><span class="flow-step">03</span><b>Evaluate</b><em>pass · partial · fail · n/a</em></li>
+        <li><span class="flow-step">04</span><b>Score</b><em>severity-weighted</em></li>
+        <li><span class="flow-step">05</span><b>Report</b><em>dated HTML gap register</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Snapshot diff</b><em>daily drift in GitHub Actions</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p>On the deliberately misconfigured <strong>demo fixture</strong> the engine scored <strong>36% weighted</strong> (59/165 points): 21 pass, 4 partial, 31 fail, 56 n/a, 0 error — 5 critical and 26 high gaps. On the <strong>clean fixture</strong> it scored <strong>100%</strong> (161/161).</p>
+      <p>Per-framework on the demo profile: ISO/IEC 27001:2022 42%, SOC 2 TSC 29%, India DPDP Act 2023 25%, NIST CSF 2.0 30%. All 111 pytest tests pass.</p>
+      <ul>
+        <li>Top findings: one IAM console user without MFA; an S3 bucket with no encryption or TLS-only policy; direct AdministratorAccess on an IAM user and a repo without protection.</li>
+        <li>Outputs: <code>results/2026-12-27.json</code>, <code>report/out/2026-12-27/index.html</code> and <code>diff.json</code>.</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> Readiness and gap assessment only — not an audit, certification or legal advice. Every number comes from clearly labelled offline fixture evidence; no live AWS, GitHub, Google Workspace or Microsoft 365 account was connected.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/grc-as-code" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/helpdesk-triage/">Next: Helpdesk AI Triage & SLA Bot <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Threat Detection Lab on AWS · Harshdeep Singh</title>
+<meta name="description" content="Cloud Threat Detection Lab case study: 7 Terraform modules, 20 CloudTrail detections in three dialects, an IAM privilege-escalation analyzer with 20 primitives and 17 passing tests — verified offline.">
+<meta property="og:title" content="Cloud Threat Detection Lab on AWS · Harshdeep Singh">
+<meta property="og:description" content="Cloud Threat Detection Lab case study: 7 Terraform modules, 20 CloudTrail detections in three dialects, an IAM privilege-escalation analyzer with 20 primitives and 17 passing tests — verified offline.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/cloud-threat-lab/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/cloud-threat-lab.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/cloud-threat-lab/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">02</span>
+      <span class="project-date">Dec 2026</span>
+      <span class="status-tag tag-lab">Lab</span>
+      <span class="status-tag">Terraform · CloudTrail</span>
+    </div>
+    <h1 class="case-title">Cloud Threat Detection Lab —<br><em>AWS, offline.</em></h1>
+    <p class="case-lead">A Terraform-defined free-tier AWS sandbox, 20 CloudTrail detection rules in three query dialects and an IAM privilege-escalation path analyzer — every part verified offline.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">iam-privesc-report · 7 principals · 5 admin paths</span>
+    </div>
+    <img src="/assets/shots/cloud-threat-lab.jpg" alt="IAM privilege-escalation report showing five admin paths found across seven principals in the sandbox fixture" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>20/20</b><span>CloudTrail rules matched on attack records</span></div>
+    <div class="case-stat"><b>0/20</b><span>rules matched on the benign corpus</span></div>
+    <div class="case-stat"><b>5</b><span>admin paths found across 7 principals</span></div>
+    <div class="case-stat"><b>17</b><span>tests passing — analyzer · normalizer · detection</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>AWS attacks — key creation, admin-policy attachment, trail deletion, STS abuse — are visible in CloudTrail, but testing detections normally requires a live account and a real bill. The lab needs to be repeatable, cheap and safe to tear down.</p>
+      <p>IAM privilege escalation is the other half: given an authorization snapshot, which principals can reach admin, and through which documented primitive?</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>A repository with Terraform infrastructure, a synthetic attack corpus, a local rule evaluator and an IAM path analyzer.</p>
+      <ul>
+        <li><strong>Terraform:</strong> seven modules — <code>logging</code> (S3 + CloudTrail trail + CloudWatch Logs), <code>iam-sandbox</code>, <code>s3-sandbox</code>, <code>network</code>, <code>detection-lambda</code>, <code>guardduty</code> and <code>budget</code> ($5 alert) — with a <code>safety_check.sh</code> that refuses mutating calls against the wrong account.</li>
+        <li><strong>Detections:</strong> 20 CloudTrail rules in <code>catalog.yaml</code>, each emitted as CloudWatch Logs Insights, Sentinel KQL and Splunk SPL, evaluated locally by a Python runner that mirrors the selection logic.</li>
+        <li><strong>IAM analyzer:</strong> reads <code>aws iam get-account-authorization-details</code> JSON and models 20 escalation primitives (P1–P20), wildcard policy matching, role trust policies, PassRole + service combinations, and ranks paths to admin with evidence and remediation.</li>
+        <li><strong>Attack scripts:</strong> Stratus Red Team, Pacu and manual CLI scenarios, plus CloudWatch and OpenSearch dashboards.</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Terraform</b><em>7 modules · free-tier guardrails</em></li>
+        <li><span class="flow-step">02</span><b>Attacks</b><em>Stratus · Pacu · manual CLI</em></li>
+        <li><span class="flow-step">03</span><b>CloudTrail</b><em>management events · Lambda normalize</em></li>
+        <li><span class="flow-step">04</span><b>Detect</b><em>20 rules × 3 query dialects</em></li>
+        <li><span class="flow-step">05</span><b>IAM analyzer</b><em>20 primitives → admin paths</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Offline eval</b><em>20/20 attack · 0/20 benign</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p>Offline evaluation matched <strong>20/20</strong> rules against a 56-record synthetic attack corpus and <strong>0/20</strong> against 21 benign records. The IAM analyzer reported 5 unconditional admin paths across 7 principals and 4 roles — for example <code>lab-role-mid → lab-role-admin</code> via P19 AssumeRole, and <code>lab-dev → lab-role-admin</code> in three hops.</p>
+      <p>Terraform <code>fmt</code>/<code>validate</code> passed on all seven modules plus the lab environment, and 17 tests pass: 8 analyzer, 3 normalizer and 6 detection tests.</p>
+      <ul>
+        <li>IAM analyzer fixture: 7 principals, 3 users, 4 roles, 1 group, 5 admin paths, all unconditional.</li>
+        <li>Rule catalog: 20 rules covering IAM, STS, S3, CloudTrail, VPC flow logs and SSM/Secrets.</li>
+        <li>Guardrails: $5 budget with 50%/100% alerts, billing alarm, tags on all resources, destroy checklist.</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> No AWS account was connected — the Terraform was validated offline, not applied, and no live CloudTrail evidence was collected. Detection results come from a synthetic corpus; the analyzer fixture is a hand-written scrubbed mirror of the IAM module, not an account export.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/cloud-threat-lab-aws" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/ai-agent-guard/">Next: AI Agent Runtime Guard <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

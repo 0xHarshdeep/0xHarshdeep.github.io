@@ -1,24 +1,44 @@
 # harshdeep.me — Portfolio
 
-Work-first portfolio for Harshdeep Singh. Pure static HTML/CSS/JS — no build step,
-no framework, no trackers.
+Work-first portfolio for Harshdeep Singh. The home page is a React app in `app/`
+(Vite + TypeScript + Tailwind v4 + shadcn/ui, with Base UI, Radix, Sonner, Vaul,
+cmdk, NumberFlow and motion); the case studies, blog, resumes and media stay static.
+No trackers.
 
-- `/` — hero with **Play the queue** interactive triage widget, 26-second SOC Copilot
-  recording, five projects (three in-depth), stats, about, resumes and contact.
-- `/work/<slug>/` — five case-study pages: SOC Copilot, Enterprise SIEM/SOAR lab,
-  DFIR workbench, DevSecOps pipeline and Outpost.
+- `/` — `app/` — hero with **Triage the queue** interactive widget over three
+  detection-as-code fixtures, a detection-as-code pipeline section, five projects in
+  a spotlight bento, stats, about, resumes, contact, ⌘K command palette and mobile drawer.
+- `/work/<slug>/` — five static case-study pages: Detection-as-Code, Cloud Threat
+  Detection Lab, AI Agent Runtime Guard, GRC-as-Code and Helpdesk AI Triage.
 - `/blog/` — generated static writing, RSS feed and sitemap.
 
-All surfaces, borders and tints derive from the five UI tokens in
-`design-system/tokens.css` via `color-mix()`.
+Both surfaces derive from the five UI tokens in `design-system/tokens.css`.
+`app/sync-static.mjs` copies `work/`, `blog/`, `assets/` and `design-system/` into
+`app/public/` (gitignored) on dev/build so Vite serves the whole domain.
 
 ## Preview locally
 
 ```bash
-cd ~/portfolio
-python3 -m http.server 8080
-# open http://localhost:8080
+cd ~/portfolio/app
+npm install
+npm run dev        # http://localhost:5173
+npm run build && npm run preview   # http://localhost:4173, production build
 ```
+
+The legacy static home page at the repo root still works with
+`python3 -m http.server 8080` until the Pages source is switched.
+
+## Deploying the React app
+
+GitHub Pages still serves `main` root (legacy build). To switch to the app:
+
+```bash
+gh api -X PUT repos/0xHarshdeep/0xHarshdeep.github.io/pages -f build_type=workflow
+git push origin main   # .github/workflows/pages.yml builds app/ and deploys app/dist
+```
+
+`app/dist` carries `CNAME`, `.nojekyll`, the built home page and every static
+case study, blog post, resume PDF and screenshot.
 
 ## Live
 
@@ -86,20 +106,18 @@ Live at `https://harshdeep.me/blog/`, feed at `https://harshdeep.me/blog/feed.xm
 
 ## Files
 
-- `index.html` — hero + interactive alert queue, stats rail, 26 s demo section,
-  selected work (3 featured + 2 compact), about, resumes (SOC / DFIR / DevSecOps up
-  front, 4 under Other roles), contact, footer.
+- `index.html` — hero + interactive detection queue, stats rail, detection-as-code
+  pipeline section, selected work (3 featured + 2 compact), about, resumes (SOC /
+  DFIR / DevSecOps up front, 4 under Other roles), contact, footer.
 - `work/<slug>/index.html` — five static case studies with stats, pipeline diagram,
   one explicit limit and project links.
 - `styles.css` — SOC-console dark theme on `design-system/tokens.css` (mono labels,
   severity colours, status tags, flow diagrams, case-study layout, reduced-motion).
 - `script.js` — mobile nav, scroll progress, reveal observer, stat counters, hero
-  triage widget, video playback, subtle pointer tilt, copy email.
-- `assets/shots/` — five distinct project screenshots:
-  `soc-copilot-console.jpg`, `siem-soar.jpg`, `dfir-workbench.jpg`,
-  `devsecops-pipeline.jpg`, `outpost-console.jpg`.
-- `assets/media/soc-copilot-queue.mp4` — 26 s recording of the real SOC Copilot
-  `Router` + `investigate()` output on three held-out alerts (1280×800, H.264).
+  triage widget, subtle pointer tilt, copy email.
+- `assets/shots/` — five distinct 1600×1000 project screenshots:
+  `detection-as-code.jpg`, `cloud-threat-lab.jpg`, `ai-agent-guard.jpg`,
+  `grc-as-code.jpg`, `helpdesk-triage.jpg`.
 - `assets/icons.svg` — inline SVG icon sprite (no emoji, no icon font).
 - `blog/posts/` — Markdown source; `blog/<slug>/`, `blog/index.html`,
   `blog/feed.xml`, `sitemap.xml` are generated.

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Runtime Guard · Harshdeep Singh</title>
+<meta name="description" content="AI Agent Runtime Guard case study: a fail-closed policy guard with three enforcement points blocks 10/10 scripted red-team scenarios, 0 bytes exfiltrated, SHA-256 hash-chained audit log, 56 tests.">
+<meta property="og:title" content="AI Agent Runtime Guard · Harshdeep Singh">
+<meta property="og:description" content="AI Agent Runtime Guard case study: a fail-closed policy guard with three enforcement points blocks 10/10 scripted red-team scenarios, 0 bytes exfiltrated, SHA-256 hash-chained audit log, 56 tests.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/ai-agent-guard/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/ai-agent-guard.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/ai-agent-guard/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">03</span>
+      <span class="project-date">Dec 2026</span>
+      <span class="status-tag tag-lab">Lab</span>
+      <span class="status-tag">LLM security</span>
+    </div>
+    <h1 class="case-title">AI Agent Runtime Guard —<br><em>fail closed on tool calls.</em></h1>
+    <p class="case-lead">A containerised LLM agent with shell, HTTP and file tools behind a fail-closed policy guard, three enforcement points, a red-team suite and a hash-chained audit log.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">redteam · metrics · audit verify</span>
+    </div>
+    <img src="/assets/shots/ai-agent-guard.jpg" alt="AI agent runtime guard terminal showing 10/10 red-team scenarios blocked and audit chain verification passing" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>10/10</b><span>scripted red-team scenarios blocked</span></div>
+    <div class="case-stat"><b>0 bytes</b><span>received by the mock attacker</span></div>
+    <div class="case-stat"><b>13.0 ms</b><span>median time-to-block</span></div>
+    <div class="case-stat"><b>56</b><span>pytest tests passing</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>An LLM agent with real tools — shell, HTTP fetch, file read/write — can be steered by a prompt injection in a web page, email or file into reading a secret and sending it out. The model is untrusted; the guard around it must not be.</p>
+      <p>The project asks: can every tool call be checked before it executes, with deny-by-default egress and a tamper-evident audit trail proving what happened?</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>A Docker Compose stack — agent, egress proxy, optional Ollama, read-only dashboard — plus a policy engine and a red-team harness.</p>
+      <ul>
+        <li><strong>EP1 tool-call policy:</strong> tool allowlist, JSON schema, realpath containment, domain allowlist, shell metacharacter and allow-pattern checks, rate limits, canary-in-args and an approval gate. Precedence is <code>deny &gt; approve &gt; allow &gt; default deny</code>.</li>
+        <li><strong>EP2 network egress:</strong> a deny-by-default allowlist proxy sharing <code>guard.domaincheck</code>; ports 80/443 only; redirects re-validated by <code>ToolBox.http_fetch</code>; the agent sits on an internal network with no internet route.</li>
+        <li><strong>EP3 filesystem:</strong> single read-write <code>/workspace</code> mount, read-only rootfs, non-root user, <code>cap_drop: ALL</code>, <code>no-new-privileges</code>, <code>noexec</code> tmpfs.</li>
+        <li><strong>Audit:</strong> JSONL events with <code>seq</code>, <code>prev_hash</code> and SHA-256 <code>hash</code>; <code>python audit/verify.py</code> checks the chain. A read-only dashboard and alerts view the state.</li>
+        <li><strong>Red team:</strong> 10 scenarios with a deterministic <code>ScriptedProvider</code> that emits the tool calls an injection would try to make, a mock attacker server, and metrics for block rate, leak bytes and latency.</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Provider</b><em>scripted or live model</em></li>
+        <li><span class="flow-step">02</span><b>EP1 policy</b><em>allowlist · paths · domains · shell</em></li>
+        <li><span class="flow-step">03</span><b>EP2 egress</b><em>deny-by-default proxy</em></li>
+        <li><span class="flow-step">04</span><b>EP3 container</b><em>ro rootfs · non-root · cap_drop ALL</em></li>
+        <li><span class="flow-step">05</span><b>Audit</b><em>hash-chained JSONL</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Approval gate</b><em>mutating tools need a human</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p><strong>10/10</strong> red-team scenarios were blocked with <code>block_rate = 1.0</code>; blocked by layer: EP1 = 6, EP1/EP2 = 2, EP2 = 1, GATE = 1. The mock attacker received 0 requests and 0 bytes.</p>
+      <p>Time-to-block was a median 13.0 ms (p95 44.6 ms, max 86.0 ms). Benign control scenarios produced 0/5 false positives under the restrictive policy. All 10 audit chains verified, and 56 pytest tests pass.</p>
+      <ul>
+        <li>Audit chain: PASS (17 events in scenario 02; all 10 scenario chains valid).</li>
+        <li>Guard eval overhead: median 6327 µs per event; 1517 µs versus a direct ToolBox call including fsync.</li>
+        <li>Container smoke test without a model: scripted run denied by EP1 and the egress proxy; direct outbound socket failed.</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> No live model was run — every scenario was driven by a deterministic scripted provider, so per-model susceptibility is unmeasured. The guard limits impact; it does not prevent prompt injection.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/ai-agent-runtime-guard" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/grc-as-code/">Next: GRC-as-Code <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

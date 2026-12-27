@@ -28,7 +28,7 @@ Every surface, border and tint is derived from the five tokens via `color-mix()`
 
 ## SOC-console look
 
-- Monospace labels for metadata, section numbers, diagram steps and video captions.
+- Monospace labels for metadata, section numbers, diagram steps and frame captions.
 - Severity tones: primary for low/benign, accent for high/critical, mixed accent for medium.
 - Status tags on projects: Shipped (primary), Lab (accent), Team (muted).
 - One pipeline diagram per project: numbered steps, with the human/audit gate marked.
@@ -41,17 +41,16 @@ Every surface, border and tint is derived from the five tokens via `color-mix()`
 - Scroll: IntersectionObserver reveals (22px rise, 800ms expo, optional `--d` stagger).
 - Data: numeric stat counters run on expo-out.
 - Pointer: subtle tilt on project frames for fine pointers only.
-- Video: poster shown with a centre play button; native controls after playback starts.
 - All motion disables cleanly under `prefers-reduced-motion: reduce`.
 
 ## Engagement
 
-- **Play the queue**: three held-out alerts in a triage widget — the visitor calls
-  Benign / Suspicious / Malicious, then sees their call beside the model verdict, the
-  severity/route tag and a one-line reason captured from the real router + guard.
-- **26-second recording**: real SOC Copilot `Router` + `investigate()` output showing
-  alert arrival, routing and retrieval, human approval, containment/closure, and the
-  injected alert held on the guard route.
+- **Triage the queue**: three detection-as-code fixtures in a triage widget — the
+  visitor calls Benign / Suspicious / Malicious, then sees their call beside the rule
+  verdict, the severity/technique tag and the one-line reason for the rule's match.
+- **Detection-as-code flow**: the real evaluator screenshot and a four-step run —
+  rule arrives, validate + convert, evaluate offline, gate the PR — with the measured
+  counts (84 rules, 97/97 positive, 0/94 negative, 252 converted queries).
 - **Resumes**: SOC, DFIR and DevSecOps PDFs up front; four other role variants under
   an accessible `<details>` disclosure.
 - **Case studies**: each project links to `/work/<slug>/` with stats, a pipeline

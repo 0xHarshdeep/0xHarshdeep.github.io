@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://harshdeep.me/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/blog/</loc>
@@ -13,23 +13,23 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://harshdeep.me/work/soc-copilot/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://harshdeep.me/work/detection-as-code/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://harshdeep.me/work/siem-soar/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://harshdeep.me/work/cloud-threat-lab/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://harshdeep.me/work/dfir-workbench/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://harshdeep.me/work/ai-agent-guard/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://harshdeep.me/work/devsecops-vapt/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://harshdeep.me/work/grc-as-code/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://harshdeep.me/work/outpost/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://harshdeep.me/work/helpdesk-triage/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

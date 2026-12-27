@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helpdesk AI Triage & SLA Analytics Bot · Harshdeep Singh</title>
+<meta name="description" content="Helpdesk AI Triage & SLA Bot case study: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard on 400 synthetic tickets.">
+<meta property="og:title" content="Helpdesk AI Triage & SLA Analytics Bot · Harshdeep Singh">
+<meta property="og:description" content="Helpdesk AI Triage & SLA Bot case study: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard on 400 synthetic tickets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshdeep.me/work/helpdesk-triage/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/helpdesk-triage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="canonical" href="https://harshdeep.me/work/helpdesk-triage/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="/#resumes">
+      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
+      Resume
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap case">
+  <a class="crumb" href="/#work">All work</a>
+
+  <header class="case-head">
+    <div class="project-top">
+      <span class="project-index">05</span>
+      <span class="project-date">Dec 2026</span>
+      <span class="status-tag tag-lab">Lab</span>
+      <span class="status-tag">FastAPI</span>
+    </div>
+    <h1 class="case-title">Helpdesk AI Triage & SLA —<br><em>intake to dashboard.</em></h1>
+    <p class="case-lead">FastAPI helpdesk automation: parses and dedupes tickets, classifies 12 categories and 4 priorities with a rules-first engine, suggests KB articles with BM25 and tracks SLA timers and breach risk.</p>
+  </header>
+
+  <figure class="frame case-figure reveal">
+    <div class="frame-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="frame-url">monthly_report_2026-03 · helpdesk operations</span>
+    </div>
+    <img src="/assets/shots/helpdesk-triage.jpg" alt="Helpdesk operations monthly report showing SLA compliance, backlog and ticket volume by category" width="1600" height="1000">
+  </figure>
+
+  <div class="case-stats">
+    <div class="case-stat"><b>100%</b><span>category accuracy on a 193-ticket test split</span></div>
+    <div class="case-stat"><b>98.5%</b><span>BM25 KB top-1 accuracy</span></div>
+    <div class="case-stat"><b>1.1 ms</b><span>median triage latency</span></div>
+    <div class="case-stat"><b>120</b><span>pytest tests passing</span></div>
+  </div>
+
+  <div class="case-body">
+    <section class="case-sec reveal">
+      <span class="mono-label">01 — Problem</span>
+      <h2>Why this was worth building</h2>
+      <p>Helpdesk tickets arrive by email and web form, repeat across threads, reopen after closure, and wait on SLA clocks nobody watches until a breach is reported.</p>
+      <p>The project asks: can an offline, reproducible pipeline handle intake, classification, KB suggestion, SLA tracking and a monthly report end to end — without depending on a live LLM?</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">02 — Build</span>
+      <h2>What I built</h2>
+      <p>A Python application with a FastAPI web form, CLI and static report generator, demonstrated on a reproducible synthetic dataset.</p>
+      <ul>
+        <li><strong>Intake:</strong> offline <code>.eml</code> folder or IMAP plus a FastAPI form; parses and normalises, dedupes thread replies, strips quoted text, records attachment metadata, flags suspicious attachments and detects reopens within 7 days.</li>
+        <li><strong>Classification:</strong> a rules-first classifier over 12 categories and 4 priorities; an optional local LLM fallback is wired in but disabled for this run (<code>LLM_ENABLED=false</code>).</li>
+        <li><strong>KB &amp; routing:</strong> BM25 index suggests the top-3 knowledge-base articles; queue routing by service and user; SLA due times on a business calendar with breach-risk scoring.</li>
+        <li><strong>Storage &amp; outputs:</strong> JSONL store and event log, HTML dashboard, static monthly report and ServiceNow CSV / Jira dry-run payloads.</li>
+      </ul>
+    </section>
+
+    <figure class="case-diagram reveal">
+      <figcaption class="mono-label">How it runs</figcaption>
+      <ol class="flow">
+        <li><span class="flow-step">01</span><b>Intake</b><em>eml / IMAP / FastAPI form</em></li>
+        <li><span class="flow-step">02</span><b>Dedupe</b><em>threads · quotes · reopens</em></li>
+        <li><span class="flow-step">03</span><b>Classify</b><em>12 categories · 4 priorities</em></li>
+        <li><span class="flow-step">04</span><b>KB suggest</b><em>BM25 top-3</em></li>
+        <li><span class="flow-step">05</span><b>SLA</b><em>due times · breach risk</em></li>
+        <li class="is-gate"><span class="flow-step">06</span><b>Dashboard</b><em>monthly report · exports</em></li>
+      </ol>
+    </figure>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">03 — Result</span>
+      <h2>What came out of it</h2>
+      <p>On the held-out 193-ticket test split the rules-only classifier reached <strong>100% category accuracy</strong> (macro-F1 1.000) and 98.5% KB top-1 (100% top-3); priority accuracy was 70.5% with 100% within one level and 100% P1 recall. Median triage latency was 1.1 ms and 120 pytest tests pass.</p>
+      <p>The March 2026 monthly report on 400 synthetic tickets showed 82.7% resolution-SLA compliance, 36-minute median first response, 23.8-hour median resolution and an 8.9% reopen rate.</p>
+      <ul>
+        <li>Out-of-distribution sanity check: 15% category accuracy on 40 OOD tickets — the honest failure mode of a keyword classifier.</li>
+        <li>Hand-written sanity set: 90.3% accuracy on 31 tickets.</li>
+        <li>0 of 400 triaged tickets needed the LLM fallback.</li>
+      </ul>
+      <p class="project-limit"><span>Limit</span> All metrics are on synthetic tickets and a hand-written sanity set from a rules-only run — no Ollama or real LLM was used, and these numbers show pipeline correctness, not production accuracy.</p>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">04 — Links</span>
+      <h2>Code and further reading</h2>
+      <div class="project-links">
+        <a class="text-link muted" href="https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+
+      </div>
+    </section>
+  </div>
+
+  <nav class="case-next" aria-label="Project navigation">
+    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
+    <a href="/work/detection-as-code/">Next: Detection-as-code <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
+    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
