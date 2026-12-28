@@ -460,3 +460,45 @@ img { display: block; max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* TOPIC HUBS */
+.blog-hubs { padding-bottom: clamp(48px, 6vw, 76px); }
+.hub-title {
+  margin-top: 12px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ui-almost-white);
+}
+.hub-title em { font-style: italic; color: var(--ui-accent); }
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-1);
+  transition: border-color 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.hub-card:hover { border-color: color-mix(in srgb, var(--ui-primary) 50%, var(--line)); transform: translateY(-2px); }
+.hub-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ui-primary);
+}
+.hub-card strong { font-family: var(--font-body, inherit); font-size: 1rem; font-weight: 600; color: var(--ui-almost-white); }
+.hub-link { font-size: 0.82rem; line-height: 1.55; color: var(--ink-soft); }
+.hub-refs { margin-top: 18px; font-size: 0.78rem; line-height: 1.8; color: var(--ink-soft); }
+.hub-refs a { color: var(--ui-primary); border-bottom: 1px solid color-mix(in srgb, var(--ui-primary) 40%, transparent); }
+@media (max-width: 760px) { .hub-grid { grid-template-columns: minmax(0, 1fr); } }

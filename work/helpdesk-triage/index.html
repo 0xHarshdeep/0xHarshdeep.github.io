@@ -4,14 +4,149 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Helpdesk AI Triage & SLA Analytics Bot · Harshdeep Singh</title>
-<meta name="description" content="Helpdesk AI Triage & SLA Bot case study: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard on 400 synthetic tickets.">
+<meta name="description" content="Helpdesk AI Triage & SLA Bot: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard — 400 tickets.">
 <meta property="og:title" content="Helpdesk AI Triage & SLA Analytics Bot · Harshdeep Singh">
-<meta property="og:description" content="Helpdesk AI Triage & SLA Bot case study: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard on 400 synthetic tickets.">
+<meta property="og:description" content="Helpdesk AI Triage & SLA Bot: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard — 400 tickets.">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Harshdeep Singh">
 <meta property="og:url" content="https://harshdeep.me/work/helpdesk-triage/">
 <meta property="og:image" content="https://harshdeep.me/assets/shots/helpdesk-triage.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Helpdesk AI Triage & SLA Analytics Bot · Harshdeep Singh">
+<meta name="twitter:description" content="Helpdesk AI Triage & SLA Bot: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard — 400 tickets.">
 <meta name="theme-color" content="#0b0e0d">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://harshdeep.me/work/helpdesk-triage/#software",
+      "name": "Helpdesk AI Triage & SLA Analytics Bot",
+      "headline": "Helpdesk AI Triage & SLA Analytics Bot",
+      "description": "Helpdesk AI Triage & SLA Bot: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard — 400 tickets.",
+      "url": "https://harshdeep.me/work/helpdesk-triage/",
+      "image": "https://harshdeep.me/assets/shots/helpdesk-triage.jpg",
+      "dateCreated": "2026-12",
+      "inLanguage": "en",
+      "creator": {
+        "@id": "https://harshdeep.me/#person"
+      },
+      "author": {
+        "@id": "https://harshdeep.me/#person"
+      },
+      "codeRepository": "https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot",
+      "programmingLanguage": [
+        "Python",
+        "HTML"
+      ],
+      "keywords": [
+        "FastAPI",
+        "helpdesk triage",
+        "SLA analytics",
+        "BM25",
+        "ticket classification",
+        "knowledge base search",
+        "Python"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "IT service management",
+          "sameAs": "https://fastapi.tiangolo.com/"
+        }
+      ],
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "FastAPI",
+          "sameAs": "https://fastapi.tiangolo.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Okapi BM25",
+          "sameAs": "https://en.wikipedia.org/wiki/Okapi_BM25"
+        },
+        {
+          "@type": "Thing",
+          "name": "rank_bm25",
+          "sameAs": "https://github.com/dorianbrown/rank_bm25"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "FastAPI documentation",
+          "url": "https://fastapi.tiangolo.com/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Okapi BM25",
+          "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://harshdeep.me/#website"
+      },
+      "mainEntityOfPage": "https://harshdeep.me/work/helpdesk-triage/",
+      "license": "https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot/blob/main/LICENSE"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://harshdeep.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://harshdeep.me/#work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Helpdesk AI Triage & SLA Analytics Bot",
+          "item": "https://harshdeep.me/work/helpdesk-triage/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://harshdeep.me/work/helpdesk-triage/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the Helpdesk AI Triage & SLA Analytics Bot do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It parses and dedupes tickets from email or a FastAPI form, classifies them across 12 categories and 4 priorities with a rules-first engine, suggests the top-3 knowledge-base articles using BM25, tracks SLA due times with breach-risk scoring and renders a monthly analytics dashboard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Were live LLMs or real helpdesk tickets used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All metrics are on 400 synthetic tickets and a hand-written sanity set from a rules-only run (LLM_ENABLED=false) — no Ollama or real LLM was used, and 0 of 400 tickets needed the LLM fallback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What accuracy did the triage pipeline reach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On a held-out 193-ticket test split the rules-only classifier reached 100% category accuracy (macro-F1 1.000), 98.5% KB top-1 (100% top-3) and 70.5% priority accuracy with 100% P1 recall; median triage latency was 1.1 ms and 120 pytest tests pass."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="canonical" href="https://harshdeep.me/work/helpdesk-triage/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +166,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="/#work">Work</a>
       <a href="/blog/">Writing</a>
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
     </nav>
     <a class="nav-cta" href="/#resumes">
@@ -56,6 +191,7 @@
     </div>
     <h1 class="case-title">Helpdesk AI Triage & SLA —<br><em>intake to dashboard.</em></h1>
     <p class="case-lead">FastAPI helpdesk automation: parses and dedupes tickets, classifies 12 categories and 4 priorities with a rules-first engine, suggests KB articles with BM25 and tracks SLA timers and breach risk.</p>
+    <p class="case-answer"><span>Direct answer</span><strong>Helpdesk AI Triage &amp; SLA Analytics Bot</strong> is a FastAPI helpdesk pipeline that dedupes and classifies tickets (12 categories, 4 priorities, BM25 KB suggestions), tracks SLA due times and renders monthly analytics — rules-only on 400 synthetic tickets, no live LLM.</p>
   </header>
 
   <figure class="frame case-figure reveal">
@@ -119,11 +255,41 @@
     </section>
 
     <section class="case-sec reveal">
-      <span class="mono-label">04 — Links</span>
+      <span class="mono-label">05 — FAQ</span>
+      <h2>Direct answers</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h3>What does the Helpdesk AI Triage &amp; SLA Analytics Bot do?</h3>
+        <p>It parses and dedupes tickets from email or a FastAPI form, classifies them across 12 categories and 4 priorities with a rules-first engine, suggests the top-3 knowledge-base articles using BM25, tracks SLA due times with breach-risk scoring and renders a monthly analytics dashboard.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Were live LLMs or real helpdesk tickets used?</h3>
+        <p>No. All metrics are on 400 synthetic tickets and a hand-written sanity set from a rules-only run (LLM_ENABLED=false) — no Ollama or real LLM was used, and 0 of 400 tickets needed the LLM fallback.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What accuracy did the triage pipeline reach?</h3>
+        <p>On a held-out 193-ticket test split the rules-only classifier reached 100% category accuracy (macro-F1 1.000), 98.5% KB top-1 (100% top-3) and 70.5% priority accuracy with 100% P1 recall; median triage latency was 1.1 ms and 120 pytest tests pass.</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">06 — Links</span>
       <h2>Code and further reading</h2>
       <div class="project-links">
         <a class="text-link muted" href="https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
 
+      </div>
+      <h3>Primary sources</h3>
+      <ul class="case-refs">
+        <li><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">FastAPI documentation</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Okapi_BM25" target="_blank" rel="noopener">Okapi BM25 — ranking function</a></li>
+        <li><a href="https://github.com/dorianbrown/rank_bm25" target="_blank" rel="noopener">rank_bm25 — BM25 implementation in Python</a></li>
+        <li><a href="https://docs.servicenow.com/" target="_blank" rel="noopener">ServiceNow documentation</a></li>
+      </ul>
+      <h3>Related work</h3>
+      <div class="case-related">
+        <a class="text-link muted" href="/work/grc-as-code/">GRC-as-Code — compliance readiness from YAML <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> <a class="text-link muted" href="/blog/helpdesk-triage-bm25-sla/">Build notes: rules-first helpdesk triage with BM25 and SLA timers <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
       </div>
     </section>
   </div>

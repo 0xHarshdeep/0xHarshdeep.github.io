@@ -40,7 +40,8 @@ export const TabsContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.Content
     ref={ref}
-    className={cn("mt-4 outline-none data-[state=active]:animate-in", className)}
+    forceMount
+    className={cn("mt-4 outline-none data-[state=active]:animate-in data-[state=inactive]:hidden", className)}
     {...props}
   />
 ));

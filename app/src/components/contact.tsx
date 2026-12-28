@@ -27,7 +27,7 @@ export function ContactSection() {
             <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs text-primary">04</span>
+                  <span className="font-mono text-xs text-primary">05</span>
                   <span className="hairline w-12" />
                   <span className="mono-label">Contact</span>
                 </div>

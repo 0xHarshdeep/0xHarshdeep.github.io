@@ -4,14 +4,155 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detection-as-code — rules, tested like code · Harshdeep Singh</title>
-<meta name="description" content="Detection-as-code case study: 84 Sigma rules with positive and negative fixtures, 252 converted Splunk SPL / Sentinel KQL / Elastic EQL queries, 59 ATT&CK techniques and CI gates.">
+<meta name="description" content="Detection-as-code case study: 84 Sigma rules with positive/negative fixtures, 252 converted SPL, KQL and EQL queries, 59 ATT&CK techniques and CI gates.">
 <meta property="og:title" content="Detection-as-code — rules, tested like code · Harshdeep Singh">
-<meta property="og:description" content="Detection-as-code case study: 84 Sigma rules with positive and negative fixtures, 252 converted Splunk SPL / Sentinel KQL / Elastic EQL queries, 59 ATT&CK techniques and CI gates.">
+<meta property="og:description" content="Detection-as-code case study: 84 Sigma rules with positive/negative fixtures, 252 converted SPL, KQL and EQL queries, 59 ATT&CK techniques and CI gates.">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Harshdeep Singh">
 <meta property="og:url" content="https://harshdeep.me/work/detection-as-code/">
 <meta property="og:image" content="https://harshdeep.me/assets/shots/detection-as-code.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detection-as-Code — Sigma library with CI gates · Harshdeep Singh">
+<meta name="twitter:description" content="Detection-as-code case study: 84 Sigma rules with positive/negative fixtures, 252 converted SPL, KQL and EQL queries, 59 ATT&CK techniques and CI gates.">
 <meta name="theme-color" content="#0b0e0d">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://harshdeep.me/work/detection-as-code/#software",
+      "name": "Detection-as-Code — Sigma library with CI gates",
+      "headline": "Detection-as-Code — Sigma library with CI gates",
+      "description": "Detection-as-code case study: 84 Sigma rules with positive/negative fixtures, 252 converted SPL, KQL and EQL queries, 59 ATT&CK techniques and CI gates.",
+      "url": "https://harshdeep.me/work/detection-as-code/",
+      "image": "https://harshdeep.me/assets/shots/detection-as-code.jpg",
+      "dateCreated": "2026-12",
+      "inLanguage": "en",
+      "creator": {
+        "@id": "https://harshdeep.me/#person"
+      },
+      "author": {
+        "@id": "https://harshdeep.me/#person"
+      },
+      "codeRepository": "https://github.com/0xHarshdeep/detection-as-code",
+      "programmingLanguage": [
+        "Python",
+        "YAML"
+      ],
+      "keywords": [
+        "Sigma",
+        "detection engineering",
+        "Splunk SPL",
+        "Sentinel KQL",
+        "Elastic EQL",
+        "MITRE ATT&CK",
+        "CI/CD",
+        "pySigma"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Detection engineering",
+          "sameAs": "https://attack.mitre.org/"
+        }
+      ],
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Sigma rule specification",
+          "sameAs": "https://github.com/SigmaHQ/sigma-specification"
+        },
+        {
+          "@type": "Thing",
+          "name": "sigma-cli",
+          "sameAs": "https://github.com/SigmaHQ/sigma-cli"
+        },
+        {
+          "@type": "Thing",
+          "name": "MITRE ATT&CK",
+          "sameAs": "https://attack.mitre.org/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Atomic Red Team",
+          "sameAs": "https://github.com/redcanaryco/atomic-red-team"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Sigma rule specification",
+          "url": "https://github.com/SigmaHQ/sigma-specification"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "MITRE ATT&CK",
+          "url": "https://attack.mitre.org/"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://harshdeep.me/#website"
+      },
+      "mainEntityOfPage": "https://harshdeep.me/work/detection-as-code/",
+      "license": "https://github.com/0xHarshdeep/detection-as-code/blob/main/LICENSE"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://harshdeep.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://harshdeep.me/#work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Detection-as-Code — Sigma library with CI gates",
+          "item": "https://harshdeep.me/work/detection-as-code/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://harshdeep.me/work/detection-as-code/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is detection-as-code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Detection-as-code is the practice of keeping detection rules as versioned source with tests and CI gates. This project stores 84 Sigma YAML rules with positive and negative fixtures, converts each rule to Splunk SPL, Microsoft Sentinel KQL and Elastic EQL, and fails CI when validation, conversion, coverage or tests break."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many Sigma rules and converted queries are in the library?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "84 Sigma rules across Windows/Sysmon, Linux auditd, AWS CloudTrail, Zeek and identity logs, converted to 252 queries — 84 Splunk SPL, 84 Sentinel KQL and 84 Elastic EQL. The rules cover 59 MITRE ATT&CK techniques across 13 tactics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Were the converted queries run against a live SIEM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The queries were reviewed for correctness but not executed against live Splunk, Sentinel or Elastic; the Atomic Red Team mapping (44 rules to 47 tests) is a mapping, not an execution log. All results are measured offline from the repository."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="canonical" href="https://harshdeep.me/work/detection-as-code/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +172,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="/#work">Work</a>
       <a href="/blog/">Writing</a>
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
     </nav>
     <a class="nav-cta" href="/#resumes">
@@ -56,6 +197,7 @@
     </div>
     <h1 class="case-title">Detection-as-code —<br><em>rules, tested like code.</em></h1>
     <p class="case-lead">84 Sigma rules across five log sources, each with a positive and a negative fixture, converted to 252 Splunk SPL / Sentinel KQL / Elastic EQL queries and gated by CI.</p>
+    <p class="case-answer"><span>Direct answer</span><strong>Detection-as-code</strong> keeps detection rules as versioned source with tests and CI gates: 84 Sigma YAML rules, 84 positive and 84 negative fixtures, 252 converted queries across Splunk SPL, Microsoft Sentinel KQL and Elastic EQL, and 59 MITRE ATT&amp;CK techniques gated on every push.</p>
   </header>
 
   <figure class="frame case-figure reveal">
@@ -121,11 +263,46 @@
     </section>
 
     <section class="case-sec reveal">
-      <span class="mono-label">04 — Links</span>
+      <span class="mono-label">05 — FAQ</span>
+      <h2>Direct answers</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h3>What is detection-as-code?</h3>
+        <p>Detection-as-code is the practice of keeping detection rules as versioned source with tests and CI gates. This project stores 84 Sigma YAML rules with positive and negative fixtures, converts each rule to Splunk SPL, Microsoft Sentinel KQL and Elastic EQL, and fails CI when validation, conversion, coverage or tests break.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How many Sigma rules and converted queries are in the library?</h3>
+        <p>84 Sigma rules across Windows/Sysmon, Linux auditd, AWS CloudTrail, Zeek and identity logs, converted to 252 queries — 84 Splunk SPL, 84 Sentinel KQL and 84 Elastic EQL. The rules cover 59 MITRE ATT&amp;CK techniques across 13 tactics.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Were the converted queries run against a live SIEM?</h3>
+        <p>No. The queries were reviewed for correctness but not executed against live Splunk, Sentinel or Elastic; the Atomic Red Team mapping (44 rules to 47 tests) is a mapping, not an execution log. All results are measured offline from the repository.</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">06 — Links</span>
       <h2>Code and further reading</h2>
       <div class="project-links">
         <a class="text-link muted" href="https://github.com/0xHarshdeep/detection-as-code" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
         <a class="text-link" href="/#demo">See the pipeline flow <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      </div>
+      <h3>Primary sources</h3>
+      <ul class="case-refs">
+        <li><a href="https://github.com/SigmaHQ/sigma-specification" target="_blank" rel="noopener">Sigma rule specification (SigmaHQ)</a></li>
+        <li><a href="https://github.com/SigmaHQ/sigma-cli" target="_blank" rel="noopener">sigma-cli — Sigma conversion tool</a></li>
+        <li><a href="https://github.com/SigmaHQ/pySigma" target="_blank" rel="noopener">pySigma — Sigma conversion library</a></li>
+        <li><a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK knowledge base</a></li>
+        <li><a href="https://github.com/redcanaryco/atomic-red-team" target="_blank" rel="noopener">Atomic Red Team tests</a></li>
+        <li><a href="https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/WhatsInThisManual" target="_blank" rel="noopener">Splunk Search Processing Language reference</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/sentinel/kusto-overview" target="_blank" rel="noopener">Microsoft Sentinel KQL overview</a></li>
+        <li><a href="https://www.elastic.co/docs/explore-analyze/query-filter/languages/eql" target="_blank" rel="noopener">Elastic Event Query Language (EQL)</a></li>
+        <li><a href="https://docs.github.com/en/actions" target="_blank" rel="noopener">GitHub Actions documentation</a></li>
+      </ul>
+      <h3>Related work</h3>
+      <div class="case-related">
+        <a class="text-link muted" href="/work/cloud-threat-lab/">Cloud Threat Detection Lab on AWS <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> <a class="text-link muted" href="/blog/detection-as-code-sigma-ci-pipeline/">Build notes: how the Sigma CI pipeline works <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
       </div>
     </section>
   </div>

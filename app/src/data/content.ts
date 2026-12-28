@@ -404,6 +404,37 @@ export const DEMO_STEPS = [
   },
 ];
 
+export const FAQ = [
+  {
+    q: "What does Harshdeep Singh build?",
+    a: "Detection engineering, cloud security and security-automation projects: a Sigma detection-as-code library with CI gates, an AWS CloudTrail detection lab with an IAM privilege-escalation analyzer, a runtime guard for LLM agents, GRC-as-code compliance checks and a helpdesk triage bot.",
+  },
+  {
+    q: "What is detection-as-code?",
+    a: "Detection-as-code treats detection rules as versioned source code: Sigma YAML rules, positive and negative test fixtures, automatic conversion to Splunk SPL, Microsoft Sentinel KQL and Elastic EQL, and CI gates that fail when validation, conversion, coverage or tests break.",
+  },
+  {
+    q: "Does Harshdeep Singh have SOC or cloud security experience?",
+    a: "Through five self-directed, fixture-tested security projects and a 30+ session Amroha Police cybersecurity training programme (APCSIP-25, Jun–Jul 2025). This is project and training experience, not prior production SOC employment.",
+  },
+  {
+    q: "Which security tools does Harshdeep Singh use?",
+    a: "Sigma, sigma-cli / pySigma, Splunk SPL, Sentinel KQL, Elastic EQL, AWS CloudTrail, MITRE ATT&CK, Atomic Red Team, Terraform, Docker Compose, GitHub Actions, pytest, FastAPI, BM25 and Python — with ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0 for the GRC work.",
+  },
+  {
+    q: "Is Harshdeep Singh open to internships and entry-level roles?",
+    a: "Yes — SOC analyst, detection engineering and cloud security internships and entry-level roles. The fastest contact is harshdeep@harshdeep.me; he is based in Phagwara, Punjab, India and replies within a day.",
+  },
+  {
+    q: "Where did Harshdeep Singh study?",
+    a: "Lovely Professional University, Phagwara, Punjab — B.Tech Computer Science & Engineering, 2023–2027 (CGPA 7.8). He also holds the Google Cybersecurity Professional Certificate and Cisco Cyber Threat Management, and is working toward CompTIA Security+.",
+  },
+  {
+    q: "Are the project numbers verified against live systems?",
+    a: "No. Every number on this site is measured offline from each repository against fixtures or synthetic data; no live SIEM, AWS account or LLM was used for the reported results. Each project states its limit.",
+  },
+];
+
 export const RECORD = [
   {
     key: "Education",

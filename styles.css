@@ -1031,6 +1031,67 @@ h1, h2, h3, p, figure, dl, dd, ol, ul { margin-top: 0; }
   font-size: 0.78rem;
   color: var(--ink);
 }
+.case-sec h3 {
+  margin: 22px 0 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.case-sec a {
+  color: var(--ui-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--ui-primary) 45%, transparent);
+  transition: text-decoration-color 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+.case-sec a:hover { text-decoration-color: var(--ui-primary); }
+.case-refs { list-style: none; padding-left: 0; }
+.case-refs li { margin-bottom: 8px; }
+.case-related { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
+.case-answer {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  max-width: 780px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--ui-primary);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+.case-answer strong { color: var(--ink); font-weight: 600; }
+.case-answer > span {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ui-primary);
+}
+.faq-list { display: grid; gap: 10px; margin: 0; }
+.faq-item {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+}
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.faq-item p { margin: 0; font-size: 0.86rem; line-height: 1.68; color: var(--ink-soft); }
+.faq-item p + p { margin-top: 6px; }
+.faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 1000px; margin-top: 26px; }
+@media (max-width: 860px) { .faq-grid { grid-template-columns: minmax(0, 1fr); } }
 .case-diagram { margin: 2px 0 0; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-1); }
 .case-diagram figcaption { margin-bottom: 12px; }
 .case-kv { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 0; }
@@ -1160,4 +1221,16 @@ h1, h2, h3, p, figure, dl, dd, ol, ul { margin-top: 0; }
     translate: none !important;
   }
   .project-visual .frame { transform: none !important; }
+}
+
+/* Mobile readability floor: anything with text stays legible on a 360px phone. */
+@media (max-width: 760px) {
+  .mono-label, .hero-meta, .q-actions button, .q-actions a,
+  .queue-count, .queue-table th, .sec-num, .case-label,
+  .score-row span, .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+  .q-actions button { min-height: 44px; }
+  a, button { min-height: 32px; }
 }

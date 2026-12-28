@@ -5,13 +5,48 @@
     <link>https://harshdeep.me/blog/</link>
     <description>Security engineering, detection &amp; operations — notes and writeups.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Three enforcement points for an LLM agent — runtime guard notes</title>
+      <link>https://harshdeep.me/blog/llm-agent-runtime-guard/</link>
+      <guid isPermaLink="true">https://harshdeep.me/blog/llm-agent-runtime-guard/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Tool-call policy, deny-by-default egress and container hardening around an LLM agent — 10/10 scripted red-team scenarios blocked, 0 bytes exfiltrated.</description>
+    </item>
+    <item>
+      <title>Rules-first helpdesk triage with BM25 and SLA timers</title>
+      <link>https://harshdeep.me/blog/helpdesk-triage-bm25-sla/</link>
+      <guid isPermaLink="true">https://harshdeep.me/blog/helpdesk-triage-bm25-sla/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>FastAPI intake, a rules-first 12-category classifier, BM25 knowledge-base suggestions, SLA breach-risk scoring and a monthly dashboard, on 400 synthetic tickets.</description>
+    </item>
+    <item>
+      <title>Offline readiness scoring with GRC-as-code — ISO 27001, SOC 2, DPDP and CSF</title>
+      <link>https://harshdeep.me/blog/grc-as-code-offline-readiness/</link>
+      <guid isPermaLink="true">https://harshdeep.me/blog/grc-as-code-offline-readiness/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>112 YAML controls, 36 cross-framework mappings and 57 check functions that turn compliance evidence into dated HTML gap reports and snapshot diffs.</description>
+    </item>
+    <item>
+      <title>How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL</title>
+      <link>https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/</link>
+      <guid isPermaLink="true">https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.</description>
+    </item>
+    <item>
+      <title>Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill</title>
+      <link>https://harshdeep.me/blog/cloudtrail-detection-lab-offline/</link>
+      <guid isPermaLink="true">https://harshdeep.me/blog/cloudtrail-detection-lab-offline/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.</description>
+    </item>
     <item>
       <title>I gave my portfolio its own domain — and hit a stale GitHub Pages takeover</title>
       <link>https://harshdeep.me/blog/harshdeep-me-domain-takeover/</link>
       <guid isPermaLink="true">https://harshdeep.me/blog/harshdeep-me-domain-takeover/</guid>
       <pubDate>Wed, 23 Dec 2026 09:00:00 +0000</pubDate>
-      <description>The free .me domain from the GitHub Student Pack was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</description>
+      <description>The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</description>
     </item>
   </channel>
 </rss>

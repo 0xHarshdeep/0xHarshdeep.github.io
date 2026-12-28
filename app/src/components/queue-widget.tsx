@@ -71,7 +71,7 @@ export function QueueWidget({ runSignal }: { runSignal: number }) {
   }
 
   return (
-    <SpotlightCard className="p-0" aria-label="Play the queue — interactive alert triage">
+    <SpotlightCard className="p-0" aria-label="Triage the queue — interactive alert triage">
       <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
         <div className="flex items-center gap-3">
           <div className="flex gap-1.5" aria-hidden="true">
@@ -79,7 +79,7 @@ export function QueueWidget({ runSignal }: { runSignal: number }) {
             <span className="size-2 rounded-full bg-amber-300/60" />
             <span className="size-2 rounded-full bg-primary/60" />
           </div>
-          <span className="mono-label text-fg/70">Play the queue</span>
+          <span className="mono-label text-fg/70">Triage the queue</span>
         </div>
         <div className="flex items-center gap-3">
           <span className="font-mono text-[0.68rem] tracking-wider text-muted tabular-nums">
@@ -150,7 +150,7 @@ export function QueueWidget({ runSignal }: { runSignal: number }) {
                   })}
                 </div>
                 <p className="mt-3 font-mono text-[0.63rem] tracking-wide text-muted/70">
-                  3 held-out alerts · verdicts captured from the real router + guard
+                  3 fixture-tested rules · paired positive and negative events
                 </p>
               </>
             ) : (
@@ -166,7 +166,7 @@ export function QueueWidget({ runSignal }: { runSignal: number }) {
                     </p>
                   </div>
                   <div className="rounded-xl border border-line bg-bg/40 px-3 py-2.5">
-                    <span className="mono-label">Model verdict</span>
+                    <span className="mono-label">Rule verdict</span>
                     <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-fg">
                       {matched}
                       <span
@@ -183,7 +183,7 @@ export function QueueWidget({ runSignal }: { runSignal: number }) {
                 <p className="mt-3 text-[0.82rem] leading-relaxed text-fg/75">{alert.reason}</p>
                 <div className="mt-2 flex items-center justify-between font-mono text-[0.63rem] tracking-wide text-muted/75">
                   <span>{alert.extra}</span>
-                  <span>router latency {alert.latency}</span>
+                  <span>fixture check: {alert.latency}</span>
                 </div>
                 <button
                   type="button"

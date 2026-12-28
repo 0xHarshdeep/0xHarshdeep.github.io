@@ -10,6 +10,7 @@ import { Demo } from "@/components/demo";
 import { WorkSection } from "@/components/work";
 import { AboutSection } from "@/components/about";
 import { ResumesSection } from "@/components/resumes";
+import { FaqSection } from "@/components/faq";
 import { ContactSection } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
@@ -67,6 +68,7 @@ export default function App() {
           <WorkSection />
           <AboutSection />
           <ResumesSection />
+          <FaqSection />
           <ContactSection />
         </main>
         <Footer />

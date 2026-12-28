@@ -9,6 +9,7 @@ export function Accordion({
 }: React.ComponentProps<typeof BaseAccordion.Root>) {
   return (
     <BaseAccordion.Root
+      keepMounted
       className={cn("flex w-full flex-col divide-y divide-line border-y border-line", className)}
       {...props}
     />

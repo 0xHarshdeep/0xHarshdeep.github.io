@@ -11,10 +11,42 @@ No trackers.
 - `/work/<slug>/` — five static case-study pages: Detection-as-Code, Cloud Threat
   Detection Lab, AI Agent Runtime Guard, GRC-as-Code and Helpdesk AI Triage.
 - `/blog/` — generated static writing, RSS feed and sitemap.
+- `/about/` — long-form About / profile page (education, certifications, projects, contact)
+  with `ProfilePage` + `Person` JSON-LD; linked from every nav and footer.
 
 Both surfaces derive from the five UI tokens in `design-system/tokens.css`.
-`app/sync-static.mjs` copies `work/`, `blog/`, `assets/` and `design-system/` into
-`app/public/` (gitignored) on dev/build so Vite serves the whole domain.
+`app/sync-static.mjs` copies `about/`, `work/`, `blog/`, `assets/` and `design-system/`
+into `app/public/` (gitignored) on dev/build so Vite serves the whole domain.
+
+## SEO
+
+- `npm run build` prerenders the React home page (`app/prerender.mjs` +
+  `app/src/entry-server.tsx`) so `app/dist/index.html` ships the full H1, projects,
+  stats, about, resumes and accordion/tab text before JavaScript runs; the client
+  hydrates that markup. `Reveal` and `NumberStat` render visible text server-side
+  (no `opacity:0` or `0` placeholders).
+- Every page has a unique title (15–70 chars), meta description (70–165 chars),
+  canonical URL on `https://harshdeep.me`, Open Graph/Twitter tags, one `<h1>`,
+  alt text and width/height on images, and valid JSON-LD:
+  - `/` (root `index.html` and prerendered `app/dist/index.html`): `WebSite`
+    (`#website`) + `ProfilePage` (`#webpage`) + `Person` (`#person` — the canonical
+    `@id` reused across the site) + `ItemList` (`#projects`) + `FAQPage` (`#faq`).
+    The React app renders an equivalent visible FAQ section (`app/src/components/faq.tsx`).
+  - `/about/`: `ProfilePage` + the same `Person` `#person` (education, credentials,
+    awards, `knowsAbout`, `sameAs`) + `BreadcrumbList`.
+  - each `/work/<slug>/`: `SoftwareSourceCode` (creator → `#person`, `codeRepository`,
+    `programmingLanguage`, `keywords`, `about`/`mentions`/`citation` things) +
+    `FAQPage` (3 Q&A) + `BreadcrumbList`.
+  - `/blog/`: `Blog` (`#blog`, posts → `#person`) + `BreadcrumbList`; each post:
+    `BlogPosting` (`#article`, author/publisher → `#person`, `isPartOf` → `#blog`) +
+    `BreadcrumbList`.
+- Passage optimization: every case study opens with a visible direct answer
+  (`.case-answer`), an FAQ section, `Primary sources` outbound links (OBLs) and
+  `Related work` links; the About page has an "In one sentence" passage, a standards
+  list and credential links. Each case study has a matching blog writeup; the blog
+  index has a topic-hubs block linking the five projects, About, and primary sources.
+- `sitemap.xml` lists all 14 URLs with `lastmod`; `robots.txt` points at it.
+- `scripts/check.py` enforces all of the above; CI runs it on every push.
 
 ## Preview locally
 
@@ -92,6 +124,9 @@ number in text sources and resume PDFs; resume paths; blog freshness and `node -
 ## Writing / blog
 
 Markdown posts live in `blog/posts/YYYY-MM-DD-slug.md` (see `_TEMPLATE.md`).
+Each post is the long-form companion to one `/work/<slug>/` case study, with a
+direct-answer opening paragraph, descriptive H2/H3 headings, at least one outbound
+link to a primary source, and cross-links to the sibling posts and case study.
 A zero-dependency script generates the static pages, index, RSS feed and sitemap:
 
 ```bash

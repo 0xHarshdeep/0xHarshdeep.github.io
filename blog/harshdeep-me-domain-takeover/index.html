@@ -3,14 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I gave my portfolio its own domain — and hit a stale GitHub Pages takeover — Harshdeep Singh</title>
-<meta name="description" content="The free .me domain from the GitHub Student Pack was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.">
+<title>Stale GitHub Pages takeover on a new domain — Harshdeep Singh</title>
+<meta name="description" content="The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.">
 <link rel="canonical" href="https://harshdeep.me/blog/harshdeep-me-domain-takeover/">
-<meta property="og:title" content="I gave my portfolio its own domain — and hit a stale GitHub Pages takeover — Harshdeep Singh">
-<meta property="og:description" content="The free .me domain from the GitHub Student Pack was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.">
+<meta property="og:title" content="Stale GitHub Pages takeover on a new domain — Harshdeep Singh">
+<meta property="og:description" content="The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Harshdeep Singh">
 <meta property="og:url" content="https://harshdeep.me/blog/harshdeep-me-domain-takeover/">
+<meta property="og:image" content="https://harshdeep.me/assets/shots/detection-as-code.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0e0d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/#article", "headline": "I gave my portfolio its own domain — and hit a stale GitHub Pages takeover", "description": "The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "isPartOf": {"@id": "https://harshdeep.me/blog/#blog"}, "mainEntityOfPage": {"@id": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/#webpage"}, "url": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/", "image": "https://harshdeep.me/assets/shots/detection-as-code.jpg", "keywords": "GitHub Pages, DNS, Security, Building in public", "articleSection": "GitHub Pages", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "I gave my portfolio its own domain — and hit a stale GitHub Pages takeover", "item": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/"}]}]}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,6 +23,8 @@
 <link rel="stylesheet" href="/design-system/tokens.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta name="author" content="Harshdeep Singh">
 </head>
 <body class="blog">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +34,7 @@
     <nav class="blog-nav-links" aria-label="Primary">
       <a href="/blog/" class="is-active">Writing</a>
       <a href="/#work">Work</a>
-      <a href="/#fit">Fit check</a>
+      <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
     </nav>
     <a class="nav-cta" href="/#resumes">Resume</a>
@@ -38,7 +45,7 @@
     <header class="post-header wrap">
       <p class="blog-eyebrow"><a href="/blog/">← All writing</a></p>
       <h1>I gave my portfolio its own domain — and hit a stale GitHub Pages takeover</h1>
-      <p class="post-summary">The free .me domain from the GitHub Student Pack was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</p>
+      <p class="post-summary">The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</p>
       <div class="post-meta">
         <time datetime="2026-12-23">Dec 23, 2026</time>
         <span>5 min read</span>
@@ -100,7 +107,7 @@ gh api repos/0xHarshdeep/0xHarshdeep.github.io/pages \
   --jq &#x27;{protected_domain_state,https_enforced}&#x27;</code></pre>
 <h2>What I&#x27;d check next time</h2>
 <ol><li><strong>Verify the domain before pointing DNS at it.</strong> The TXT challenge is quick, and it is the difference between &quot;my site is live&quot; and &quot;someone else&#x27;s site is live on my domain.&quot;</li><li><strong>Test all four combinations:</strong> <code>http://</code> and <code>https://</code>, apex and <code>www</code>. A cached HTTP response on port 80 can hide a correct HTTPS deployment for the cache TTL.</li><li><strong>Check the Pages API state, not just DNS.</strong> <code>cname</code> and <code>https_certificate.state</code> tell you what GitHub thinks is true.</li><li><strong>Keep the TXT record.</strong> Removing it can let the domain be claimed elsewhere if the Pages site is ever detached.</li><li><strong>Pin certificate issuance with CAA.</strong> A new domain with no CAA record lets any public CA issue for it; <code>0 issue &quot;&lt;your CA&gt;&quot;</code> closes that without touching the live site.</li><li><strong>Automate the boring checks.</strong> This repo now runs a small integrity script plus Gitleaks and Semgrep on every push, so broken links, missing resumes or leaked secrets fail before deploy. The integrity script also scans the resume PDFs, since the phone number had quietly stayed there after I removed it from the site.</li></ol>
-<p>The portfolio is live at <a href="https://harshdeep.me" target="_blank" rel="noopener">harshdeep.me</a>, and this blog is generated by a small dependency-free Python script from Markdown files. Feed is at <a href="/blog/feed.xml">/blog/feed.xml</a>.</p>
+<p>The portfolio is live at <a href="https://harshdeep.me" target="_blank" rel="noopener">harshdeep.me</a>, the current security projects are under <a href="/work/detection-as-code/">selected work</a> (detection-as-code, cloud threat lab, LLM agent guard, GRC-as-code and helpdesk triage), and this blog is generated by a small dependency-free Python script from Markdown files. Feed is at <a href="/blog/feed.xml">/blog/feed.xml</a>.</p>
     </div>
   </article>
   <nav class="post-nav wrap" aria-label="Post navigation">

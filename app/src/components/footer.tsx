@@ -9,6 +9,9 @@ export function Footer() {
           trackers.
         </p>
         <div className="flex items-center gap-5">
+          <a href="/about/" className="transition-colors hover:text-fg">
+            About
+          </a>
           <a href="/blog/feed.xml" className="transition-colors hover:text-fg">
             RSS
           </a>

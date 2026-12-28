@@ -2,11 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://harshdeep.me/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://harshdeep.me/about/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/blog/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://harshdeep.me/blog/llm-agent-runtime-guard/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://harshdeep.me/blog/helpdesk-triage-bm25-sla/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://harshdeep.me/blog/grc-as-code-offline-readiness/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://harshdeep.me/blog/cloudtrail-detection-lab-offline/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/blog/harshdeep-me-domain-takeover/</loc>
@@ -14,22 +38,22 @@
   </url>
   <url>
     <loc>https://harshdeep.me/work/detection-as-code/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/work/cloud-threat-lab/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/work/ai-agent-guard/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/work/grc-as-code/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/work/helpdesk-triage/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

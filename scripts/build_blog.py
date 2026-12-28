@@ -21,6 +21,7 @@ Pass --check to verify generated files are up to date without writing.
 from __future__ import annotations
 
 import argparse
+import json
 import datetime as dt
 import html
 import pathlib
@@ -219,6 +220,7 @@ def parse_post(path: pathlib.Path) -> dict:
         "slug": slug,
         "path": path,
         "title": meta["title"],
+        "seo_title": meta.get("seo_title") or f"{meta['title']} — {SITE_TITLE}",
         "summary": meta.get("summary", ""),
         "date": date,
         "date_iso": date.isoformat(),
@@ -230,7 +232,27 @@ def parse_post(path: pathlib.Path) -> dict:
     }
 
 
-def page_head(title: str, description: str, canonical: str, extra_meta: str = "") -> str:
+def page_head(
+    title: str,
+    description: str,
+    canonical: str,
+    extra_meta: str = "",
+    *,
+    og_type: str = "article",
+    og_image: str | None = None,
+    json_ld: dict | None = None,
+) -> str:
+    image_meta = (
+        f'<meta property="og:image" content="{esc(og_image)}">\n'
+        f'<meta name="twitter:card" content="summary_large_image">\n'
+        if og_image
+        else ""
+    )
+    ld_meta = (
+        f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>\n'
+        if json_ld
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -241,9 +263,11 @@ def page_head(title: str, description: str, canonical: str, extra_meta: str = ""
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="{esc(SITE_TITLE)}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta name="theme-color" content="#0b0e0d">
+{image_meta}<meta name="theme-color" content="#0b0e0d">
+{ld_meta}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -264,7 +288,7 @@ def nav_html(active: str = "") -> str:
     <nav class="blog-nav-links" aria-label="Primary">
       {link('/blog/', 'Writing', 'writing')}
       {link('/#work', 'Work', 'work')}
-      {link('/#fit', 'Fit check', 'fit')}
+      {link('/about/', 'About', 'about')}
       {link('/#contact', 'Contact', 'contact')}
     </nav>
     <a class="nav-cta" href="/#resumes">Resume</a>
@@ -306,6 +330,43 @@ def render_index(posts: list[dict]) -> str:
         f"Writing — {SITE_TITLE}",
         "Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.",
         f"{SITE_URL}/blog/",
+        og_type="website",
+        og_image=f"{SITE_URL}/assets/shots/detection-as-code.jpg",
+        json_ld={
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Blog",
+                    "@id": f"{SITE_URL}/blog/#blog",
+                    "name": f"Writing — {SITE_TITLE}",
+                    "url": f"{SITE_URL}/blog/",
+                    "description": "Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.",
+                    "inLanguage": "en",
+                    "isPartOf": {"@id": f"{SITE_URL}/#website"},
+                    "author": {"@id": f"{SITE_URL}/#person"},
+                    "publisher": {"@id": f"{SITE_URL}/#person"},
+                    "blogPost": [
+                        {
+                            "@type": "BlogPosting",
+                            "@id": f"{SITE_URL}/blog/{p['slug']}/#article",
+                            "headline": p["title"],
+                            "url": f"{SITE_URL}/blog/{p['slug']}/",
+                            "datePublished": p["date_iso"],
+                            "dateModified": p["date_iso"],
+                            "author": {"@id": f"{SITE_URL}/#person"},
+                        }
+                        for p in posts
+                    ],
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Writing", "item": f"{SITE_URL}/blog/"},
+                    ],
+                },
+            ],
+        },
     )}
 <body class="blog">
 <a class="skip" href="#main">Skip to content</a>
@@ -319,6 +380,19 @@ def render_index(posts: list[dict]) -> str:
   </section>
   <section class="blog-list wrap" aria-label="Posts">
 {chr(10).join(cards)}
+  </section>
+  <section class="blog-hubs wrap" aria-label="Topic hubs">
+    <p class="blog-eyebrow">Topic hubs</p>
+    <h2 class="hub-title">Each writeup belongs to a <em>project and a source.</em></h2>
+    <div class="hub-grid">
+      <a class="hub-card" href="/work/detection-as-code/"><span class="hub-tag">Detection engineering</span><strong>Detection-as-Code</strong><span class="hub-link">84 Sigma rules, 252 converted queries, 59 ATT&amp;CK techniques →</span></a>
+      <a class="hub-card" href="/work/cloud-threat-lab/"><span class="hub-tag">Cloud security</span><strong>Cloud Threat Detection Lab on AWS</strong><span class="hub-link">20 CloudTrail rules, 20 IAM escalation primitives, Terraform sandbox →</span></a>
+      <a class="hub-card" href="/work/ai-agent-guard/"><span class="hub-tag">AI / LLM security</span><strong>AI Agent Runtime Guard</strong><span class="hub-link">10/10 scripted red-team scenarios blocked, three enforcement points →</span></a>
+      <a class="hub-card" href="/work/grc-as-code/"><span class="hub-tag">GRC &amp; compliance</span><strong>GRC-as-Code</strong><span class="hub-link">112 controls, ISO 27001 / SOC 2 / DPDP / NIST CSF 2.0 mappings →</span></a>
+      <a class="hub-card" href="/work/helpdesk-triage/"><span class="hub-tag">ITSM &amp; operations</span><strong>Helpdesk AI Triage &amp; SLA Analytics</strong><span class="hub-link">400 synthetic tickets, BM25 KB suggestions, SLA breach-risk scoring →</span></a>
+      <a class="hub-card" href="/about/"><span class="hub-tag">Background</span><strong>About Harshdeep Singh</strong><span class="hub-link">Education, certifications, awards and the standards I build against →</span></a>
+    </div>
+    <p class="hub-refs">Primary sources cited across the writeups: <a href="https://github.com/SigmaHQ/sigma-specification">Sigma rule specification</a> · <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> · <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a> · <a href="https://www.nist.gov/cyberframework">NIST CSF 2.0</a> · <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html">AWS CloudTrail User Guide</a> · <a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022</a></p>
   </section>
   <section class="blog-cta wrap">
     <div>
@@ -338,10 +412,43 @@ def render_post(post: dict) -> str:
     tags = "".join(f"<span>{esc(t)}</span>" for t in post["tags"])
     canonical = f"{SITE_URL}/blog/{post['slug']}/"
     return f"""{page_head(
-        f"{post['title']} — {SITE_TITLE}",
+        post["seo_title"],
         post["summary"] or post["title"],
         canonical,
-        f'<meta property="article:published_time" content="{post["date_iso"]}">\n',
+        f'<meta property="article:published_time" content="{post["date_iso"]}">\n'
+        f'<meta property="article:modified_time" content="{post["date_iso"]}">\n'
+        f'<meta name="author" content="{SITE_TITLE}">\n',
+        og_image=f"{SITE_URL}/assets/shots/detection-as-code.jpg",
+        json_ld={
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "BlogPosting",
+                    "@id": f"{canonical}#article",
+                    "headline": post["title"],
+                    "description": post["summary"] or post["title"],
+                    "datePublished": post["date_iso"],
+                    "dateModified": post["date_iso"],
+                    "author": {"@id": f"{SITE_URL}/#person"},
+                    "publisher": {"@id": f"{SITE_URL}/#person"},
+                    "isPartOf": {"@id": f"{SITE_URL}/blog/#blog"},
+                    "mainEntityOfPage": {"@id": f"{canonical}#webpage"},
+                    "url": canonical,
+                    "image": f"{SITE_URL}/assets/shots/detection-as-code.jpg",
+                    "keywords": ", ".join(post["tags"]),
+                    "articleSection": post["tags"][0] if post["tags"] else "Security",
+                    "inLanguage": "en",
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Writing", "item": f"{SITE_URL}/blog/"},
+                        {"@type": "ListItem", "position": 3, "name": post["title"], "item": canonical},
+                    ],
+                },
+            ],
+        },
     )}
 <body class="blog">
 <a class="skip" href="#main">Skip to content</a>
@@ -410,13 +517,14 @@ WORK_PAGES = (
     "grc-as-code",
     "helpdesk-triage",
 )
-SITE_REVISED = "2026-12-27"
+SITE_REVISED = "2026-12-28"
 
 
 def render_sitemap(posts: list[dict]) -> str:
     latest_post = max((p["date_iso"] for p in posts), default=SITE_REVISED)
     urls = [
         (f"{SITE_URL}/", SITE_REVISED),
+        (f"{SITE_URL}/about/", SITE_REVISED),
         (f"{SITE_URL}/blog/", latest_post),
     ]
     urls += [(f"{SITE_URL}/blog/{p['slug']}/", p["date_iso"]) for p in posts]

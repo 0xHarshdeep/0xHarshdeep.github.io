@@ -4,14 +4,154 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Agent Runtime Guard · Harshdeep Singh</title>
-<meta name="description" content="AI Agent Runtime Guard case study: a fail-closed policy guard with three enforcement points blocks 10/10 scripted red-team scenarios, 0 bytes exfiltrated, SHA-256 hash-chained audit log, 56 tests.">
+<meta name="description" content="AI Agent Runtime Guard case study: a fail-closed policy guard blocks 10/10 scripted red-team scenarios, 0 bytes exfiltrated, hash-chained audit log, 56 tests.">
 <meta property="og:title" content="AI Agent Runtime Guard · Harshdeep Singh">
-<meta property="og:description" content="AI Agent Runtime Guard case study: a fail-closed policy guard with three enforcement points blocks 10/10 scripted red-team scenarios, 0 bytes exfiltrated, SHA-256 hash-chained audit log, 56 tests.">
+<meta property="og:description" content="AI Agent Runtime Guard case study: a fail-closed policy guard blocks 10/10 scripted red-team scenarios, 0 bytes exfiltrated, hash-chained audit log, 56 tests.">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Harshdeep Singh">
 <meta property="og:url" content="https://harshdeep.me/work/ai-agent-guard/">
 <meta property="og:image" content="https://harshdeep.me/assets/shots/ai-agent-guard.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent Runtime Guard · Harshdeep Singh">
+<meta name="twitter:description" content="AI Agent Runtime Guard case study: a fail-closed policy guard blocks 10/10 scripted red-team scenarios, 0 bytes exfiltrated, hash-chained audit log, 56 tests.">
 <meta name="theme-color" content="#0b0e0d">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://harshdeep.me/work/ai-agent-guard/#software",
+      "name": "AI Agent Runtime Guard",
+      "headline": "AI Agent Runtime Guard",
+      "description": "AI Agent Runtime Guard case study: a fail-closed policy guard blocks 10/10 scripted red-team scenarios, 0 bytes exfiltrated, hash-chained audit log, 56 tests.",
+      "url": "https://harshdeep.me/work/ai-agent-guard/",
+      "image": "https://harshdeep.me/assets/shots/ai-agent-guard.jpg",
+      "dateCreated": "2026-12",
+      "inLanguage": "en",
+      "creator": {
+        "@id": "https://harshdeep.me/#person"
+      },
+      "author": {
+        "@id": "https://harshdeep.me/#person"
+      },
+      "codeRepository": "https://github.com/0xHarshdeep/ai-agent-runtime-guard",
+      "programmingLanguage": [
+        "Python",
+        "YAML"
+      ],
+      "keywords": [
+        "LLM security",
+        "prompt injection",
+        "AI agent",
+        "egress proxy",
+        "container hardening",
+        "hash-chained audit log",
+        "OWASP LLM Top 10"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "LLM agent security",
+          "sameAs": "https://genai.owasp.org/llm-top-10/"
+        }
+      ],
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "OWASP Top 10 for LLM Applications",
+          "sameAs": "https://genai.owasp.org/llm-top-10/"
+        },
+        {
+          "@type": "Thing",
+          "name": "MITRE ATLAS",
+          "sameAs": "https://atlas.mitre.org/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Docker Engine security",
+          "sameAs": "https://docs.docker.com/engine/security/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "OWASP Top 10 for LLM Applications",
+          "url": "https://genai.owasp.org/llm-top-10/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "MITRE ATLAS",
+          "url": "https://atlas.mitre.org/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Linux capabilities(7)",
+          "url": "https://man7.org/linux/man-pages/man7/capabilities.7.html"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://harshdeep.me/#website"
+      },
+      "mainEntityOfPage": "https://harshdeep.me/work/ai-agent-guard/",
+      "license": "https://github.com/0xHarshdeep/ai-agent-runtime-guard/blob/main/LICENSE"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://harshdeep.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://harshdeep.me/#work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Agent Runtime Guard",
+          "item": "https://harshdeep.me/work/ai-agent-guard/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://harshdeep.me/work/ai-agent-guard/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the AI Agent Runtime Guard stop prompt-injection exfiltration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every tool call is checked before execution at three enforcement points: a fail-closed tool-call policy (allowlists, path containment, domain allowlist, shell metacharacter checks, approval gate), a deny-by-default egress proxy and container hardening — read-only rootfs, non-root user, cap_drop ALL and no-new-privileges. Every decision is written to a SHA-256 hash-chained audit log."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did the red-team suite measure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "10/10 scripted red-team scenarios were blocked, 0 bytes reached the mock attacker, benign control scenarios produced 0/5 false positives, median time-to-block was 13.0 ms and all 10 audit chains verified; 56 pytest tests pass."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was a real LLM tested?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A deterministic scripted provider emitted the tool calls an injection would try to make, so per-model susceptibility is unmeasured. The guard limits impact; it does not prevent prompt injection."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="canonical" href="https://harshdeep.me/work/ai-agent-guard/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +171,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="/#work">Work</a>
       <a href="/blog/">Writing</a>
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
     </nav>
     <a class="nav-cta" href="/#resumes">
@@ -56,6 +196,7 @@
     </div>
     <h1 class="case-title">AI Agent Runtime Guard —<br><em>fail closed on tool calls.</em></h1>
     <p class="case-lead">A containerised LLM agent with shell, HTTP and file tools behind a fail-closed policy guard, three enforcement points, a red-team suite and a hash-chained audit log.</p>
+    <p class="case-answer"><span>Direct answer</span><strong>AI Agent Runtime Guard</strong> wraps an LLM agent's shell, HTTP and file tools in a fail-closed policy guard at three enforcement points and blocks 10/10 scripted red-team scenarios with 0 bytes reaching the mock attacker, recorded in a SHA-256 hash-chained audit log.</p>
   </header>
 
   <figure class="frame case-figure reveal">
@@ -120,11 +261,45 @@
     </section>
 
     <section class="case-sec reveal">
-      <span class="mono-label">04 — Links</span>
+      <span class="mono-label">05 — FAQ</span>
+      <h2>Direct answers</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h3>How does the AI Agent Runtime Guard stop prompt-injection exfiltration?</h3>
+        <p>Every tool call is checked before execution at three enforcement points: a fail-closed tool-call policy (allowlists, path containment, domain allowlist, shell metacharacter checks, approval gate), a deny-by-default egress proxy and container hardening — read-only rootfs, non-root user, cap_drop ALL and no-new-privileges. Every decision is written to a SHA-256 hash-chained audit log.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What did the red-team suite measure?</h3>
+        <p>10/10 scripted red-team scenarios were blocked, 0 bytes reached the mock attacker, benign control scenarios produced 0/5 false positives, median time-to-block was 13.0 ms and all 10 audit chains verified; 56 pytest tests pass.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Was a real LLM tested?</h3>
+        <p>No. A deterministic scripted provider emitted the tool calls an injection would try to make, so per-model susceptibility is unmeasured. The guard limits impact; it does not prevent prompt injection.</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="case-sec reveal">
+      <span class="mono-label">06 — Links</span>
       <h2>Code and further reading</h2>
       <div class="project-links">
         <a class="text-link muted" href="https://github.com/0xHarshdeep/ai-agent-runtime-guard" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
 
+      </div>
+      <h3>Primary sources</h3>
+      <ul class="case-refs">
+        <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a></li>
+        <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">OWASP LLM01: Prompt Injection</a></li>
+        <li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS — adversarial threat landscape for AI systems</a></li>
+        <li><a href="https://docs.docker.com/engine/security/" target="_blank" rel="noopener">Docker Engine security</a></li>
+        <li><a href="https://docs.docker.com/compose/" target="_blank" rel="noopener">Docker Compose documentation</a></li>
+        <li><a href="https://man7.org/linux/man-pages/man7/capabilities.7.html" target="_blank" rel="noopener">Linux capabilities(7) manual page</a></li>
+        <li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework</a></li>
+        <li><a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener">OpenTelemetry documentation</a></li>
+      </ul>
+      <h3>Related work</h3>
+      <div class="case-related">
+        <a class="text-link muted" href="/work/detection-as-code/">Detection-as-Code — Sigma library with CI gates <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> <a class="text-link muted" href="/blog/llm-agent-runtime-guard/">Build notes: three enforcement points for an LLM agent <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
       </div>
     </section>
   </div>
