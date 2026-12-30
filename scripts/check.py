@@ -66,6 +66,7 @@ def check_page(page: pathlib.Path) -> None:
 HTML_SOURCES = [
     INDEX,
     ROOT / "about" / "index.html",
+    ROOT / "certificates" / "index.html",
     ROOT / "blog" / "index.html",
     *sorted((ROOT / "blog").glob("*/index.html")),
     *(ROOT / "work" / slug / "index.html" for slug in WORK_PAGES),
@@ -95,6 +96,28 @@ if "detection-as-code.jpg" not in HTML:
 # Icons.
 if not (ROOT / "assets" / "icons.svg").exists():
     errors.append("assets/icons.svg missing")
+
+# Hosted certificates: all four PDFs and the two original JPGs referenced from the certificates page.
+CERT_FILES = (
+    "nptel-privacy-security-online-social-media.pdf",
+    "rcsctf24-participation.pdf",
+    "rising-tech-pro-ethical-hacking.pdf",
+    "rising-tech-pro-ethical-hacking.jpg",
+    "cse-pathshala-dsa-python.pdf",
+    "cse-pathshala-dsa-python.jpg",
+)
+CERT_PAGE = ROOT / "certificates" / "index.html"
+for name in CERT_FILES:
+    path = ROOT / "assets" / "certificates" / name
+    if not path.exists() or path.stat().st_size == 0:
+        errors.append(f"missing or empty certificate asset: assets/certificates/{name}")
+if CERT_PAGE.exists():
+    cert_html = CERT_PAGE.read_text(encoding="utf-8")
+    for name in CERT_FILES:
+        if f'href="/assets/certificates/{name}"' not in cert_html:
+            errors.append(f"certificates/index.html does not link /assets/certificates/{name}")
+else:
+    errors.append("missing certificates/index.html")
 
 # Five project screenshots must exist, be distinct files, and each be used on its own project page.
 shot_hashes: dict[str, str] = {}
@@ -167,6 +190,8 @@ for selector in (".blog-nav", ".blog-hero", ".post-row", ".post-body", ".table-w
 
 # Sitemap should list home, blog and every project detail page.
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+if "/certificates/" not in sitemap:
+    errors.append("sitemap.xml missing /certificates/")
 for slug in WORK_PAGES:
     if f"/work/{slug}/" not in sitemap:
         errors.append(f"sitemap.xml missing /work/{slug}/")

@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  Award,
   Briefcase,
   Copy,
   Download,
@@ -73,6 +74,10 @@ export function CommandPalette({
           </CommandItem>
           <CommandItem value="resumes cv pdf download" onSelect={() => run(() => go("#resumes"))}>
             <Download /> Resumes
+          </CommandItem>
+          <CommandItem value="certificates nptel ethical hacking dsa ctf" onSelect={() => run(() => go("/certificates/"))}>
+            <Award /> Certificates
+            <CommandShortcut>/certificates</CommandShortcut>
           </CommandItem>
           <CommandItem value="contact email hire" onSelect={() => run(() => go("#contact"))}>
             <Mail /> Contact

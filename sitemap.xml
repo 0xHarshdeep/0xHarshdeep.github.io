@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://harshdeep.me/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/about/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://harshdeep.me/certificates/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/blog/</loc>
@@ -38,22 +42,22 @@
   </url>
   <url>
     <loc>https://harshdeep.me/work/detection-as-code/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/work/cloud-threat-lab/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/work/ai-agent-guard/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/work/grc-as-code/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshdeep.me/work/helpdesk-triage/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

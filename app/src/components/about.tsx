@@ -73,6 +73,12 @@ export function AboutSection() {
                   </AccordionItem>
                 ))}
               </Accordion>
+              <a
+                href="/certificates/"
+                className="mt-4 inline-flex text-sm font-medium text-primary underline-offset-4 transition-colors hover:text-fg hover:underline"
+              >
+                View hosted certificates (PDF) →
+              </a>
             </div>
           </Reveal>
 

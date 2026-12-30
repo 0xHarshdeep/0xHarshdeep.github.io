@@ -12,7 +12,7 @@ const out = resolve(here, "public");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const dirs = ["assets", "about", "work", "blog", "design-system"];
+const dirs = ["assets", "about", "work", "blog", "design-system", "certificates"];
 const files = ["favicon.svg", "styles.css", "script.js", "sitemap.xml", "CNAME", ".nojekyll", "robots.txt"];
 
 for (const dir of dirs) {

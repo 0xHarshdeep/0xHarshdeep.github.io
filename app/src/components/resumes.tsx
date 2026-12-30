@@ -1,4 +1,4 @@
-import { Download, FileText } from "lucide-react";
+import { Award, Download, FileText } from "lucide-react";
 import { toast } from "sonner";
 import {
   Accordion,
@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Reveal } from "@/components/effects/reveal";
 import { SpotlightCard } from "@/components/effects/spotlight-card";
-import { RESUME_FEATURED, RESUME_OTHER } from "@/data/content";
+import { CERTIFICATES, RESUME_FEATURED, RESUME_OTHER } from "@/data/content";
 
 export function ResumesSection() {
   return (
@@ -96,6 +96,42 @@ export function ResumesSection() {
               </AccordionPanel>
             </AccordionItem>
           </Accordion>
+        </Reveal>
+
+        <Reveal delay={0.12} className="mt-10 border-t border-line pt-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="mono-label">Certificates</span>
+              <h3 className="mt-2 font-serif text-2xl tracking-tight md:text-3xl">
+                Hosted copies, linked from the CV
+              </h3>
+            </div>
+            <a
+              href="/certificates/"
+              className="text-sm font-medium text-primary underline-offset-4 transition-colors hover:text-fg hover:underline"
+            >
+              All certificates →
+            </a>
+          </div>
+          <div className="mt-5 grid gap-2 sm:grid-cols-2">
+            {CERTIFICATES.map((cert) => (
+              <a
+                key={cert.href}
+                href={cert.href}
+                target="_blank"
+                rel="noopener"
+                className="group flex items-start justify-between gap-3 rounded-xl border border-line bg-bg/40 px-4 py-3 transition-colors hover:border-primary/40 hover:bg-primary/[0.06]"
+              >
+                <span>
+                  <span className="block text-sm font-medium text-fg">{cert.title}</span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                    {cert.issuer} · {cert.date}
+                  </span>
+                </span>
+                <Award className="mt-0.5 size-4 shrink-0 text-muted transition-colors group-hover:text-primary" />
+              </a>
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>

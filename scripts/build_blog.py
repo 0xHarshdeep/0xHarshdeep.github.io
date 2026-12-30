@@ -517,7 +517,7 @@ WORK_PAGES = (
     "grc-as-code",
     "helpdesk-triage",
 )
-SITE_REVISED = "2026-12-28"
+SITE_REVISED = "2026-12-30"
 
 
 def render_sitemap(posts: list[dict]) -> str:
@@ -525,6 +525,7 @@ def render_sitemap(posts: list[dict]) -> str:
     urls = [
         (f"{SITE_URL}/", SITE_REVISED),
         (f"{SITE_URL}/about/", SITE_REVISED),
+        (f"{SITE_URL}/certificates/", SITE_REVISED),
         (f"{SITE_URL}/blog/", latest_post),
     ]
     urls += [(f"{SITE_URL}/blog/{p['slug']}/", p["date_iso"]) for p in posts]

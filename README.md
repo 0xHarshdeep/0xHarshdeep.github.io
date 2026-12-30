@@ -13,10 +13,14 @@ No trackers.
 - `/blog/` — generated static writing, RSS feed and sitemap.
 - `/about/` — long-form About / profile page (education, certifications, projects, contact)
   with `ProfilePage` + `Person` JSON-LD; linked from every nav and footer.
+- `/certificates/` — hosted copies of the four certificates (NPTEL, Ethical Hacking,
+  DSA in Python, RCSCTF-24) with credential IDs and links to the PDFs/JPGs in
+  `assets/certificates/`. The role-tuned CV PDFs link to these hosted URLs.
 
 Both surfaces derive from the five UI tokens in `design-system/tokens.css`.
-`app/sync-static.mjs` copies `about/`, `work/`, `blog/`, `assets/` and `design-system/`
-into `app/public/` (gitignored) on dev/build so Vite serves the whole domain.
+`app/sync-static.mjs` copies `about/`, `work/`, `blog/`, `certificates/`, `assets/`
+and `design-system/` into `app/public/` (gitignored) on dev/build so Vite serves the
+whole domain.
 
 ## SEO
 
@@ -45,7 +49,7 @@ into `app/public/` (gitignored) on dev/build so Vite serves the whole domain.
   `Related work` links; the About page has an "In one sentence" passage, a standards
   list and credential links. Each case study has a matching blog writeup; the blog
   index has a topic-hubs block linking the five projects, About, and primary sources.
-- `sitemap.xml` lists all 14 URLs with `lastmod`; `robots.txt` points at it.
+- `sitemap.xml` lists all 15 URLs with `lastmod`; `robots.txt` points at it.
 - `scripts/check.py` enforces all of the above; CI runs it on every push.
 
 ## Preview locally
@@ -165,4 +169,9 @@ Live at `https://harshdeep.me/blog/`, feed at `https://harshdeep.me/blog/feed.xm
   for CI freshness).
 - `scripts/check.py` — static integrity checks for CI.
 - `assets/resumes/` — 7 role-tuned PDFs (SOC, DFIR, DevSecOps/AppSec, Network/NOC,
-  IT/App Support, Customer Success, Operations/BA).
+  IT/App Support, Customer Success, Operations/BA), each with clickable links to the
+  hosted certificates.
+- `assets/certificates/` — hosted PDF/JPG copies of the four certificates linked
+  from `/certificates/`, `/about/` and the CV PDFs.
+- `certificates/index.html` — certificate index with credential IDs, verification
+  notes and stable links.

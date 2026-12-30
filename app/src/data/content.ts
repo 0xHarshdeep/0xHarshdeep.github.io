@@ -358,6 +358,37 @@ export const RESUME_OTHER = [
   },
 ];
 
+export const CERTIFICATES = [
+  {
+    title: "Privacy and Security in Online Social Media",
+    issuer: "NPTEL · IIT Kharagpur",
+    date: "Apr 2025",
+    href: "/assets/certificates/nptel-privacy-security-online-social-media.pdf",
+    kind: "PDF",
+  },
+  {
+    title: "Ethical Hacking",
+    issuer: "Rising Tech Pro",
+    date: "Mar 2024",
+    href: "/assets/certificates/rising-tech-pro-ethical-hacking.pdf",
+    kind: "PDF",
+  },
+  {
+    title: "Data Structures and Algorithm using Python",
+    issuer: "CSE Pathshala",
+    date: "Aug 2025",
+    href: "/assets/certificates/cse-pathshala-dsa-python.pdf",
+    kind: "PDF",
+  },
+  {
+    title: "Republic of Cyber Sentinels CTF (RCSCTF-24)",
+    issuer: "Participation certificate",
+    date: "Mar 2024",
+    href: "/assets/certificates/rcsctf24-participation.pdf",
+    kind: "PDF",
+  },
+];
+
 export const LEDGER = [
   {
     icon: "shield",
@@ -443,7 +474,7 @@ export const RECORD = [
   {
     key: "Certifications",
     value:
-      "Google Cybersecurity Professional Certificate (Jun 2026) · CompTIA Security+ (in progress) · Cisco Cyber Threat Management (Sep 2026) · NPTEL Privacy & Security in Online Social Media, IIT Kharagpur (Apr 2025)",
+      "Google Cybersecurity Professional Certificate (Jun 2026) · CompTIA Security+ (in progress) · Cisco Cyber Threat Management (Sep 2026) · NPTEL Privacy & Security in Online Social Media, IIT Kharagpur (Apr 2025) · Ethical Hacking, Rising Tech Pro (Mar 2024) · Data Structures and Algorithm using Python, CSE Pathshala (Aug 2025)",
   },
   {
     key: "Achievements",

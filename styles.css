@@ -1126,6 +1126,44 @@ h1, h2, h3, p, figure, dl, dd, ol, ul { margin-top: 0; }
 .case-next a:hover { color: var(--ui-primary); border-color: var(--ui-primary); }
 .case-next .ico { width: 13px; height: 13px; }
 
+/* ——— CERTIFICATES ——— */
+.cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+}
+.cert-card h3 { margin: 10px 0 4px; font-size: 1rem; line-height: 1.35; letter-spacing: -0.01em; color: var(--ink); }
+.cert-meta { margin: 0 0 10px; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ui-primary); }
+.cert-card p { margin: 0 0 12px; font-size: 0.86rem; line-height: 1.65; color: var(--ink-soft); }
+.cert-facts { display: grid; gap: 6px; margin: 0 0 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.cert-facts > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.cert-facts dt { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.cert-facts dd { margin: 0; font-family: var(--font-mono); font-size: 0.68rem; overflow-wrap: anywhere; color: var(--ink); }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.cert-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 11px;
+  border: 1px solid var(--ui-primary);
+  border-radius: 5px;
+  background: var(--ui-primary);
+  color: var(--on-primary);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 260ms var(--ease-out), border-color 260ms var(--ease-out), color 260ms var(--ease-out);
+}
+.cert-btn:hover { background: color-mix(in srgb, var(--ui-primary) 84%, var(--ui-almost-white)); }
+.cert-btn-quiet { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.cert-btn-quiet:hover { background: var(--surface-2); border-color: var(--ui-primary); }
+@media (max-width: 760px) { .cert-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* ——— RESPONSIVE ——— */
 @media (max-width: 1020px) {
   .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
