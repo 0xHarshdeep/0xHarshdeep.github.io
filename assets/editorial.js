@@ -2,80 +2,42 @@
 (function () {
   "use strict";
 
-  var PACKAGES = {
-    "Review session": {
-      gloss: 'from <span class="Intake-module__HT8f0G__defPrice">$49</span> · about a week',
-      body: "A written scope for what to build, with a fixed price for each phase. The fee comes off the first phase."
-    },
-    "Detection pack": {
-      gloss: 'from <span class="Intake-module__HT8f0G__defPrice">$149</span> · 1–2 weeks',
-      body: "Sigma rules with positive and negative fixtures, converted to Splunk SPL, Sentinel KQL and Elastic EQL, with a coverage note."
-    },
-    "Ongoing help": {
-      gloss: 'from <span class="Intake-module__HT8f0G__defPrice">$149</span>/month',
-      body: "Ongoing work on a site or tool I built or scoped. Pause or cancel any month."
-    },
-    "Website": {
-      gloss: 'from <span class="Intake-module__HT8f0G__defPrice">$99</span> · 1–2 weeks',
-      body: "A small static portfolio or business site on custom HTML and CSS. Price agreed on the intro call."
-    },
-    "Not sure": {
-      gloss: "tell me what fits",
-      body: "Describe the problem and I’ll reply with what I would build, what it would cost and what it would not cover."
-    }
-  };
+  var EMAIL = "harshdeep@harshdeep.me";
 
   function wireIntake() {
     var form = document.querySelector(".Intake-module__HT8f0G__intake");
     if (!form) return;
 
-    var def = form.querySelector(".Intake-module__HT8f0G__def");
-    var radios = form.querySelectorAll('input[name="start"]');
-
-    function renderDef(value) {
-      var item = PACKAGES[value] || PACKAGES["Not sure"];
-      if (!def) return;
-      def.innerHTML =
-        '<div class="">' +
-        '<p class="Intake-module__HT8f0G__defHead"><b>' + value + '</b></p>' +
-        '<p class="Intake-module__HT8f0G__defGloss">' + item.gloss + '</p>' +
-        '<p class="Intake-module__HT8f0G__defBody">' + item.body + '</p>' +
-        '</div>';
-    }
-
-    radios.forEach(function (radio) {
-      radio.addEventListener("change", function () {
-        if (radio.checked) renderDef(radio.value);
-      });
-    });
-
-    var checked = form.querySelector('input[name="start"]:checked');
-    if (checked) renderDef(checked.value);
-
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var data = new FormData(form);
       if (data.get("_gotcha")) return;
+
+      var name = String(data.get("name") || "").trim();
+      var email = String(data.get("email") || "").trim();
+      var subject = String(data.get("subject") || "").trim();
+      var message = String(data.get("message") || "").trim();
+      if (!name || !email || !message) {
+        form.reportValidity();
+        return;
+      }
+
+      var mailSubject = subject || ("Message from " + name + " via harshdeep.me");
       var lines = [
-        "Name: " + (data.get("name") || ""),
-        "Email: " + (data.get("email") || ""),
-        "Starting with: " + (data.get("start") || "Not sure"),
-        "Budget: " + (data.get("budget") || ""),
-        "Company or field: " + (data.get("company") || ""),
-        "Timeline: " + (data.get("timeline") || ""),
+        "Name: " + name,
+        "Email: " + email,
         "",
-        "What I’m building:",
-        data.get("brief") || ""
+        "Message:",
+        message
       ];
       var note = form.querySelector(".Intake-module__HT8f0G__sendNote");
       if (note) {
-        note.textContent = "Opening your email app. If nothing opens, write to harshdeep@harshdeep.me.";
+        note.textContent = "Opening your email app. If nothing opens, write to " + EMAIL + ".";
       }
       window.location.href =
-        "mailto:harshdeep@harshdeep.me?subject=" +
-        encodeURIComponent("Project inquiry from " + (data.get("name") || "the site")) +
-        "&body=" +
-        encodeURIComponent(lines.join("\n"));
+        "mailto:" + EMAIL +
+        "?subject=" + encodeURIComponent(mailSubject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
     });
   }
 

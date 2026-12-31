@@ -525,8 +525,6 @@ def render_sitemap(posts: list[dict]) -> str:
     urls = [
         (f"{SITE_URL}/", SITE_REVISED),
         (f"{SITE_URL}/work/", SITE_REVISED),
-        (f"{SITE_URL}/pricing/", SITE_REVISED),
-        (f"{SITE_URL}/process/", SITE_REVISED),
         (f"{SITE_URL}/about/", SITE_REVISED),
         (f"{SITE_URL}/contact/", SITE_REVISED),
         (f"{SITE_URL}/privacy/", SITE_REVISED),

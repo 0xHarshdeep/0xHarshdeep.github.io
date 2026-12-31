@@ -16,21 +16,23 @@ WORK_PAGES = (
 EDITORIAL = [
     "index.html", "work/index.html",
     *(f"work/{slug}/index.html" for slug in WORK_PAGES),
-    "pricing/index.html", "process/index.html", "about/index.html",
-    "contact/index.html", "privacy/index.html", "terms/index.html",
+    "about/index.html", "contact/index.html", "privacy/index.html", "terms/index.html",
 ]
 REQUIRED_MARKERS = {
     "index.html": ["Entry-module__IISk4a__title", "Plate-module__fncsWa__plate", "Senses-module__F_sOMq__senses"],
     "work/index.html": ["Work-module__YKK3bG__field", "PlateFigure-module__eLGjUG__frame"],
-    "pricing/index.html": ["pricing-module__lP4odW__hero", "PackageEntry-module__wTsSeW__incl", "qa"],
-    "process/index.html": ["process-module__Ly4C5a__hero", "process-module__Ly4C5a__parts"],
     "about/index.html": ["about-module__-i9KWa__hero", "LetterPlate-module__4ZglRG__letter", "Senses-module__F_sOMq__senses"],
     "contact/index.html": ["Intake-module__HT8f0G__intake", "Intake-module__HT8f0G__side", "NextStepsPlate-module__kJxw7q__stages"],
     "privacy/index.html": ["LegalPage-module__jXgtnq__opening", "LegalPage-module__jXgtnq__ledger"],
     "terms/index.html": ["LegalPage-module__jXgtnq__opening", "LegalPage-module__jXgtnq__ledger"],
 }
 SKIP_PREFIXES = ("http://", "https://", "mailto:", "data:", "javascript:", "//")
-FORBIDDEN = ("Sami Bentaleb", "SamDev", "Annaba", "Algeria", "Formspree", "cal.com", "sami@", "UTC+1", "Dockmule", "Keystra", "Hadrel")
+FORBIDDEN = (
+    "Sami Bentaleb", "SamDev", "Annaba", "Algeria", "Formspree", "cal.com", "sami@", "UTC+1",
+    "Dockmule", "Keystra", "Hadrel",
+    "/pricing", "/process", "Pricing &amp; packages", "What each package includes", "See pricing",
+    "Review session", "Detection pack", "Ongoing help", "from $",
+)
 errors: list[str] = []
 
 
@@ -109,15 +111,20 @@ for rel in ("assets/ref/site.css", "assets/editorial.css", "assets/editorial.js"
 # Contact form names must agree with the progressive-enhancement script.
 contact = (ROOT / "contact/index.html").read_text(encoding="utf-8")
 script = (ROOT / "assets/editorial.js").read_text(encoding="utf-8")
-for name in ("Review session", "Detection pack", "Ongoing help", "Website", "Not sure"):
-    if f'value="{name}"' not in contact:
-        errors.append(f"contact form missing package option: {name}")
-    if f'"{name}"' not in script:
-        errors.append(f"editorial.js missing package summary: {name}")
+for name in ("name", "email", "subject", "message"):
+    if f'name="{name}"' not in contact:
+        errors.append(f"contact form missing field: {name}")
+for marker in ("mailto:", "harshdeep@harshdeep.me", "FormData", "subject", "message"):
+    if marker not in script:
+        errors.append(f"editorial.js missing contact marker: {marker}")
+
+for stale in ("pricing", "process"):
+    if (ROOT / stale).exists():
+        errors.append(f"stale service route still present: {stale}/")
 
 # Sitemap coverage.
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
-for route in ("/", "/work/", "/pricing/", "/process/", "/about/", "/contact/", "/privacy/", "/terms/", "/certificates/", "/blog/"):
+for route in ("/", "/work/", "/about/", "/contact/", "/privacy/", "/terms/", "/certificates/", "/blog/"):
     if f"{SITE_URL}{route}" not in sitemap:
         errors.append(f"sitemap.xml missing {route}")
 for slug in WORK_PAGES:

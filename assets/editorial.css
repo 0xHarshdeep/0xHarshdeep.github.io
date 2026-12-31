@@ -19,11 +19,6 @@ img {
   color: var(--verm);
 }
 
-/* Keep the contact form readable before JS fills the package side panel. */
-.Intake-module__HT8f0G__def {
-  min-height: 9rem;
-}
-
 /* Wide tables inside evidence plates scroll rather than break the grid. */
 .Plate-module__fncsWa__in {
   min-width: 0;

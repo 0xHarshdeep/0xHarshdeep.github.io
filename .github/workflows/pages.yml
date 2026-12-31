@@ -22,7 +22,7 @@ jobs:
       - name: Assemble editorial static site
         run: |
           mkdir -p _site
-          cp -R about assets blog certificates contact design-system lexicon pricing privacy process terms work _site/
+          cp -R about assets blog certificates contact design-system lexicon privacy terms work _site/
           cp index.html CNAME .nojekyll robots.txt sitemap.xml favicon.svg styles.css script.js _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
