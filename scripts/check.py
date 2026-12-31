@@ -13,10 +13,17 @@ WORK_PAGES = (
     "detection-as-code", "cloud-threat-lab", "ai-agent-guard",
     "grc-as-code", "helpdesk-triage",
 )
+BLOG_SLUGS = (
+    "llm-agent-runtime-guard", "helpdesk-triage-bm25-sla", "grc-as-code-offline-readiness",
+    "detection-as-code-sigma-ci-pipeline", "cloudtrail-detection-lab-offline",
+    "harshdeep-me-domain-takeover",
+)
 EDITORIAL = [
     "index.html", "work/index.html",
     *(f"work/{slug}/index.html" for slug in WORK_PAGES),
     "about/index.html", "contact/index.html", "privacy/index.html", "terms/index.html",
+    "blog/index.html",
+    *(f"blog/{slug}/index.html" for slug in BLOG_SLUGS),
 ]
 REQUIRED_MARKERS = {
     "index.html": ["Entry-module__IISk4a__title", "Plate-module__fncsWa__plate", "Senses-module__F_sOMq__senses"],
@@ -25,6 +32,8 @@ REQUIRED_MARKERS = {
     "contact/index.html": ["Intake-module__HT8f0G__intake", "Intake-module__HT8f0G__side", "NextStepsPlate-module__kJxw7q__stages"],
     "privacy/index.html": ["LegalPage-module__jXgtnq__opening", "LegalPage-module__jXgtnq__ledger"],
     "terms/index.html": ["LegalPage-module__jXgtnq__opening", "LegalPage-module__jXgtnq__ledger"],
+    "blog/index.html": ["Work-module__YKK3bG__field", "Work-module__YKK3bG__open"],
+    **{f"blog/{slug}/index.html": ["CaseStudy-module__iWgjwW__openRow", "article-body"] for slug in BLOG_SLUGS},
 }
 SKIP_PREFIXES = ("http://", "https://", "mailto:", "data:", "javascript:", "//")
 FORBIDDEN = (
@@ -101,6 +110,12 @@ for page in sorted(ROOT.rglob("*.html")):
     if any(part in {"app", ".git", "_site", "scripts"} for part in page.parts):
         continue
     check_page(page)
+
+# Blog output must use the shared editorial shell, not the retired blog theme.
+for blog_page in (ROOT / "blog").rglob("*.html"):
+    text = blog_page.read_text(encoding="utf-8")
+    if "blog.css" in text or "design-system/tokens.css" in text:
+        errors.append(f"{blog_page.relative_to(ROOT)}: still references retired blog theme")
 
 # Required editorial assets and legacy surfaces.
 for rel in ("assets/ref/site.css", "assets/editorial.css", "assets/editorial.js", "assets/plate-harshdeep.svg",

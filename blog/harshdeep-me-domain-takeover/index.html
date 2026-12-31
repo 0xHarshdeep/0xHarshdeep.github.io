@@ -1,58 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stale GitHub Pages takeover on a new domain — Harshdeep Singh</title>
 <meta name="description" content="The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.">
 <link rel="canonical" href="https://harshdeep.me/blog/harshdeep-me-domain-takeover/">
 <meta property="og:title" content="Stale GitHub Pages takeover on a new domain — Harshdeep Singh">
 <meta property="og:description" content="The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Harshdeep Singh">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://harshdeep.me/blog/harshdeep-me-domain-takeover/">
-<meta property="og:image" content="https://harshdeep.me/assets/shots/detection-as-code.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0e0d">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/#article", "headline": "I gave my portfolio its own domain — and hit a stale GitHub Pages takeover", "description": "The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "isPartOf": {"@id": "https://harshdeep.me/blog/#blog"}, "mainEntityOfPage": {"@id": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/#webpage"}, "url": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/", "image": "https://harshdeep.me/assets/shots/detection-as-code.jpg", "keywords": "GitHub Pages, DNS, Security, Building in public", "articleSection": "GitHub Pages", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "I gave my portfolio its own domain — and hit a stale GitHub Pages takeover", "item": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/"}]}]}</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/ref/site.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<script defer src="/assets/editorial.js"></script>
 <meta property="article:published_time" content="2026-12-23">
 <meta property="article:modified_time" content="2026-12-23">
 <meta name="author" content="Harshdeep Singh">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/#article", "headline": "I gave my portfolio its own domain — and hit a stale GitHub Pages takeover", "description": "The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "isPartOf": {"@id": "https://harshdeep.me/blog/#blog"}, "mainEntityOfPage": {"@id": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/#webpage"}, "url": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/", "keywords": "GitHub Pages, DNS, Security, Building in public", "articleSection": "GitHub Pages", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "I gave my portfolio its own domain — and hit a stale GitHub Pages takeover", "item": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/"}]}]}</script>
 </head>
-<body class="blog">
-<a class="skip" href="#main">Skip to content</a>
-<header class="blog-nav">
-  <div class="blog-nav-inner">
-    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
-    <nav class="blog-nav-links" aria-label="Primary">
-      <a href="/blog/" class="is-active">Writing</a>
-      <a href="/#work">Work</a>
-      <a href="/about/">About</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="/#resumes">Resume</a>
-  </div>
+<body class="Site-body">
+<header class="Head-module__IUe_Ua__head" aria-label="Site">
+<nav class="Head-module__IUe_Ua__nav" aria-label="Primary">
+<a href="/work">Work</a>
+<a aria-current="page" href="/blog">Writing</a>
+<a href="/about">About</a>
+</nav>
+<a class="Head-module__IUe_Ua__mast" aria-label="Harshdeep Singh, Detection engineering and cloud security, home" href="/">
+<span class="Head-module__IUe_Ua__name">Harshdeep Singh</span>
+<img alt="" loading="eager" width="64" height="16" decoding="async" class="Head-module__IUe_Ua__orn" src="/lexicon/fleuron.svg"/>
+<span class="Head-module__IUe_Ua__role">Detection engineering &amp; cloud security</span>
+</a>
+<a class="Head-module__IUe_Ua__contact" href="/contact">Contact<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
 </header>
-<main id="main">
-  <article class="post">
-    <header class="post-header wrap">
-      <p class="blog-eyebrow"><a href="/blog/">← All writing</a></p>
-      <h1>I gave my portfolio its own domain — and hit a stale GitHub Pages takeover</h1>
-      <p class="post-summary">The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</p>
-      <div class="post-meta">
-        <time datetime="2026-12-23">Dec 23, 2026</time>
-        <span>5 min read</span>
-        <div class="tag-row"><span>GitHub Pages</span><span>DNS</span><span>Security</span><span>Building in public</span></div>
-      </div>
-    </header>
-    <div class="post-body wrap">
+<nav class="Strip-module__PrBHaW__strip" aria-label="Primary">
+<a href="/work">Work</a>
+<a aria-current="page" href="/blog">Writing</a>
+<a href="/about">About</a>
+</nav>
+<div class="Shell-module__8To4nG__page">
+<aside class="Shoulder-module__K9b5RG__shoulder">
+<p class="Shoulder-module__K9b5RG__title">In this note</p>
+<ol class="Shoulder-module__K9b5RG__thumb" aria-label="On this page">
+<li><a href="#entry-open" data-index="entry-open">Overview</a></li>
+<li><a href="#entry-note" data-index="entry-note">The note</a></li>
+<li><a href="#entry-next" data-index="entry-next">All writing</a></li>
+</ol>
+</aside>
+<main class="Shell-module__8To4nG__main">
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowOpen CaseStudy-module__iWgjwW__openRow">
+<section class="Entry-module__IISk4a__entry" id="entry-open" data-entry="open" aria-labelledby="h-open">
+<p class="Entry-module__IISk4a__headword">Writing <i>Dec 23, 2026 · 5 min read</i></p>
+<h1 id="h-open" class="Entry-module__IISk4a__title CaseStudy-module__iWgjwW__title">I gave my portfolio its own domain — and hit a stale GitHub Pages takeover</h1>
+<p class="Entry-module__IISk4a__deck CaseStudy-module__iWgjwW__deck">The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</p>
+<dl class="CaseStudy-module__iWgjwW__factsRule" style="--facts:3">
+<div><dt>Published</dt><dd><time datetime="2026-12-23">Dec 23, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>5 min</dd></div>
+<div><dt>Topics</dt><dd>GitHub Pages · DNS · Security · Building in public</dd></div>
+</dl>
+</section>
+</div>
+<div class="Entry-module__IISk4a__row CaseStudy-module__iWgjwW__sense">
+<section class="Entry-module__IISk4a__entry" id="entry-note" data-entry="note" aria-labelledby="h-note">
+<div class="CaseStudy-module__iWgjwW__senseHead">
+<span class="CaseStudy-module__iWgjwW__senseN" aria-hidden="true">1</span>
+<h2 id="h-note">The note</h2>
+<p class="CaseStudy-module__iWgjwW__gloss">written from the source and the measurements</p>
+</div>
+<div class="CaseStudy-module__iWgjwW__senseBody article-body">
 <p>I moved my portfolio to <code>https://harshdeep.me</code> this week. The site itself is still plain HTML, CSS and JavaScript with no build step and no trackers. The interesting part was everything around it: claiming a free <code>.me</code> domain through the GitHub Student Developer Pack, pointing it at GitHub Pages, and finding out that a completely different portfolio was already being served on my new domain.</p>
 <p>This is the full sequence, including the failure.</p>
 <h2>The setup</h2>
@@ -108,18 +124,37 @@ gh api repos/0xHarshdeep/0xHarshdeep.github.io/pages \
 <h2>What I&#x27;d check next time</h2>
 <ol><li><strong>Verify the domain before pointing DNS at it.</strong> The TXT challenge is quick, and it is the difference between &quot;my site is live&quot; and &quot;someone else&#x27;s site is live on my domain.&quot;</li><li><strong>Test all four combinations:</strong> <code>http://</code> and <code>https://</code>, apex and <code>www</code>. A cached HTTP response on port 80 can hide a correct HTTPS deployment for the cache TTL.</li><li><strong>Check the Pages API state, not just DNS.</strong> <code>cname</code> and <code>https_certificate.state</code> tell you what GitHub thinks is true.</li><li><strong>Keep the TXT record.</strong> Removing it can let the domain be claimed elsewhere if the Pages site is ever detached.</li><li><strong>Pin certificate issuance with CAA.</strong> A new domain with no CAA record lets any public CA issue for it; <code>0 issue &quot;&lt;your CA&gt;&quot;</code> closes that without touching the live site.</li><li><strong>Automate the boring checks.</strong> This repo now runs a small integrity script plus Gitleaks and Semgrep on every push, so broken links, missing resumes or leaked secrets fail before deploy. The integrity script also scans the resume PDFs, since the phone number had quietly stayed there after I removed it from the site.</li></ol>
 <p>The portfolio is live at <a href="https://harshdeep.me" target="_blank" rel="noopener">harshdeep.me</a>, the current security projects are under <a href="/work/detection-as-code/">selected work</a> (detection-as-code, cloud threat lab, LLM agent guard, GRC-as-code and helpdesk triage), and this blog is generated by a small dependency-free Python script from Markdown files. Feed is at <a href="/blog/feed.xml">/blog/feed.xml</a>.</p>
-    </div>
-  </article>
-  <nav class="post-nav wrap" aria-label="Post navigation">
-    <a href="/blog/">← All writing</a>
-    <a href="/">Portfolio</a>
-  </nav>
+</div>
+<p class="article-back"><a class="ArrowLink-module__W-qu5W__inline" href="/blog/">All writing<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></p>
+</section>
+</div>
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowLast CaseStudy-module__iWgjwW__next" id="entry-next" data-entry="next">
+<a class="CaseStudy-module__iWgjwW__nextEntry" href="/blog/">
+<span class="CaseStudy-module__iWgjwW__nextName">All writing
+<i>more field notes</i>
+<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg>
+</span>
+</a>
+<div class="CaseStudy-module__iWgjwW__nextAct">
+<div class="Entry-module__IISk4a__ctas">
+<a class="ArrowLink-module__W-qu5W__btn" href="/contact">Get in touch<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+<div class="CaseStudy-module__iWgjwW__more">
+<a class="ArrowLink-module__W-qu5W__inline" href="/work">See the work<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+</div>
+</div>
 </main>
-<footer class="blog-footer">
-  <div class="wrap blog-footer-inner">
-    <p>© 2026 Harshdeep Singh · Static HTML/CSS, no trackers. <a href="/blog/feed.xml">RSS</a></p>
-    <a href="/">Back to portfolio</a>
-  </div>
+</div>
+<footer class="Foot-module__zEI0dW__foot">
+<p>© 2026 Harshdeep Singh · Phagwara, Punjab</p>
+<p>Phagwara, Punjab, India · UTC+5:30</p>
+<p class="Foot-module__zEI0dW__links">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/blog/">Writing</a>
+<a href="/certificates/">Certificates</a>
+</p>
 </footer>
 </body>
 </html>

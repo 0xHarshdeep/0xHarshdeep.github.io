@@ -1,58 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detection-as-code CI pipeline: Sigma to SPL, KQL and EQL</title>
 <meta name="description" content="Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.">
 <link rel="canonical" href="https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/">
 <meta property="og:title" content="Detection-as-code CI pipeline: Sigma to SPL, KQL and EQL">
 <meta property="og:description" content="Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Harshdeep Singh">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/">
-<meta property="og:image" content="https://harshdeep.me/assets/shots/detection-as-code.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0e0d">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/#article", "headline": "How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL", "description": "Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "isPartOf": {"@id": "https://harshdeep.me/blog/#blog"}, "mainEntityOfPage": {"@id": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/#webpage"}, "url": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/", "image": "https://harshdeep.me/assets/shots/detection-as-code.jpg", "keywords": "Detection Engineering, Sigma, CI/CD, MITRE ATT&CK", "articleSection": "Detection Engineering", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL", "item": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/"}]}]}</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/ref/site.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<script defer src="/assets/editorial.js"></script>
 <meta property="article:published_time" content="2026-12-28">
 <meta property="article:modified_time" content="2026-12-28">
 <meta name="author" content="Harshdeep Singh">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/#article", "headline": "How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL", "description": "Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "isPartOf": {"@id": "https://harshdeep.me/blog/#blog"}, "mainEntityOfPage": {"@id": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/#webpage"}, "url": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/", "keywords": "Detection Engineering, Sigma, CI/CD, MITRE ATT&CK", "articleSection": "Detection Engineering", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL", "item": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/"}]}]}</script>
 </head>
-<body class="blog">
-<a class="skip" href="#main">Skip to content</a>
-<header class="blog-nav">
-  <div class="blog-nav-inner">
-    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
-    <nav class="blog-nav-links" aria-label="Primary">
-      <a href="/blog/" class="is-active">Writing</a>
-      <a href="/#work">Work</a>
-      <a href="/about/">About</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="/#resumes">Resume</a>
-  </div>
+<body class="Site-body">
+<header class="Head-module__IUe_Ua__head" aria-label="Site">
+<nav class="Head-module__IUe_Ua__nav" aria-label="Primary">
+<a href="/work">Work</a>
+<a aria-current="page" href="/blog">Writing</a>
+<a href="/about">About</a>
+</nav>
+<a class="Head-module__IUe_Ua__mast" aria-label="Harshdeep Singh, Detection engineering and cloud security, home" href="/">
+<span class="Head-module__IUe_Ua__name">Harshdeep Singh</span>
+<img alt="" loading="eager" width="64" height="16" decoding="async" class="Head-module__IUe_Ua__orn" src="/lexicon/fleuron.svg"/>
+<span class="Head-module__IUe_Ua__role">Detection engineering &amp; cloud security</span>
+</a>
+<a class="Head-module__IUe_Ua__contact" href="/contact">Contact<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
 </header>
-<main id="main">
-  <article class="post">
-    <header class="post-header wrap">
-      <p class="blog-eyebrow"><a href="/blog/">← All writing</a></p>
-      <h1>How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL</h1>
-      <p class="post-summary">Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.</p>
-      <div class="post-meta">
-        <time datetime="2026-12-28">Dec 28, 2026</time>
-        <span>2 min read</span>
-        <div class="tag-row"><span>Detection Engineering</span><span>Sigma</span><span>CI/CD</span><span>MITRE ATT&amp;CK</span></div>
-      </div>
-    </header>
-    <div class="post-body wrap">
+<nav class="Strip-module__PrBHaW__strip" aria-label="Primary">
+<a href="/work">Work</a>
+<a aria-current="page" href="/blog">Writing</a>
+<a href="/about">About</a>
+</nav>
+<div class="Shell-module__8To4nG__page">
+<aside class="Shoulder-module__K9b5RG__shoulder">
+<p class="Shoulder-module__K9b5RG__title">In this note</p>
+<ol class="Shoulder-module__K9b5RG__thumb" aria-label="On this page">
+<li><a href="#entry-open" data-index="entry-open">Overview</a></li>
+<li><a href="#entry-note" data-index="entry-note">The note</a></li>
+<li><a href="#entry-next" data-index="entry-next">Next note</a></li>
+</ol>
+</aside>
+<main class="Shell-module__8To4nG__main">
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowOpen CaseStudy-module__iWgjwW__openRow">
+<section class="Entry-module__IISk4a__entry" id="entry-open" data-entry="open" aria-labelledby="h-open">
+<p class="Entry-module__IISk4a__headword">Writing <i>Dec 28, 2026 · 2 min read</i></p>
+<h1 id="h-open" class="Entry-module__IISk4a__title CaseStudy-module__iWgjwW__title">How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL</h1>
+<p class="Entry-module__IISk4a__deck CaseStudy-module__iWgjwW__deck">Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.</p>
+<dl class="CaseStudy-module__iWgjwW__factsRule" style="--facts:3">
+<div><dt>Published</dt><dd><time datetime="2026-12-28">Dec 28, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>2 min</dd></div>
+<div><dt>Topics</dt><dd>Detection Engineering · Sigma · CI/CD · MITRE ATT&amp;CK</dd></div>
+</dl>
+</section>
+</div>
+<div class="Entry-module__IISk4a__row CaseStudy-module__iWgjwW__sense">
+<section class="Entry-module__IISk4a__entry" id="entry-note" data-entry="note" aria-labelledby="h-note">
+<div class="CaseStudy-module__iWgjwW__senseHead">
+<span class="CaseStudy-module__iWgjwW__senseN" aria-hidden="true">1</span>
+<h2 id="h-note">The note</h2>
+<p class="CaseStudy-module__iWgjwW__gloss">written from the source and the measurements</p>
+</div>
+<div class="CaseStudy-module__iWgjwW__senseBody article-body">
 <p><strong>Detection-as-code is the practice of keeping detection rules as versioned source with tests, conversions and CI gates.</strong> This post walks through the pipeline behind the <a href="/work/detection-as-code/">Detection-as-Code project</a>: 84 Sigma rules, 84 positive and 84 negative fixtures, and 252 queries generated for Splunk SPL, Microsoft Sentinel KQL and Elastic EQL.</p>
 <p>The whole pipeline is offline. You do not need a live SIEM to know that a rule validates, converts and matches its fixtures — you need a gate that fails when it does not.</p>
 <h2>The five gates on every push</h2>
@@ -67,18 +83,37 @@
 <h2>References</h2>
 <ul><li><a href="https://github.com/SigmaHQ/sigma-specification" target="_blank" rel="noopener">Sigma rule specification</a> — the open format for detection rules</li><li><a href="https://github.com/SigmaHQ/sigma-cli" target="_blank" rel="noopener">sigma-cli</a> and <a href="https://github.com/SigmaHQ/pySigma" target="_blank" rel="noopener">pySigma</a> — conversion tooling</li><li><a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a> — technique taxonomy</li><li><a href="https://github.com/redcanaryco/atomic-red-team" target="_blank" rel="noopener">Atomic Red Team</a> — test mapping source</li></ul>
 <p>Related: <a href="/blog/cloudtrail-detection-lab-offline/">testing 20 CloudTrail detections offline</a> and the <a href="/work/detection-as-code/">Detection-as-Code case study</a>.</p>
-    </div>
-  </article>
-  <nav class="post-nav wrap" aria-label="Post navigation">
-    <a href="/blog/">← All writing</a>
-    <a href="/">Portfolio</a>
-  </nav>
+</div>
+<p class="article-back"><a class="ArrowLink-module__W-qu5W__inline" href="/blog/">All writing<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></p>
+</section>
+</div>
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowLast CaseStudy-module__iWgjwW__next" id="entry-next" data-entry="next">
+<a class="CaseStudy-module__iWgjwW__nextEntry" href="/blog/cloudtrail-detection-lab-offline/">
+<span class="CaseStudy-module__iWgjwW__nextName">Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill
+<i>the next note</i>
+<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg>
+</span>
+</a>
+<div class="CaseStudy-module__iWgjwW__nextAct">
+<div class="Entry-module__IISk4a__ctas">
+<a class="ArrowLink-module__W-qu5W__btn" href="/contact">Get in touch<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+<div class="CaseStudy-module__iWgjwW__more">
+<a class="ArrowLink-module__W-qu5W__inline" href="/blog/">All writing<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+</div>
+</div>
 </main>
-<footer class="blog-footer">
-  <div class="wrap blog-footer-inner">
-    <p>© 2026 Harshdeep Singh · Static HTML/CSS, no trackers. <a href="/blog/feed.xml">RSS</a></p>
-    <a href="/">Back to portfolio</a>
-  </div>
+</div>
+<footer class="Foot-module__zEI0dW__foot">
+<p>© 2026 Harshdeep Singh · Phagwara, Punjab</p>
+<p>Phagwara, Punjab, India · UTC+5:30</p>
+<p class="Foot-module__zEI0dW__links">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/blog/">Writing</a>
+<a href="/certificates/">Certificates</a>
+</p>
 </footer>
 </body>
 </html>

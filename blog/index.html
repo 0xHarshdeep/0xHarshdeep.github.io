@@ -1,149 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing — Harshdeep Singh</title>
 <meta name="description" content="Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.">
 <link rel="canonical" href="https://harshdeep.me/blog/">
 <meta property="og:title" content="Writing — Harshdeep Singh">
 <meta property="og:description" content="Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Harshdeep Singh">
 <meta property="og:url" content="https://harshdeep.me/blog/">
-<meta property="og:image" content="https://harshdeep.me/assets/shots/detection-as-code.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0e0d">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Blog", "@id": "https://harshdeep.me/blog/#blog", "name": "Writing — Harshdeep Singh", "url": "https://harshdeep.me/blog/", "description": "Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.", "inLanguage": "en", "isPartOf": {"@id": "https://harshdeep.me/#website"}, "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "blogPost": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/llm-agent-runtime-guard/#article", "headline": "Three enforcement points for an LLM agent — runtime guard notes", "url": "https://harshdeep.me/blog/llm-agent-runtime-guard/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/helpdesk-triage-bm25-sla/#article", "headline": "Rules-first helpdesk triage with BM25 and SLA timers", "url": "https://harshdeep.me/blog/helpdesk-triage-bm25-sla/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/grc-as-code-offline-readiness/#article", "headline": "Offline readiness scoring with GRC-as-code — ISO 27001, SOC 2, DPDP and CSF", "url": "https://harshdeep.me/blog/grc-as-code-offline-readiness/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/#article", "headline": "How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL", "url": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/#article", "headline": "Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill", "url": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/#article", "headline": "I gave my portfolio its own domain — and hit a stale GitHub Pages takeover", "url": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@id": "https://harshdeep.me/#person"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}]}]}</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/ref/site.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<script defer src="/assets/editorial.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Blog", "@id": "https://harshdeep.me/blog/#blog", "name": "Writing — Harshdeep Singh", "url": "https://harshdeep.me/blog/", "description": "Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.", "inLanguage": "en", "isPartOf": {"@id": "https://harshdeep.me/#website"}, "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "blogPost": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/llm-agent-runtime-guard/#article", "headline": "Three enforcement points for an LLM agent — runtime guard notes", "url": "https://harshdeep.me/blog/llm-agent-runtime-guard/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/helpdesk-triage-bm25-sla/#article", "headline": "Rules-first helpdesk triage with BM25 and SLA timers", "url": "https://harshdeep.me/blog/helpdesk-triage-bm25-sla/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/grc-as-code-offline-readiness/#article", "headline": "Offline readiness scoring with GRC-as-code — ISO 27001, SOC 2, DPDP and CSF", "url": "https://harshdeep.me/blog/grc-as-code-offline-readiness/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/#article", "headline": "How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL", "url": "https://harshdeep.me/blog/detection-as-code-sigma-ci-pipeline/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/#article", "headline": "Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill", "url": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}}, {"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/#article", "headline": "I gave my portfolio its own domain — and hit a stale GitHub Pages takeover", "url": "https://harshdeep.me/blog/harshdeep-me-domain-takeover/", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@id": "https://harshdeep.me/#person"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}]}]}</script>
 </head>
-<body class="blog">
-<a class="skip" href="#main">Skip to content</a>
-<header class="blog-nav">
-  <div class="blog-nav-inner">
-    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
-    <nav class="blog-nav-links" aria-label="Primary">
-      <a href="/blog/" class="is-active">Writing</a>
-      <a href="/#work">Work</a>
-      <a href="/about/">About</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="/#resumes">Resume</a>
-  </div>
+<body class="Site-body">
+<header class="Head-module__IUe_Ua__head" aria-label="Site">
+<nav class="Head-module__IUe_Ua__nav" aria-label="Primary">
+<a href="/work">Work</a>
+<a aria-current="page" href="/blog">Writing</a>
+<a href="/about">About</a>
+</nav>
+<a class="Head-module__IUe_Ua__mast" aria-label="Harshdeep Singh, Detection engineering and cloud security, home" href="/">
+<span class="Head-module__IUe_Ua__name">Harshdeep Singh</span>
+<img alt="" loading="eager" width="64" height="16" decoding="async" class="Head-module__IUe_Ua__orn" src="/lexicon/fleuron.svg"/>
+<span class="Head-module__IUe_Ua__role">Detection engineering &amp; cloud security</span>
+</a>
+<a class="Head-module__IUe_Ua__contact" href="/contact">Contact<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
 </header>
-<main id="main">
-  <section class="blog-hero wrap">
-    <p class="blog-eyebrow">Writing / Writeups</p>
-    <h1>Field notes from<br><em>security and operations.</em></h1>
-    <p class="blog-intro">Things I build, break, measure and fix — written down with the commands, failures and limits included. Long-form notes on detection engineering, cloud security, LLM runtime guards, GRC and shipping on the open web.</p>
-    <p class="blog-sub"><a href="/blog/feed.xml">RSS feed</a> · 6 published</p>
-  </section>
-  <section class="blog-list wrap" aria-label="Posts">
-    <article class="post-row">
-      <div class="post-row-meta">
-        <time datetime="2026-12-28">Dec 28, 2026</time>
-        <span>2 min read</span>
-      </div>
-      <div class="post-row-body">
-        <h2><a href="/blog/llm-agent-runtime-guard/">Three enforcement points for an LLM agent — runtime guard notes</a></h2>
-        <p>Tool-call policy, deny-by-default egress and container hardening around an LLM agent — 10/10 scripted red-team scenarios blocked, 0 bytes exfiltrated.</p>
-        <div class="tag-row"><span>LLM Security</span><span>Prompt Injection</span><span>Docker</span><span>OWASP LLM Top 10</span></div>
-      </div>
-      <a class="post-row-arrow" href="/blog/llm-agent-runtime-guard/" aria-label="Read Three enforcement points for an LLM agent — runtime guard notes">Read →</a>
-    </article>
-    <article class="post-row">
-      <div class="post-row-meta">
-        <time datetime="2026-12-28">Dec 28, 2026</time>
-        <span>2 min read</span>
-      </div>
-      <div class="post-row-body">
-        <h2><a href="/blog/helpdesk-triage-bm25-sla/">Rules-first helpdesk triage with BM25 and SLA timers</a></h2>
-        <p>FastAPI intake, a rules-first 12-category classifier, BM25 knowledge-base suggestions, SLA breach-risk scoring and a monthly dashboard, on 400 synthetic tickets.</p>
-        <div class="tag-row"><span>FastAPI</span><span>BM25</span><span>IT Service Management</span><span>Python</span></div>
-      </div>
-      <a class="post-row-arrow" href="/blog/helpdesk-triage-bm25-sla/" aria-label="Read Rules-first helpdesk triage with BM25 and SLA timers">Read →</a>
-    </article>
-    <article class="post-row">
-      <div class="post-row-meta">
-        <time datetime="2026-12-28">Dec 28, 2026</time>
-        <span>2 min read</span>
-      </div>
-      <div class="post-row-body">
-        <h2><a href="/blog/grc-as-code-offline-readiness/">Offline readiness scoring with GRC-as-code — ISO 27001, SOC 2, DPDP and CSF</a></h2>
-        <p>112 YAML controls, 36 cross-framework mappings and 57 check functions that turn compliance evidence into dated HTML gap reports and snapshot diffs.</p>
-        <div class="tag-row"><span>GRC</span><span>ISO 27001</span><span>SOC 2</span><span>NIST CSF</span><span>DPDP</span></div>
-      </div>
-      <a class="post-row-arrow" href="/blog/grc-as-code-offline-readiness/" aria-label="Read Offline readiness scoring with GRC-as-code — ISO 27001, SOC 2, DPDP and CSF">Read →</a>
-    </article>
-    <article class="post-row">
-      <div class="post-row-meta">
-        <time datetime="2026-12-28">Dec 28, 2026</time>
-        <span>2 min read</span>
-      </div>
-      <div class="post-row-body">
-        <h2><a href="/blog/detection-as-code-sigma-ci-pipeline/">How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL</a></h2>
-        <p>Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.</p>
-        <div class="tag-row"><span>Detection Engineering</span><span>Sigma</span><span>CI/CD</span><span>MITRE ATT&amp;CK</span></div>
-      </div>
-      <a class="post-row-arrow" href="/blog/detection-as-code-sigma-ci-pipeline/" aria-label="Read How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL">Read →</a>
-    </article>
-    <article class="post-row">
-      <div class="post-row-meta">
-        <time datetime="2026-12-28">Dec 28, 2026</time>
-        <span>2 min read</span>
-      </div>
-      <div class="post-row-body">
-        <h2><a href="/blog/cloudtrail-detection-lab-offline/">Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill</a></h2>
-        <p>Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.</p>
-        <div class="tag-row"><span>Cloud Security</span><span>AWS CloudTrail</span><span>IAM</span><span>Terraform</span><span>Detection Engineering</span></div>
-      </div>
-      <a class="post-row-arrow" href="/blog/cloudtrail-detection-lab-offline/" aria-label="Read Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill">Read →</a>
-    </article>
-    <article class="post-row">
-      <div class="post-row-meta">
-        <time datetime="2026-12-23">Dec 23, 2026</time>
-        <span>5 min read</span>
-      </div>
-      <div class="post-row-body">
-        <h2><a href="/blog/harshdeep-me-domain-takeover/">I gave my portfolio its own domain — and hit a stale GitHub Pages takeover</a></h2>
-        <p>The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</p>
-        <div class="tag-row"><span>GitHub Pages</span><span>DNS</span><span>Security</span><span>Building in public</span></div>
-      </div>
-      <a class="post-row-arrow" href="/blog/harshdeep-me-domain-takeover/" aria-label="Read I gave my portfolio its own domain — and hit a stale GitHub Pages takeover">Read →</a>
-    </article>
-  </section>
-  <section class="blog-hubs wrap" aria-label="Topic hubs">
-    <p class="blog-eyebrow">Topic hubs</p>
-    <h2 class="hub-title">Each writeup belongs to a <em>project and a source.</em></h2>
-    <div class="hub-grid">
-      <a class="hub-card" href="/work/detection-as-code/"><span class="hub-tag">Detection engineering</span><strong>Detection-as-Code</strong><span class="hub-link">84 Sigma rules, 252 converted queries, 59 ATT&amp;CK techniques →</span></a>
-      <a class="hub-card" href="/work/cloud-threat-lab/"><span class="hub-tag">Cloud security</span><strong>Cloud Threat Detection Lab on AWS</strong><span class="hub-link">20 CloudTrail rules, 20 IAM escalation primitives, Terraform sandbox →</span></a>
-      <a class="hub-card" href="/work/ai-agent-guard/"><span class="hub-tag">AI / LLM security</span><strong>AI Agent Runtime Guard</strong><span class="hub-link">10/10 scripted red-team scenarios blocked, three enforcement points →</span></a>
-      <a class="hub-card" href="/work/grc-as-code/"><span class="hub-tag">GRC &amp; compliance</span><strong>GRC-as-Code</strong><span class="hub-link">112 controls, ISO 27001 / SOC 2 / DPDP / NIST CSF 2.0 mappings →</span></a>
-      <a class="hub-card" href="/work/helpdesk-triage/"><span class="hub-tag">ITSM &amp; operations</span><strong>Helpdesk AI Triage &amp; SLA Analytics</strong><span class="hub-link">400 synthetic tickets, BM25 KB suggestions, SLA breach-risk scoring →</span></a>
-      <a class="hub-card" href="/about/"><span class="hub-tag">Background</span><strong>About Harshdeep Singh</strong><span class="hub-link">Education, certifications, awards and the standards I build against →</span></a>
-    </div>
-    <p class="hub-refs">Primary sources cited across the writeups: <a href="https://github.com/SigmaHQ/sigma-specification">Sigma rule specification</a> · <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> · <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a> · <a href="https://www.nist.gov/cyberframework">NIST CSF 2.0</a> · <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html">AWS CloudTrail User Guide</a> · <a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022</a></p>
-  </section>
-  <section class="blog-cta wrap">
-    <div>
-      <p class="blog-eyebrow">Have a role or a puzzle?</p>
-      <h2>Let's talk about the <em>queue.</em></h2>
-    </div>
-    <a class="btn-solid" href="/#contact">Contact me →</a>
-  </section>
+<nav class="Strip-module__PrBHaW__strip" aria-label="Primary">
+<a href="/work">Work</a>
+<a aria-current="page" href="/blog">Writing</a>
+<a href="/about">About</a>
+</nav>
+<div class="Shell-module__8To4nG__page">
+<aside class="Shoulder-module__K9b5RG__shoulder">
+<p class="Shoulder-module__K9b5RG__title">On this page</p>
+<ol class="Shoulder-module__K9b5RG__thumb" aria-label="On this page">
+<li><a href="#entry-open" data-index="entry-open">Field notes</a></li>
+<li><a href="#entry-llm-agent-runtime-guard" data-index="entry-llm-agent-runtime-guard">Three enforcement points for an LLM agent — runtime guard notes</a></li>
+<li><a href="#entry-helpdesk-triage-bm25-sla" data-index="entry-helpdesk-triage-bm25-sla">Rules-first helpdesk triage with BM25 and SLA timers</a></li>
+<li><a href="#entry-grc-as-code-offline-readiness" data-index="entry-grc-as-code-offline-readiness">Offline readiness scoring with GRC-as-code — ISO 27001, SOC 2, DPDP and CSF</a></li>
+<li><a href="#entry-detection-as-code-sigma-ci-pipeline" data-index="entry-detection-as-code-sigma-ci-pipeline">How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL</a></li>
+<li><a href="#entry-cloudtrail-detection-lab-offline" data-index="entry-cloudtrail-detection-lab-offline">Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill</a></li>
+<li><a href="#entry-harshdeep-me-domain-takeover" data-index="entry-harshdeep-me-domain-takeover">I gave my portfolio its own domain — and hit a stale GitHub Pages takeover</a></li>
+<li><a href="#entry-yours" data-index="entry-yours">Get in touch</a></li>
+</ol>
+</aside>
+<main class="Shell-module__8To4nG__main">
+<div class="Work-module__YKK3bG__open">
+<section class="Entry-module__IISk4a__entry" id="entry-open" data-entry="open" aria-labelledby="h-open">
+<p class="Entry-module__IISk4a__headword">Writing <i>field notes</i></p>
+<h1 id="h-open" class="Entry-module__IISk4a__title Work-module__YKK3bG__title">Field notes from <em>security</em> and operations.</h1>
+<p class="Entry-module__IISk4a__deck Work-module__YKK3bG__deck">Things I build, break, measure and fix — written down with the commands, failures and limits included. Long-form notes on detection engineering, cloud security, LLM runtime guards, GRC and shipping on the open web.</p>
+<p class="Entry-module__IISk4a__body"><a class="ArrowLink-module__W-qu5W__inline" href="/blog/feed.xml">RSS feed<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a> · 6 published</p>
+</section>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-llm-agent-runtime-guard" data-entry="llm-agent-runtime-guard" aria-labelledby="h-llm-agent-runtime-guard">
+<h2 id="h-llm-agent-runtime-guard" class="Work-module__YKK3bG__fhw">Dec 28, 2026 <i>2 min read</i></h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/blog/llm-agent-runtime-guard/">Three enforcement points for an LLM agent — runtime guard notes</a><i>LLM Security</i></h3>
+<p class="Work-module__YKK3bG__definition">Tool-call policy, deny-by-default egress and container hardening around an LLM agent — 10/10 scripted red-team scenarios blocked, 0 bytes exfiltrated.</p>
+<dl class="facts">
+<div><dt>Published</dt><dd><time datetime="2026-12-28">Dec 28, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>2 min</dd></div>
+<div><dt>Topics</dt><dd>LLM Security · Prompt Injection · Docker · OWASP LLM Top 10</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/blog/llm-agent-runtime-guard/">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-helpdesk-triage-bm25-sla" data-entry="helpdesk-triage-bm25-sla" aria-labelledby="h-helpdesk-triage-bm25-sla">
+<h2 id="h-helpdesk-triage-bm25-sla" class="Work-module__YKK3bG__fhw">Dec 28, 2026 <i>2 min read</i></h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/blog/helpdesk-triage-bm25-sla/">Rules-first helpdesk triage with BM25 and SLA timers</a><i>FastAPI</i></h3>
+<p class="Work-module__YKK3bG__definition">FastAPI intake, a rules-first 12-category classifier, BM25 knowledge-base suggestions, SLA breach-risk scoring and a monthly dashboard, on 400 synthetic tickets.</p>
+<dl class="facts">
+<div><dt>Published</dt><dd><time datetime="2026-12-28">Dec 28, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>2 min</dd></div>
+<div><dt>Topics</dt><dd>FastAPI · BM25 · IT Service Management · Python</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/blog/helpdesk-triage-bm25-sla/">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-grc-as-code-offline-readiness" data-entry="grc-as-code-offline-readiness" aria-labelledby="h-grc-as-code-offline-readiness">
+<h2 id="h-grc-as-code-offline-readiness" class="Work-module__YKK3bG__fhw">Dec 28, 2026 <i>2 min read</i></h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/blog/grc-as-code-offline-readiness/">Offline readiness scoring with GRC-as-code — ISO 27001, SOC 2, DPDP and CSF</a><i>GRC</i></h3>
+<p class="Work-module__YKK3bG__definition">112 YAML controls, 36 cross-framework mappings and 57 check functions that turn compliance evidence into dated HTML gap reports and snapshot diffs.</p>
+<dl class="facts">
+<div><dt>Published</dt><dd><time datetime="2026-12-28">Dec 28, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>2 min</dd></div>
+<div><dt>Topics</dt><dd>GRC · ISO 27001 · SOC 2 · NIST CSF · DPDP</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/blog/grc-as-code-offline-readiness/">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-detection-as-code-sigma-ci-pipeline" data-entry="detection-as-code-sigma-ci-pipeline" aria-labelledby="h-detection-as-code-sigma-ci-pipeline">
+<h2 id="h-detection-as-code-sigma-ci-pipeline" class="Work-module__YKK3bG__fhw">Dec 28, 2026 <i>2 min read</i></h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/blog/detection-as-code-sigma-ci-pipeline/">How the detection-as-code CI pipeline works — Sigma to SPL, KQL and EQL</a><i>Detection Engineering</i></h3>
+<p class="Work-module__YKK3bG__definition">Validation, conversion, offline evaluation and a coverage gate on every push — the exact five stages behind an 84-rule Sigma library.</p>
+<dl class="facts">
+<div><dt>Published</dt><dd><time datetime="2026-12-28">Dec 28, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>2 min</dd></div>
+<div><dt>Topics</dt><dd>Detection Engineering · Sigma · CI/CD · MITRE ATT&amp;CK</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/blog/detection-as-code-sigma-ci-pipeline/">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-cloudtrail-detection-lab-offline" data-entry="cloudtrail-detection-lab-offline" aria-labelledby="h-cloudtrail-detection-lab-offline">
+<h2 id="h-cloudtrail-detection-lab-offline" class="Work-module__YKK3bG__fhw">Dec 28, 2026 <i>2 min read</i></h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/blog/cloudtrail-detection-lab-offline/">Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill</a><i>Cloud Security</i></h3>
+<p class="Work-module__YKK3bG__definition">Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.</p>
+<dl class="facts">
+<div><dt>Published</dt><dd><time datetime="2026-12-28">Dec 28, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>2 min</dd></div>
+<div><dt>Topics</dt><dd>Cloud Security · AWS CloudTrail · IAM · Terraform · Detection Engineering</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/blog/cloudtrail-detection-lab-offline/">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-harshdeep-me-domain-takeover" data-entry="harshdeep-me-domain-takeover" aria-labelledby="h-harshdeep-me-domain-takeover">
+<h2 id="h-harshdeep-me-domain-takeover" class="Work-module__YKK3bG__fhw">Dec 23, 2026 <i>5 min read</i></h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/blog/harshdeep-me-domain-takeover/">I gave my portfolio its own domain — and hit a stale GitHub Pages takeover</a><i>GitHub Pages</i></h3>
+<p class="Work-module__YKK3bG__definition">The free .me domain was the easy part. The hard part was a 2021 portfolio still answering at my new domain — and the TXT record that evicted it.</p>
+<dl class="facts">
+<div><dt>Published</dt><dd><time datetime="2026-12-23">Dec 23, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>5 min</dd></div>
+<div><dt>Topics</dt><dd>GitHub Pages · DNS · Security · Building in public</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/blog/harshdeep-me-domain-takeover/">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+</div>
+<div class="Work-module__YKK3bG__foot">
+<section class="Entry-module__IISk4a__entry" id="entry-yours" data-entry="yours" aria-labelledby="h-yours">
+<h2 id="h-yours" class="Work-module__YKK3bG__fhw">Get in touch</h2>
+<p>If you’d like to discuss a role, a research idea or one of these projects, send a note.</p>
+<div class="Work-module__YKK3bG__footActions">
+<a class="ArrowLink-module__W-qu5W__btn" href="/contact">Get in touch<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__ruled" href="/work">See the work<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__ruled" href="/blog/feed.xml">RSS feed<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+</section>
+</div>
 </main>
-<footer class="blog-footer">
-  <div class="wrap blog-footer-inner">
-    <p>© 2026 Harshdeep Singh · Static HTML/CSS, no trackers. <a href="/blog/feed.xml">RSS</a></p>
-    <a href="/">Back to portfolio</a>
-  </div>
+</div>
+<footer class="Foot-module__zEI0dW__foot">
+<p>© 2026 Harshdeep Singh · Phagwara, Punjab</p>
+<p>Phagwara, Punjab, India · UTC+5:30</p>
+<p class="Foot-module__zEI0dW__links">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/blog/">Writing</a>
+<a href="/certificates/">Certificates</a>
+</p>
 </footer>
 </body>
 </html>

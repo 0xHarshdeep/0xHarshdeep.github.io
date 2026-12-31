@@ -1,58 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testing 20 CloudTrail detections offline — Terraform lab notes</title>
 <meta name="description" content="Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.">
 <link rel="canonical" href="https://harshdeep.me/blog/cloudtrail-detection-lab-offline/">
 <meta property="og:title" content="Testing 20 CloudTrail detections offline — Terraform lab notes">
 <meta property="og:description" content="Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Harshdeep Singh">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://harshdeep.me/blog/cloudtrail-detection-lab-offline/">
-<meta property="og:image" content="https://harshdeep.me/assets/shots/detection-as-code.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0e0d">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/#article", "headline": "Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill", "description": "Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "isPartOf": {"@id": "https://harshdeep.me/blog/#blog"}, "mainEntityOfPage": {"@id": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/#webpage"}, "url": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/", "image": "https://harshdeep.me/assets/shots/detection-as-code.jpg", "keywords": "Cloud Security, AWS CloudTrail, IAM, Terraform, Detection Engineering", "articleSection": "Cloud Security", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill", "item": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/"}]}]}</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/ref/site.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<script defer src="/assets/editorial.js"></script>
 <meta property="article:published_time" content="2026-12-28">
 <meta property="article:modified_time" content="2026-12-28">
 <meta name="author" content="Harshdeep Singh">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/#article", "headline": "Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill", "description": "Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@id": "https://harshdeep.me/#person"}, "publisher": {"@id": "https://harshdeep.me/#person"}, "isPartOf": {"@id": "https://harshdeep.me/blog/#blog"}, "mainEntityOfPage": {"@id": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/#webpage"}, "url": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/", "keywords": "Cloud Security, AWS CloudTrail, IAM, Terraform, Detection Engineering", "articleSection": "Cloud Security", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://harshdeep.me/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://harshdeep.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill", "item": "https://harshdeep.me/blog/cloudtrail-detection-lab-offline/"}]}]}</script>
 </head>
-<body class="blog">
-<a class="skip" href="#main">Skip to content</a>
-<header class="blog-nav">
-  <div class="blog-nav-inner">
-    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
-    <nav class="blog-nav-links" aria-label="Primary">
-      <a href="/blog/" class="is-active">Writing</a>
-      <a href="/#work">Work</a>
-      <a href="/about/">About</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="/#resumes">Resume</a>
-  </div>
+<body class="Site-body">
+<header class="Head-module__IUe_Ua__head" aria-label="Site">
+<nav class="Head-module__IUe_Ua__nav" aria-label="Primary">
+<a href="/work">Work</a>
+<a aria-current="page" href="/blog">Writing</a>
+<a href="/about">About</a>
+</nav>
+<a class="Head-module__IUe_Ua__mast" aria-label="Harshdeep Singh, Detection engineering and cloud security, home" href="/">
+<span class="Head-module__IUe_Ua__name">Harshdeep Singh</span>
+<img alt="" loading="eager" width="64" height="16" decoding="async" class="Head-module__IUe_Ua__orn" src="/lexicon/fleuron.svg"/>
+<span class="Head-module__IUe_Ua__role">Detection engineering &amp; cloud security</span>
+</a>
+<a class="Head-module__IUe_Ua__contact" href="/contact">Contact<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
 </header>
-<main id="main">
-  <article class="post">
-    <header class="post-header wrap">
-      <p class="blog-eyebrow"><a href="/blog/">← All writing</a></p>
-      <h1>Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill</h1>
-      <p class="post-summary">Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.</p>
-      <div class="post-meta">
-        <time datetime="2026-12-28">Dec 28, 2026</time>
-        <span>2 min read</span>
-        <div class="tag-row"><span>Cloud Security</span><span>AWS CloudTrail</span><span>IAM</span><span>Terraform</span><span>Detection Engineering</span></div>
-      </div>
-    </header>
-    <div class="post-body wrap">
+<nav class="Strip-module__PrBHaW__strip" aria-label="Primary">
+<a href="/work">Work</a>
+<a aria-current="page" href="/blog">Writing</a>
+<a href="/about">About</a>
+</nav>
+<div class="Shell-module__8To4nG__page">
+<aside class="Shoulder-module__K9b5RG__shoulder">
+<p class="Shoulder-module__K9b5RG__title">In this note</p>
+<ol class="Shoulder-module__K9b5RG__thumb" aria-label="On this page">
+<li><a href="#entry-open" data-index="entry-open">Overview</a></li>
+<li><a href="#entry-note" data-index="entry-note">The note</a></li>
+<li><a href="#entry-next" data-index="entry-next">Next note</a></li>
+</ol>
+</aside>
+<main class="Shell-module__8To4nG__main">
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowOpen CaseStudy-module__iWgjwW__openRow">
+<section class="Entry-module__IISk4a__entry" id="entry-open" data-entry="open" aria-labelledby="h-open">
+<p class="Entry-module__IISk4a__headword">Writing <i>Dec 28, 2026 · 2 min read</i></p>
+<h1 id="h-open" class="Entry-module__IISk4a__title CaseStudy-module__iWgjwW__title">Testing 20 CloudTrail detections offline — a Terraform lab without an AWS bill</h1>
+<p class="Entry-module__IISk4a__deck CaseStudy-module__iWgjwW__deck">Seven Terraform modules, 20 CloudTrail rules in three query dialects and an IAM privilege-escalation analyzer — verified on a synthetic corpus with no AWS account.</p>
+<dl class="CaseStudy-module__iWgjwW__factsRule" style="--facts:3">
+<div><dt>Published</dt><dd><time datetime="2026-12-28">Dec 28, 2026</time></dd></div>
+<div><dt>Reading</dt><dd>2 min</dd></div>
+<div><dt>Topics</dt><dd>Cloud Security · AWS CloudTrail · IAM · Terraform · Detection Engineering</dd></div>
+</dl>
+</section>
+</div>
+<div class="Entry-module__IISk4a__row CaseStudy-module__iWgjwW__sense">
+<section class="Entry-module__IISk4a__entry" id="entry-note" data-entry="note" aria-labelledby="h-note">
+<div class="CaseStudy-module__iWgjwW__senseHead">
+<span class="CaseStudy-module__iWgjwW__senseN" aria-hidden="true">1</span>
+<h2 id="h-note">The note</h2>
+<p class="CaseStudy-module__iWgjwW__gloss">written from the source and the measurements</p>
+</div>
+<div class="CaseStudy-module__iWgjwW__senseBody article-body">
 <p><strong>A CloudTrail detection lab tests AWS attack rules against recorded or synthetic events instead of a live account.</strong> The <a href="/work/cloud-threat-lab/">Cloud Threat Detection Lab on AWS</a> does that with seven Terraform modules, 20 detection rules and an IAM privilege-escalation analyzer — all verified offline.</p>
 <h2>Why offline first</h2>
 <p>Cloud attack testing normally means a real account, real spend and real risk. The lab is designed the other way around: Terraform defines a free-tier sandbox with a $5 budget alarm and a safety check that refuses mutating calls against the wrong account, while detection evaluation runs locally on a 56-record synthetic attack corpus.</p>
@@ -67,18 +83,37 @@
 <h2>References</h2>
 <ul><li><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html" target="_blank" rel="noopener">AWS CloudTrail User Guide</a></li><li><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference.html" target="_blank" rel="noopener">CloudTrail event reference</a></li><li><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html" target="_blank" rel="noopener">CloudWatch Logs Insights query syntax</a></li><li><a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs" target="_blank" rel="noopener">Terraform AWS provider</a></li><li><a href="https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/" target="_blank" rel="noopener">Rhino Security Labs: AWS IAM privilege escalation methods</a></li><li><a href="https://github.com/DataDog/stratus-red-team" target="_blank" rel="noopener">Stratus Red Team</a> and <a href="https://github.com/RhinoSecurityLabs/pacu" target="_blank" rel="noopener">Pacu</a></li></ul>
 <p>Related: <a href="/blog/detection-as-code-sigma-ci-pipeline/">how the Sigma CI pipeline works</a> and the <a href="/work/cloud-threat-lab/">Cloud Threat Detection Lab case study</a>.</p>
-    </div>
-  </article>
-  <nav class="post-nav wrap" aria-label="Post navigation">
-    <a href="/blog/">← All writing</a>
-    <a href="/">Portfolio</a>
-  </nav>
+</div>
+<p class="article-back"><a class="ArrowLink-module__W-qu5W__inline" href="/blog/">All writing<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></p>
+</section>
+</div>
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowLast CaseStudy-module__iWgjwW__next" id="entry-next" data-entry="next">
+<a class="CaseStudy-module__iWgjwW__nextEntry" href="/blog/harshdeep-me-domain-takeover/">
+<span class="CaseStudy-module__iWgjwW__nextName">I gave my portfolio its own domain — and hit a stale GitHub Pages takeover
+<i>the next note</i>
+<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg>
+</span>
+</a>
+<div class="CaseStudy-module__iWgjwW__nextAct">
+<div class="Entry-module__IISk4a__ctas">
+<a class="ArrowLink-module__W-qu5W__btn" href="/contact">Get in touch<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+<div class="CaseStudy-module__iWgjwW__more">
+<a class="ArrowLink-module__W-qu5W__inline" href="/blog/">All writing<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+</div>
+</div>
 </main>
-<footer class="blog-footer">
-  <div class="wrap blog-footer-inner">
-    <p>© 2026 Harshdeep Singh · Static HTML/CSS, no trackers. <a href="/blog/feed.xml">RSS</a></p>
-    <a href="/">Back to portfolio</a>
-  </div>
+</div>
+<footer class="Foot-module__zEI0dW__foot">
+<p>© 2026 Harshdeep Singh · Phagwara, Punjab</p>
+<p>Phagwara, Punjab, India · UTC+5:30</p>
+<p class="Foot-module__zEI0dW__links">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/blog/">Writing</a>
+<a href="/certificates/">Certificates</a>
+</p>
 </footer>
 </body>
 </html>

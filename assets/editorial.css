@@ -1,4 +1,8 @@
 /* Small static overrides that sit on top of the reference editorial sheet. */
+:root {
+  --font-caslon-text: "Libre Caslon Text", "Libre Caslon Text Fallback";
+  --font-caslon-display: "Libre Caslon Display", "Libre Caslon Display Fallback";
+}
 img {
   max-width: 100%;
   height: auto;
@@ -31,5 +35,134 @@ img {
 @media (max-width: 700px) {
   .Head-module__IUe_Ua__mast {
     text-align: center;
+  }
+}
+
+/* Long-form writing inside the blog shell. */
+.article-body {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+}
+
+.article-body > * + * {
+  margin-top: 1.2rem;
+}
+
+.article-body p,
+.article-body li {
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+.article-body > h2 {
+  letter-spacing: -.02em;
+  margin-top: 2.4rem;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.article-body > h3 {
+  margin-top: 1.9rem;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.article-body ul,
+.article-body ol {
+  display: grid;
+  gap: .45rem;
+  padding-left: 1.3em;
+}
+
+.article-body li::marker {
+  color: var(--verm);
+}
+
+.article-body a {
+  color: var(--verm);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+.article-body strong {
+  font-weight: 700;
+}
+
+.article-body code {
+  background: var(--sheet);
+  border: 1px solid var(--sheet-edge);
+  padding: .08em .35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+
+.article-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.1rem;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+.article-body pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.article-body blockquote {
+  border-left: 3px solid var(--verm);
+  padding-left: 1rem;
+  font-style: italic;
+}
+
+.article-body hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+
+.article-body .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid var(--rule);
+}
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.article-body th {
+  font-variant: small-caps;
+  letter-spacing: .05em;
+  text-align: left;
+  border-bottom: 1.5px solid var(--ink);
+  padding: .4rem .8rem .4rem 0;
+  font-weight: 700;
+}
+
+.article-body td {
+  border-bottom: 1px dotted var(--dot);
+  vertical-align: top;
+  padding: .45rem .8rem .45rem 0;
+}
+
+.article-body img {
+  border: 1px solid var(--rule);
+}
+
+.article-back {
+  margin-top: 2.25rem;
+}
+
+@media (max-width: 760px) {
+  .article-body p,
+  .article-body li {
+    font-size: 1.0625rem;
   }
 }

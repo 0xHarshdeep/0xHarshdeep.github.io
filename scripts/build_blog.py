@@ -232,22 +232,23 @@ def parse_post(path: pathlib.Path) -> dict:
     }
 
 
-def page_head(
-    title: str,
-    description: str,
-    canonical: str,
-    extra_meta: str = "",
-    *,
-    og_type: str = "article",
-    og_image: str | None = None,
-    json_ld: dict | None = None,
-) -> str:
-    image_meta = (
-        f'<meta property="og:image" content="{esc(og_image)}">\n'
-        f'<meta name="twitter:card" content="summary_large_image">\n'
-        if og_image
-        else ""
-    )
+ARROW = (
+    '<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true">'
+    '<path d="M0 0L8 5L0 10Z"></path></svg>'
+)
+EMAIL = "harshdeep@harshdeep.me"
+SHORT_LOC = "Phagwara, Punjab"
+
+
+def arrow_link(label: str, href: str, cls: str = "ArrowLink-module__W-qu5W__inline",
+               external: bool = False, aria_label: str = "") -> str:
+    target = ' target="_blank" rel="noopener noreferrer"' if external else ""
+    aria = f' aria-label="{esc(aria_label)}"' if aria_label else ""
+    return f'<a class="{cls}" href="{esc(href)}"{target}{aria}>{label}{ARROW}</a>'
+
+
+def page_head(title: str, description: str, canonical: str,
+              extra_meta: str = "", json_ld: dict | None = None) -> str:
     ld_meta = (
         f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>\n'
         if json_ld
@@ -256,228 +257,304 @@ def page_head(
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
-<meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="{esc(SITE_TITLE)}">
+<meta property="og:type" content="website">
 <meta property="og:url" content="{esc(canonical)}">
-{image_meta}<meta name="theme-color" content="#0b0e0d">
-{ld_meta}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="/blog/blog.css">
-{extra_meta}</head>"""
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/ref/site.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<script defer src="/assets/editorial.js"></script>
+{extra_meta}{ld_meta}</head>
+<body class="Site-body">"""
 
 
 def nav_html(active: str = "") -> str:
-    def link(href: str, label: str, key: str) -> str:
-        cls = ' class="is-active"' if key == active else ""
-        return f'<a href="{href}"{cls}>{label}</a>'
+    nav_items = [("work", "/work", "Work"), ("writing", "/blog", "Writing"),
+                 ("about", "/about", "About")]
+    links = "\n".join(
+        f'<a{" aria-current=\"page\"" if key == active else ""} href="{href}">{label}</a>'
+        for key, href, label in nav_items
+    )
+    contact = (
+        f'<span class="Head-module__IUe_Ua__contact" aria-current="page">Contact{ARROW}</span>'
+        if active == "contact"
+        else f'<a class="Head-module__IUe_Ua__contact" href="/contact">Contact{ARROW}</a>'
+    )
+    return f"""<header class="Head-module__IUe_Ua__head" aria-label="Site">
+<nav class="Head-module__IUe_Ua__nav" aria-label="Primary">
+{links}
+</nav>
+<a class="Head-module__IUe_Ua__mast" aria-label="Harshdeep Singh, Detection engineering and cloud security, home" href="/">
+<span class="Head-module__IUe_Ua__name">Harshdeep Singh</span>
+<img alt="" loading="eager" width="64" height="16" decoding="async" class="Head-module__IUe_Ua__orn" src="/lexicon/fleuron.svg"/>
+<span class="Head-module__IUe_Ua__role">Detection engineering &amp; cloud security</span>
+</a>
+{contact}
+</header>
+<nav class="Strip-module__PrBHaW__strip" aria-label="Primary">
+{links}
+</nav>"""
 
-    return f"""<header class="blog-nav">
-  <div class="blog-nav-inner">
-    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
-    <nav class="blog-nav-links" aria-label="Primary">
-      {link('/blog/', 'Writing', 'writing')}
-      {link('/#work', 'Work', 'work')}
-      {link('/about/', 'About', 'about')}
-      {link('/#contact', 'Contact', 'contact')}
-    </nav>
-    <a class="nav-cta" href="/#resumes">Resume</a>
-  </div>
-</header>"""
+
+def shoulder_html(links: list[tuple[str, str]], title: str = "On this page") -> str:
+    items = "\n".join(
+        f'<li><a href="#entry-{anchor}" data-index="entry-{anchor}">{esc(label)}</a></li>'
+        for anchor, label in links
+    )
+    return f"""<aside class="Shoulder-module__K9b5RG__shoulder">
+<p class="Shoulder-module__K9b5RG__title">{esc(title)}</p>
+<ol class="Shoulder-module__K9b5RG__thumb" aria-label="On this page">
+{items}
+</ol>
+</aside>"""
 
 
 def footer_html() -> str:
-    year = dt.date.today().year
-    return f"""<footer class="blog-footer">
-  <div class="wrap blog-footer-inner">
-    <p>© {year} Harshdeep Singh · Static HTML/CSS, no trackers. <a href="/blog/feed.xml">RSS</a></p>
-    <a href="/">Back to portfolio</a>
-  </div>
+    return f"""<footer class="Foot-module__zEI0dW__foot">
+<p>© 2026 Harshdeep Singh · Phagwara, Punjab</p>
+<p>{SHORT_LOC}, India · UTC+5:30</p>
+<p class="Foot-module__zEI0dW__links">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/blog/">Writing</a>
+<a href="/certificates/">Certificates</a>
+</p>
 </footer>"""
 
 
+def page_html(title: str, description: str, canonical: str, shoulder: str,
+              main_html: str, extra_meta: str = "", json_ld: dict | None = None) -> str:
+    return (
+        page_head(title, description, canonical, extra_meta, json_ld)
+        + "\n"
+        + nav_html("writing")
+        + '\n<div class="Shell-module__8To4nG__page">\n'
+        + shoulder
+        + f'\n<main class="Shell-module__8To4nG__main">\n{main_html}\n</main>\n</div>\n'
+        + footer_html()
+        + "\n</body>\n</html>\n"
+    )
+
+
 def render_index(posts: list[dict]) -> str:
-    cards = []
+    shoulder_links = [("open", "Field notes")]
     for p in posts:
-        tags = "".join(f"<span>{esc(t)}</span>" for t in p["tags"])
-        cards.append(f"""    <article class="post-row">
-      <div class="post-row-meta">
-        <time datetime="{p['date_iso']}">{p['date_display']}</time>
-        <span>{p['minutes']} min read</span>
-      </div>
-      <div class="post-row-body">
-        <h2><a href="/blog/{p['slug']}/">{esc(p['title'])}</a></h2>
-        <p>{esc(p['summary'])}</p>
-        <div class="tag-row">{tags}</div>
-      </div>
-      <a class="post-row-arrow" href="/blog/{p['slug']}/" aria-label="Read {esc(p['title'])}">Read →</a>
-    </article>""")
+        shoulder_links.append((p["slug"], p["title"]))
+    shoulder_links.append(("yours", "Get in touch"))
 
-    if not cards:
-        cards.append('    <p class="empty-note">First writeup is on the workbench — check back soon.</p>')
+    fields: list[str] = []
+    for p in posts:
+        tag_text = " · ".join(p["tags"]) if p["tags"] else "Security"
+        first_tag = p["tags"][0] if p["tags"] else "Security"
+        fields.append(f"""<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-{esc(p['slug'])}" data-entry="{esc(p['slug'])}" aria-labelledby="h-{esc(p['slug'])}">
+<h2 id="h-{esc(p['slug'])}" class="Work-module__YKK3bG__fhw">{esc(p['date_display'])} <i>{p['minutes']} min read</i></h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/blog/{esc(p['slug'])}/">{esc(p['title'])}</a><i>{esc(first_tag)}</i></h3>
+<p class="Work-module__YKK3bG__definition">{esc(p['summary'])}</p>
+<dl class="facts">
+<div><dt>Published</dt><dd><time datetime="{p['date_iso']}">{esc(p['date_display'])}</time></dd></div>
+<div><dt>Reading</dt><dd>{p['minutes']} min</dd></div>
+<div><dt>Topics</dt><dd>{esc(tag_text)}</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+{arrow_link('Read the entry', f"/blog/{p['slug']}/")}
+</p>
+</div>
+</section>
+</div>""")
 
-    return f"""{page_head(
-        f"Writing — {SITE_TITLE}",
-        "Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.",
-        f"{SITE_URL}/blog/",
-        og_type="website",
-        og_image=f"{SITE_URL}/assets/shots/detection-as-code.jpg",
-        json_ld={
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "Blog",
-                    "@id": f"{SITE_URL}/blog/#blog",
-                    "name": f"Writing — {SITE_TITLE}",
-                    "url": f"{SITE_URL}/blog/",
-                    "description": "Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public.",
-                    "inLanguage": "en",
-                    "isPartOf": {"@id": f"{SITE_URL}/#website"},
-                    "author": {"@id": f"{SITE_URL}/#person"},
-                    "publisher": {"@id": f"{SITE_URL}/#person"},
-                    "blogPost": [
-                        {
-                            "@type": "BlogPosting",
-                            "@id": f"{SITE_URL}/blog/{p['slug']}/#article",
-                            "headline": p["title"],
-                            "url": f"{SITE_URL}/blog/{p['slug']}/",
-                            "datePublished": p["date_iso"],
-                            "dateModified": p["date_iso"],
-                            "author": {"@id": f"{SITE_URL}/#person"},
-                        }
-                        for p in posts
-                    ],
-                },
-                {
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [
-                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
-                        {"@type": "ListItem", "position": 2, "name": "Writing", "item": f"{SITE_URL}/blog/"},
-                    ],
-                },
-            ],
-        },
-    )}
-<body class="blog">
-<a class="skip" href="#main">Skip to content</a>
-{nav_html('writing')}
-<main id="main">
-  <section class="blog-hero wrap">
-    <p class="blog-eyebrow">Writing / Writeups</p>
-    <h1>Field notes from<br><em>security and operations.</em></h1>
-    <p class="blog-intro">Things I build, break, measure and fix — written down with the commands, failures and limits included. Long-form notes on detection engineering, cloud security, LLM runtime guards, GRC and shipping on the open web.</p>
-    <p class="blog-sub"><a href="/blog/feed.xml">RSS feed</a> · {len(posts)} published</p>
-  </section>
-  <section class="blog-list wrap" aria-label="Posts">
-{chr(10).join(cards)}
-  </section>
-  <section class="blog-hubs wrap" aria-label="Topic hubs">
-    <p class="blog-eyebrow">Topic hubs</p>
-    <h2 class="hub-title">Each writeup belongs to a <em>project and a source.</em></h2>
-    <div class="hub-grid">
-      <a class="hub-card" href="/work/detection-as-code/"><span class="hub-tag">Detection engineering</span><strong>Detection-as-Code</strong><span class="hub-link">84 Sigma rules, 252 converted queries, 59 ATT&amp;CK techniques →</span></a>
-      <a class="hub-card" href="/work/cloud-threat-lab/"><span class="hub-tag">Cloud security</span><strong>Cloud Threat Detection Lab on AWS</strong><span class="hub-link">20 CloudTrail rules, 20 IAM escalation primitives, Terraform sandbox →</span></a>
-      <a class="hub-card" href="/work/ai-agent-guard/"><span class="hub-tag">AI / LLM security</span><strong>AI Agent Runtime Guard</strong><span class="hub-link">10/10 scripted red-team scenarios blocked, three enforcement points →</span></a>
-      <a class="hub-card" href="/work/grc-as-code/"><span class="hub-tag">GRC &amp; compliance</span><strong>GRC-as-Code</strong><span class="hub-link">112 controls, ISO 27001 / SOC 2 / DPDP / NIST CSF 2.0 mappings →</span></a>
-      <a class="hub-card" href="/work/helpdesk-triage/"><span class="hub-tag">ITSM &amp; operations</span><strong>Helpdesk AI Triage &amp; SLA Analytics</strong><span class="hub-link">400 synthetic tickets, BM25 KB suggestions, SLA breach-risk scoring →</span></a>
-      <a class="hub-card" href="/about/"><span class="hub-tag">Background</span><strong>About Harshdeep Singh</strong><span class="hub-link">Education, certifications, awards and the standards I build against →</span></a>
-    </div>
-    <p class="hub-refs">Primary sources cited across the writeups: <a href="https://github.com/SigmaHQ/sigma-specification">Sigma rule specification</a> · <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> · <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a> · <a href="https://www.nist.gov/cyberframework">NIST CSF 2.0</a> · <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html">AWS CloudTrail User Guide</a> · <a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022</a></p>
-  </section>
-  <section class="blog-cta wrap">
-    <div>
-      <p class="blog-eyebrow">Have a role or a puzzle?</p>
-      <h2>Let's talk about the <em>queue.</em></h2>
-    </div>
-    <a class="btn-solid" href="/#contact">Contact me →</a>
-  </section>
-</main>
-{footer_html()}
-</body>
-</html>
-"""
+    if not fields:
+        fields.append("""<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-open-note" data-entry="open-note">
+<p class="Entry-module__IISk4a__body">First writeup is on the workbench — check back soon.</p>
+</section>
+</div>""")
+
+    main = f"""<div class="Work-module__YKK3bG__open">
+<section class="Entry-module__IISk4a__entry" id="entry-open" data-entry="open" aria-labelledby="h-open">
+<p class="Entry-module__IISk4a__headword">Writing <i>field notes</i></p>
+<h1 id="h-open" class="Entry-module__IISk4a__title Work-module__YKK3bG__title">Field notes from <em>security</em> and operations.</h1>
+<p class="Entry-module__IISk4a__deck Work-module__YKK3bG__deck">Things I build, break, measure and fix — written down with the commands, failures and limits included. Long-form notes on detection engineering, cloud security, LLM runtime guards, GRC and shipping on the open web.</p>
+<p class="Entry-module__IISk4a__body">{arrow_link('RSS feed', '/blog/feed.xml')} · {len(posts)} published</p>
+</section>
+</div>
+{chr(10).join(fields)}
+<div class="Work-module__YKK3bG__foot">
+<section class="Entry-module__IISk4a__entry" id="entry-yours" data-entry="yours" aria-labelledby="h-yours">
+<h2 id="h-yours" class="Work-module__YKK3bG__fhw">Get in touch</h2>
+<p>If you’d like to discuss a role, a research idea or one of these projects, send a note.</p>
+<div class="Work-module__YKK3bG__footActions">
+{arrow_link('Get in touch', '/contact', 'ArrowLink-module__W-qu5W__btn')}
+{arrow_link('See the work', '/work', 'ArrowLink-module__W-qu5W__ruled')}
+{arrow_link('RSS feed', '/blog/feed.xml', 'ArrowLink-module__W-qu5W__ruled')}
+</div>
+</section>
+</div>"""
+
+    description = "Writeups on detection engineering, cloud security, LLM agent guards, GRC and building in public."
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Blog",
+                "@id": f"{SITE_URL}/blog/#blog",
+                "name": f"Writing — {SITE_TITLE}",
+                "url": f"{SITE_URL}/blog/",
+                "description": description,
+                "inLanguage": "en",
+                "isPartOf": {"@id": f"{SITE_URL}/#website"},
+                "author": {"@id": f"{SITE_URL}/#person"},
+                "publisher": {"@id": f"{SITE_URL}/#person"},
+                "blogPost": [
+                    {
+                        "@type": "BlogPosting",
+                        "@id": f"{SITE_URL}/blog/{p['slug']}/#article",
+                        "headline": p["title"],
+                        "url": f"{SITE_URL}/blog/{p['slug']}/",
+                        "datePublished": p["date_iso"],
+                        "dateModified": p["date_iso"],
+                        "author": {"@id": f"{SITE_URL}/#person"},
+                    }
+                    for p in posts
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Writing", "item": f"{SITE_URL}/blog/"},
+                ],
+            },
+        ],
+    }
+    return page_html(
+        f"Writing — {SITE_TITLE}", description, f"{SITE_URL}/blog/",
+        shoulder_html(shoulder_links), main, json_ld=json_ld,
+    )
 
 
-def render_post(post: dict) -> str:
-    tags = "".join(f"<span>{esc(t)}</span>" for t in post["tags"])
+def render_post(post: dict, next_post: dict | None = None) -> str:
     canonical = f"{SITE_URL}/blog/{post['slug']}/"
-    return f"""{page_head(
-        post["seo_title"],
-        post["summary"] or post["title"],
-        canonical,
+    tag_text = " · ".join(post["tags"]) if post["tags"] else "Security"
+    shoulder_links = [
+        ("open", "Overview"),
+        ("note", "The note"),
+    ]
+    if next_post:
+        shoulder_links.append(("next", "Next note"))
+    else:
+        shoulder_links.append(("next", "All writing"))
+
+    next_html = ""
+    if next_post:
+        next_html = f"""<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowLast CaseStudy-module__iWgjwW__next" id="entry-next" data-entry="next">
+<a class="CaseStudy-module__iWgjwW__nextEntry" href="/blog/{esc(next_post['slug'])}/">
+<span class="CaseStudy-module__iWgjwW__nextName">{esc(next_post['title'])}
+<i>the next note</i>
+{ARROW}
+</span>
+</a>
+<div class="CaseStudy-module__iWgjwW__nextAct">
+<div class="Entry-module__IISk4a__ctas">
+{arrow_link('Get in touch', '/contact', 'ArrowLink-module__W-qu5W__btn')}
+</div>
+<div class="CaseStudy-module__iWgjwW__more">
+{arrow_link('All writing', '/blog/')}
+</div>
+</div>
+</div>"""
+    else:
+        next_html = f"""<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowLast CaseStudy-module__iWgjwW__next" id="entry-next" data-entry="next">
+<a class="CaseStudy-module__iWgjwW__nextEntry" href="/blog/">
+<span class="CaseStudy-module__iWgjwW__nextName">All writing
+<i>more field notes</i>
+{ARROW}
+</span>
+</a>
+<div class="CaseStudy-module__iWgjwW__nextAct">
+<div class="Entry-module__IISk4a__ctas">
+{arrow_link('Get in touch', '/contact', 'ArrowLink-module__W-qu5W__btn')}
+</div>
+<div class="CaseStudy-module__iWgjwW__more">
+{arrow_link('See the work', '/work')}
+</div>
+</div>
+</div>"""
+
+    main = f"""<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowOpen CaseStudy-module__iWgjwW__openRow">
+<section class="Entry-module__IISk4a__entry" id="entry-open" data-entry="open" aria-labelledby="h-open">
+<p class="Entry-module__IISk4a__headword">Writing <i>{esc(post['date_display'])} · {post['minutes']} min read</i></p>
+<h1 id="h-open" class="Entry-module__IISk4a__title CaseStudy-module__iWgjwW__title">{esc(post['title'])}</h1>
+{f'<p class="Entry-module__IISk4a__deck CaseStudy-module__iWgjwW__deck">{esc(post["summary"])}</p>' if post["summary"] else ''}
+<dl class="CaseStudy-module__iWgjwW__factsRule" style="--facts:3">
+<div><dt>Published</dt><dd><time datetime="{post['date_iso']}">{esc(post['date_display'])}</time></dd></div>
+<div><dt>Reading</dt><dd>{post['minutes']} min</dd></div>
+<div><dt>Topics</dt><dd>{esc(tag_text)}</dd></div>
+</dl>
+</section>
+</div>
+<div class="Entry-module__IISk4a__row CaseStudy-module__iWgjwW__sense">
+<section class="Entry-module__IISk4a__entry" id="entry-note" data-entry="note" aria-labelledby="h-note">
+<div class="CaseStudy-module__iWgjwW__senseHead">
+<span class="CaseStudy-module__iWgjwW__senseN" aria-hidden="true">1</span>
+<h2 id="h-note">The note</h2>
+<p class="CaseStudy-module__iWgjwW__gloss">written from the source and the measurements</p>
+</div>
+<div class="CaseStudy-module__iWgjwW__senseBody article-body">
+{post['body_html']}
+</div>
+<p class="article-back">{arrow_link('All writing', '/blog/')}</p>
+</section>
+</div>
+{next_html}"""
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": f"{canonical}#article",
+                "headline": post["title"],
+                "description": post["summary"] or post["title"],
+                "datePublished": post["date_iso"],
+                "dateModified": post["date_iso"],
+                "author": {"@id": f"{SITE_URL}/#person"},
+                "publisher": {"@id": f"{SITE_URL}/#person"},
+                "isPartOf": {"@id": f"{SITE_URL}/blog/#blog"},
+                "mainEntityOfPage": {"@id": f"{canonical}#webpage"},
+                "url": canonical,
+                "keywords": ", ".join(post["tags"]),
+                "articleSection": post["tags"][0] if post["tags"] else "Security",
+                "inLanguage": "en",
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Writing", "item": f"{SITE_URL}/blog/"},
+                    {"@type": "ListItem", "position": 3, "name": post["title"], "item": canonical},
+                ],
+            },
+        ],
+    }
+    extra = (
         f'<meta property="article:published_time" content="{post["date_iso"]}">\n'
         f'<meta property="article:modified_time" content="{post["date_iso"]}">\n'
-        f'<meta name="author" content="{SITE_TITLE}">\n',
-        og_image=f"{SITE_URL}/assets/shots/detection-as-code.jpg",
-        json_ld={
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "BlogPosting",
-                    "@id": f"{canonical}#article",
-                    "headline": post["title"],
-                    "description": post["summary"] or post["title"],
-                    "datePublished": post["date_iso"],
-                    "dateModified": post["date_iso"],
-                    "author": {"@id": f"{SITE_URL}/#person"},
-                    "publisher": {"@id": f"{SITE_URL}/#person"},
-                    "isPartOf": {"@id": f"{SITE_URL}/blog/#blog"},
-                    "mainEntityOfPage": {"@id": f"{canonical}#webpage"},
-                    "url": canonical,
-                    "image": f"{SITE_URL}/assets/shots/detection-as-code.jpg",
-                    "keywords": ", ".join(post["tags"]),
-                    "articleSection": post["tags"][0] if post["tags"] else "Security",
-                    "inLanguage": "en",
-                },
-                {
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [
-                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
-                        {"@type": "ListItem", "position": 2, "name": "Writing", "item": f"{SITE_URL}/blog/"},
-                        {"@type": "ListItem", "position": 3, "name": post["title"], "item": canonical},
-                    ],
-                },
-            ],
-        },
-    )}
-<body class="blog">
-<a class="skip" href="#main">Skip to content</a>
-{nav_html('writing')}
-<main id="main">
-  <article class="post">
-    <header class="post-header wrap">
-      <p class="blog-eyebrow"><a href="/blog/">← All writing</a></p>
-      <h1>{esc(post['title'])}</h1>
-      {f'<p class="post-summary">{esc(post["summary"])}</p>' if post["summary"] else ''}
-      <div class="post-meta">
-        <time datetime="{post['date_iso']}">{post['date_display']}</time>
-        <span>{post['minutes']} min read</span>
-        <div class="tag-row">{tags}</div>
-      </div>
-    </header>
-    <div class="post-body wrap">
-{post['body_html']}
-    </div>
-  </article>
-  <nav class="post-nav wrap" aria-label="Post navigation">
-    <a href="/blog/">← All writing</a>
-    <a href="/">Portfolio</a>
-  </nav>
-</main>
-{footer_html()}
-</body>
-</html>
-"""
+        f'<meta name="author" content="{esc(SITE_TITLE)}">\n'
+    )
+    return page_html(
+        post["seo_title"], post["summary"] or post["title"], canonical,
+        shoulder_html(shoulder_links, "In this note"), main,
+        extra_meta=extra, json_ld=json_ld,
+    )
 
 
 def render_feed(posts: list[dict]) -> str:
@@ -558,8 +635,9 @@ def build_outputs() -> tuple[list[dict], dict[pathlib.Path, str]]:
         ROOT / "blog" / "feed.xml": render_feed(posts),
         ROOT / "sitemap.xml": render_sitemap(posts),
     }
-    for post in posts:
-        outputs[ROOT / "blog" / post["slug"] / "index.html"] = render_post(post)
+    for idx, post in enumerate(posts):
+        next_post = posts[idx + 1] if idx + 1 < len(posts) else None
+        outputs[ROOT / "blog" / post["slug"] / "index.html"] = render_post(post, next_post)
     return posts, outputs
 
 
