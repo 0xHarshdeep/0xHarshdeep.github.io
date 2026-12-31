@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 28" fill="#17130E">
+<rect x="0" y="13.4" width="74" height="1.2"/><rect x="166" y="13.4" width="74" height="1.2"/>
+<circle cx="80" cy="14" r="1.8"/><circle cx="160" cy="14" r="1.8"/>
+<g id="half"><path d="M110 14C103 5 94 3.5 86.5 8.5C92 7.6 99 8.6 110 14Z"/><path d="M110 14C102 20.5 94 22 88.5 18.4C94 18.6 100 17.6 110 14Z"/><path d="M98 9.2C95.5 11 95.2 13 96.6 14.6C95.4 12.4 96.3 10.6 98 9.2Z"/></g>
+<use href="#half" transform="matrix(-1 0 0 1 240 0)"/>
+<path d="M120 4L127 14L120 24L113 14Z"/><path d="M120 9.5L123.2 14L120 18.5L116.8 14Z" fill="#F0E8D8"/>
+</svg>

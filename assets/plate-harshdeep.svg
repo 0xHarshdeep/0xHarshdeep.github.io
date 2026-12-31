@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 811" role="img" aria-label="An editorial plate for Harshdeep Singh: detection engineering and cloud security, Phagwara, Punjab.">
+  <defs>
+    <pattern id="paper-grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f0e8d8"/>
+      <circle cx="1" cy="1" r="0.6" fill="#d9cdb7" opacity=".55"/>
+      <circle cx="4.5" cy="3.8" r="0.45" fill="#c9bca4" opacity=".45"/>
+    </pattern>
+    <style>
+      .sc{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif;font-variant:small-caps;letter-spacing:.18em}
+      .it{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif;font-style:italic}
+      .cas{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif}
+      .mono{font-family:"Courier New",monospace;letter-spacing:.08em}
+    </style>
+  </defs>
+  <rect width="934" height="811" fill="url(#paper-grain)"/>
+  <rect x="26" y="26" width="882" height="759" fill="none" stroke="#1c1a17" stroke-width="2"/>
+  <rect x="36" y="36" width="862" height="739" fill="none" stroke="#b8301a" stroke-width="1.2"/>
+  <path d="M36 64h18M36 64v-18M898 64h-18M898 64v-18M36 747h18M36 747v18M898 747h-18M898 747v18" stroke="#b8301a" stroke-width="1.4" fill="none"/>
+  <text x="467" y="104" text-anchor="middle" class="sc" font-size="15" fill="#5c5549">Portfolio · Laboratory notes</text>
+  <g transform="translate(467 160)" fill="none" stroke="#b8301a" stroke-width="1.4">
+    <path d="M-58 0h30M28 0h30"/>
+    <path d="M0-16c8 12 8 20 0 32c-8-12-8-20 0-32zM-12 0c12-8 20-8 24 0c-4 8-12 8-24 0zM12 0c-12 8-20 8-24 0c4-8 12-8 24 0z"/>
+  </g>
+  <text x="467" y="246" text-anchor="middle" class="cas" font-size="64" font-weight="700" letter-spacing="2" fill="#1c1a17">HARSHDEEP</text>
+  <text x="467" y="318" text-anchor="middle" class="cas" font-size="64" font-weight="700" letter-spacing="10" fill="#1c1a17">SINGH</text>
+  <line x1="330" y1="360" x2="604" y2="360" stroke="#1c1a17" stroke-width="1"/>
+  <text x="467" y="408" text-anchor="middle" class="it" font-size="31" fill="#b8301a">Detection engineering</text>
+  <text x="467" y="448" text-anchor="middle" class="it" font-size="31" fill="#b8301a">&amp; cloud security</text>
+  <g transform="translate(467 524)" fill="none" stroke="#1c1a17" stroke-width="1">
+    <rect x="-176" y="-42" width="352" height="84"/>
+    <text x="0" y="-8" text-anchor="middle" class="mono" font-size="13" fill="#5c5549" stroke="none">SIGMA · CLOUDTRAIL · ATT&amp;CK</text>
+    <text x="0" y="18" text-anchor="middle" class="mono" font-size="13" fill="#5c5549" stroke="none">LLM RUNTIME GUARDS · GRC-AS-CODE</text>
+  </g>
+  <text x="467" y="648" text-anchor="middle" class="sc" font-size="17" fill="#1c1a17">Phagwara, Punjab · India · UTC+5:30</text>
+  <line x1="409" y1="678" x2="525" y2="678" stroke="#1c1a17" stroke-width="1"/>
+  <text x="467" y="714" text-anchor="middle" class="it" font-size="19" fill="#5c5549">Measured offline, limits stated.</text>
+  <text x="467" y="753" text-anchor="middle" class="sc" font-size="12" fill="#8a8171">Plate I · 2026</text>
+</svg>

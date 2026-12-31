@@ -1,312 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helpdesk AI Triage & SLA Analytics Bot · Harshdeep Singh</title>
-<meta name="description" content="Helpdesk AI Triage & SLA Bot: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard — 400 tickets.">
-<meta property="og:title" content="Helpdesk AI Triage & SLA Analytics Bot · Harshdeep Singh">
-<meta property="og:description" content="Helpdesk AI Triage & SLA Bot: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard — 400 tickets.">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Harshdeep Singh">
-<meta property="og:url" content="https://harshdeep.me/work/helpdesk-triage/">
-<meta property="og:image" content="https://harshdeep.me/assets/shots/helpdesk-triage.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Helpdesk AI Triage & SLA Analytics Bot · Harshdeep Singh">
-<meta name="twitter:description" content="Helpdesk AI Triage & SLA Bot: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard — 400 tickets.">
-<meta name="theme-color" content="#0b0e0d">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": "https://harshdeep.me/work/helpdesk-triage/#software",
-      "name": "Helpdesk AI Triage & SLA Analytics Bot",
-      "headline": "Helpdesk AI Triage & SLA Analytics Bot",
-      "description": "Helpdesk AI Triage & SLA Bot: FastAPI intake, rules-first 12-category classifier, BM25 KB suggestions, SLA timers and a monthly analytics dashboard — 400 tickets.",
-      "url": "https://harshdeep.me/work/helpdesk-triage/",
-      "image": "https://harshdeep.me/assets/shots/helpdesk-triage.jpg",
-      "dateCreated": "2026-12",
-      "inLanguage": "en",
-      "creator": {
-        "@id": "https://harshdeep.me/#person"
-      },
-      "author": {
-        "@id": "https://harshdeep.me/#person"
-      },
-      "codeRepository": "https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot",
-      "programmingLanguage": [
-        "Python",
-        "HTML"
-      ],
-      "keywords": [
-        "FastAPI",
-        "helpdesk triage",
-        "SLA analytics",
-        "BM25",
-        "ticket classification",
-        "knowledge base search",
-        "Python"
-      ],
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "IT service management",
-          "sameAs": "https://fastapi.tiangolo.com/"
-        }
-      ],
-      "mentions": [
-        {
-          "@type": "Thing",
-          "name": "FastAPI",
-          "sameAs": "https://fastapi.tiangolo.com/"
-        },
-        {
-          "@type": "Thing",
-          "name": "Okapi BM25",
-          "sameAs": "https://en.wikipedia.org/wiki/Okapi_BM25"
-        },
-        {
-          "@type": "Thing",
-          "name": "rank_bm25",
-          "sameAs": "https://github.com/dorianbrown/rank_bm25"
-        }
-      ],
-      "citation": [
-        {
-          "@type": "CreativeWork",
-          "name": "FastAPI documentation",
-          "url": "https://fastapi.tiangolo.com/"
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "Okapi BM25",
-          "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
-        }
-      ],
-      "isPartOf": {
-        "@id": "https://harshdeep.me/#website"
-      },
-      "mainEntityOfPage": "https://harshdeep.me/work/helpdesk-triage/",
-      "license": "https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot/blob/main/LICENSE"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://harshdeep.me/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Work",
-          "item": "https://harshdeep.me/#work"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Helpdesk AI Triage & SLA Analytics Bot",
-          "item": "https://harshdeep.me/work/helpdesk-triage/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://harshdeep.me/work/helpdesk-triage/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What does the Helpdesk AI Triage & SLA Analytics Bot do?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It parses and dedupes tickets from email or a FastAPI form, classifies them across 12 categories and 4 priorities with a rules-first engine, suggests the top-3 knowledge-base articles using BM25, tracks SLA due times with breach-risk scoring and renders a monthly analytics dashboard."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Were live LLMs or real helpdesk tickets used?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. All metrics are on 400 synthetic tickets and a hand-written sanity set from a rules-only run (LLM_ENABLED=false) — no Ollama or real LLM was used, and 0 of 400 tickets needed the LLM fallback."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What accuracy did the triage pipeline reach?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "On a held-out 193-ticket test split the rules-only classifier reached 100% category accuracy (macro-F1 1.000), 98.5% KB top-1 (100% top-3) and 70.5% priority accuracy with 100% P1 recall; median triage latency was 1.1 ms and 120 pytest tests pass."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helpdesk AI Triage &amp; SLA — Harshdeep Singh</title>
+<meta name="description" content="FastAPI helpdesk automation: parses and dedupes tickets, classifies 12 categories and 4 priorities with a rules-first engine, suggests KB articles with BM25 and tracks SLA timers and breach risk.">
 <link rel="canonical" href="https://harshdeep.me/work/helpdesk-triage/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:title" content="Helpdesk AI Triage &amp;amp; SLA — Harshdeep Singh">
+<meta property="og:description" content="FastAPI helpdesk automation: parses and dedupes tickets, classifies 12 categories and 4 priorities with a rules-first engine, suggests KB articles with BM25 and tracks SLA timers and breach risk.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harshdeep.me/work/helpdesk-triage/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
-<link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/assets/ref/site.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<script defer src="/assets/editorial.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="top">
-  <div class="nav-inner">
-    <a class="wordmark" href="/">Harshdeep Singh<span class="wordmark-dot">.</span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="/#work">Work</a>
-      <a href="/blog/">Writing</a>
-      <a href="/about/">About</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="/#resumes">
-      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
-      Resume
-    </a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-  </div>
+<body class="Site-body">
+<header class="Head-module__IUe_Ua__head" aria-label="Site">
+<nav class="Head-module__IUe_Ua__nav" aria-label="Primary">
+<a aria-current="page" href="/work">Work</a>
+<a href="/pricing">Pricing</a>
+<a href="/process">Process</a>
+<a href="/about">About</a>
+</nav>
+<a class="Head-module__IUe_Ua__mast" aria-label="Harshdeep Singh, Detection engineering and cloud security, home" href="/">
+<span class="Head-module__IUe_Ua__name">Harshdeep Singh</span>
+<img alt="" loading="eager" width="64" height="16" decoding="async" class="Head-module__IUe_Ua__orn" src="/lexicon/fleuron.svg"/>
+<span class="Head-module__IUe_Ua__role">Detection engineering &amp; cloud security</span>
+</a>
+<a class="Head-module__IUe_Ua__contact" href="/contact">Contact<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
 </header>
-
-<main id="main" class="wrap case">
-  <a class="crumb" href="/#work">All work</a>
-
-  <header class="case-head">
-    <div class="project-top">
-      <span class="project-index">05</span>
-      <span class="project-date">Dec 2026</span>
-      <span class="status-tag tag-lab">Lab</span>
-      <span class="status-tag">FastAPI</span>
-    </div>
-    <h1 class="case-title">Helpdesk AI Triage & SLA —<br><em>intake to dashboard.</em></h1>
-    <p class="case-lead">FastAPI helpdesk automation: parses and dedupes tickets, classifies 12 categories and 4 priorities with a rules-first engine, suggests KB articles with BM25 and tracks SLA timers and breach risk.</p>
-    <p class="case-answer"><span>Direct answer</span><strong>Helpdesk AI Triage &amp; SLA Analytics Bot</strong> is a FastAPI helpdesk pipeline that dedupes and classifies tickets (12 categories, 4 priorities, BM25 KB suggestions), tracks SLA due times and renders monthly analytics — rules-only on 400 synthetic tickets, no live LLM.</p>
-  </header>
-
-  <figure class="frame case-figure reveal">
-    <div class="frame-bar" aria-hidden="true">
-      <span></span><span></span><span></span>
-      <span class="frame-url">monthly_report_2026-03 · helpdesk operations</span>
-    </div>
-    <img src="/assets/shots/helpdesk-triage.jpg" alt="Helpdesk operations monthly report showing SLA compliance, backlog and ticket volume by category" width="1600" height="1000">
-  </figure>
-
-  <div class="case-stats">
-    <div class="case-stat"><b>100%</b><span>category accuracy on a 193-ticket test split</span></div>
-    <div class="case-stat"><b>98.5%</b><span>BM25 KB top-1 accuracy</span></div>
-    <div class="case-stat"><b>1.1 ms</b><span>median triage latency</span></div>
-    <div class="case-stat"><b>120</b><span>pytest tests passing</span></div>
-  </div>
-
-  <div class="case-body">
-    <section class="case-sec reveal">
-      <span class="mono-label">01 — Problem</span>
-      <h2>Why this was worth building</h2>
-      <p>Helpdesk tickets arrive by email and web form, repeat across threads, reopen after closure, and wait on SLA clocks nobody watches until a breach is reported.</p>
-      <p>The project asks: can an offline, reproducible pipeline handle intake, classification, KB suggestion, SLA tracking and a monthly report end to end — without depending on a live LLM?</p>
-    </section>
-
-    <section class="case-sec reveal">
-      <span class="mono-label">02 — Build</span>
-      <h2>What I built</h2>
-      <p>A Python application with a FastAPI web form, CLI and static report generator, demonstrated on a reproducible synthetic dataset.</p>
-      <ul>
-        <li><strong>Intake:</strong> offline <code>.eml</code> folder or IMAP plus a FastAPI form; parses and normalises, dedupes thread replies, strips quoted text, records attachment metadata, flags suspicious attachments and detects reopens within 7 days.</li>
-        <li><strong>Classification:</strong> a rules-first classifier over 12 categories and 4 priorities; an optional local LLM fallback is wired in but disabled for this run (<code>LLM_ENABLED=false</code>).</li>
-        <li><strong>KB &amp; routing:</strong> BM25 index suggests the top-3 knowledge-base articles; queue routing by service and user; SLA due times on a business calendar with breach-risk scoring.</li>
-        <li><strong>Storage &amp; outputs:</strong> JSONL store and event log, HTML dashboard, static monthly report and ServiceNow CSV / Jira dry-run payloads.</li>
-      </ul>
-    </section>
-
-    <figure class="case-diagram reveal">
-      <figcaption class="mono-label">How it runs</figcaption>
-      <ol class="flow">
-        <li><span class="flow-step">01</span><b>Intake</b><em>eml / IMAP / FastAPI form</em></li>
-        <li><span class="flow-step">02</span><b>Dedupe</b><em>threads · quotes · reopens</em></li>
-        <li><span class="flow-step">03</span><b>Classify</b><em>12 categories · 4 priorities</em></li>
-        <li><span class="flow-step">04</span><b>KB suggest</b><em>BM25 top-3</em></li>
-        <li><span class="flow-step">05</span><b>SLA</b><em>due times · breach risk</em></li>
-        <li class="is-gate"><span class="flow-step">06</span><b>Dashboard</b><em>monthly report · exports</em></li>
-      </ol>
-    </figure>
-
-    <section class="case-sec reveal">
-      <span class="mono-label">03 — Result</span>
-      <h2>What came out of it</h2>
-      <p>On the held-out 193-ticket test split the rules-only classifier reached <strong>100% category accuracy</strong> (macro-F1 1.000) and 98.5% KB top-1 (100% top-3); priority accuracy was 70.5% with 100% within one level and 100% P1 recall. Median triage latency was 1.1 ms and 120 pytest tests pass.</p>
-      <p>The March 2026 monthly report on 400 synthetic tickets showed 82.7% resolution-SLA compliance, 36-minute median first response, 23.8-hour median resolution and an 8.9% reopen rate.</p>
-      <ul>
-        <li>Out-of-distribution sanity check: 15% category accuracy on 40 OOD tickets — the honest failure mode of a keyword classifier.</li>
-        <li>Hand-written sanity set: 90.3% accuracy on 31 tickets.</li>
-        <li>0 of 400 triaged tickets needed the LLM fallback.</li>
-      </ul>
-      <p class="project-limit"><span>Limit</span> All metrics are on synthetic tickets and a hand-written sanity set from a rules-only run — no Ollama or real LLM was used, and these numbers show pipeline correctness, not production accuracy.</p>
-    </section>
-
-    <section class="case-sec reveal">
-      <span class="mono-label">05 — FAQ</span>
-      <h2>Direct answers</h2>
-      <div class="faq-list">
-      <div class="faq-item">
-        <h3>What does the Helpdesk AI Triage &amp; SLA Analytics Bot do?</h3>
-        <p>It parses and dedupes tickets from email or a FastAPI form, classifies them across 12 categories and 4 priorities with a rules-first engine, suggests the top-3 knowledge-base articles using BM25, tracks SLA due times with breach-risk scoring and renders a monthly analytics dashboard.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Were live LLMs or real helpdesk tickets used?</h3>
-        <p>No. All metrics are on 400 synthetic tickets and a hand-written sanity set from a rules-only run (LLM_ENABLED=false) — no Ollama or real LLM was used, and 0 of 400 tickets needed the LLM fallback.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What accuracy did the triage pipeline reach?</h3>
-        <p>On a held-out 193-ticket test split the rules-only classifier reached 100% category accuracy (macro-F1 1.000), 98.5% KB top-1 (100% top-3) and 70.5% priority accuracy with 100% P1 recall; median triage latency was 1.1 ms and 120 pytest tests pass.</p>
-      </div>
-      </div>
-    </section>
-
-    <section class="case-sec reveal">
-      <span class="mono-label">06 — Links</span>
-      <h2>Code and further reading</h2>
-      <div class="project-links">
-        <a class="text-link muted" href="https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-
-      </div>
-      <h3>Primary sources</h3>
-      <ul class="case-refs">
-        <li><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">FastAPI documentation</a></li>
-        <li><a href="https://en.wikipedia.org/wiki/Okapi_BM25" target="_blank" rel="noopener">Okapi BM25 — ranking function</a></li>
-        <li><a href="https://github.com/dorianbrown/rank_bm25" target="_blank" rel="noopener">rank_bm25 — BM25 implementation in Python</a></li>
-        <li><a href="https://docs.servicenow.com/" target="_blank" rel="noopener">ServiceNow documentation</a></li>
-      </ul>
-      <h3>Related work</h3>
-      <div class="case-related">
-        <a class="text-link muted" href="/work/grc-as-code/">GRC-as-Code — compliance readiness from YAML <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> <a class="text-link muted" href="/blog/helpdesk-triage-bm25-sla/">Build notes: rules-first helpdesk triage with BM25 and SLA timers <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-      </div>
-    </section>
-  </div>
-
-  <nav class="case-next" aria-label="Project navigation">
-    <a href="/#work"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg> All work</a>
-    <a href="/work/detection-as-code/">Next: Detection-as-code <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-  </nav>
+<nav class="Strip-module__PrBHaW__strip" aria-label="Primary">
+<a aria-current="page" href="/work">Work</a>
+<a href="/pricing">Pricing</a>
+<a href="/process">Process</a>
+<a href="/about">About</a>
+</nav>
+<div class="Shell-module__8To4nG__page">
+<aside class="Shoulder-module__K9b5RG__shoulder">
+<p class="Shoulder-module__K9b5RG__title">In this entry</p>
+<ol class="Shoulder-module__K9b5RG__thumb" aria-label="On this page">
+<li><a href="#entry-open" data-index="entry-open">Helpdesk AI Triage &amp; SLA</a></li>
+<li><a href="#entry-problem" data-index="entry-problem">The problem</a></li>
+<li><a href="#entry-built" data-index="entry-built">What I built</a></li>
+<li><a href="#entry-result" data-index="entry-result">What came out</a></li>
+</ol>
+</aside>
+<main class="Shell-module__8To4nG__main">
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowOpen CaseStudy-module__iWgjwW__openRow">
+<section class="Entry-module__IISk4a__entry" id="entry-open" data-entry="open" aria-labelledby="h-open">
+<p class="Entry-module__IISk4a__headword">Helpdesk AI Triage &amp; SLA <i>n., helpdesk triage</i></p>
+<h1 id="h-open" class="Entry-module__IISk4a__title CaseStudy-module__iWgjwW__title">Helpdesk triage — intake to <em>dashboard</em>.</h1>
+<p class="Entry-module__IISk4a__deck CaseStudy-module__iWgjwW__deck">FastAPI helpdesk automation: parses and dedupes tickets, classifies 12 categories and 4 priorities with a rules-first engine, suggests KB articles with BM25 and tracks SLA timers and breach risk.</p>
+<dl class="CaseStudy-module__iWgjwW__factsRule" style="--facts:3">
+<div><dt>My part</dt><dd>Design and build</dd></div>
+<div><dt>Built for</dt><dd>Helpdesk and support teams</dd></div>
+<div><dt>Stack</dt><dd>FastAPI · BM25 · Python</dd></div>
+</dl>
+</section>
+</div>
+<div class="Entry-module__IISk4a__row CaseStudy-module__iWgjwW__sense">
+<section class="Entry-module__IISk4a__entry" id="entry-problem" data-entry="problem" aria-labelledby="h-problem">
+<div class="CaseStudy-module__iWgjwW__senseHead">
+<span class="CaseStudy-module__iWgjwW__senseN" aria-hidden="true">1</span>
+<h2 id="h-problem">The problem</h2>
+<p class="CaseStudy-module__iWgjwW__gloss">why this was worth building</p>
+</div>
+<div class="CaseStudy-module__iWgjwW__senseBody">
+<p>Helpdesk tickets arrive by email and web form, repeat across threads, reopen after closure, and wait on SLA clocks nobody watches until a breach is reported.</p>
+<p>The project asks: can an offline, reproducible pipeline handle intake, classification, KB suggestion, SLA tracking and a monthly report end to end — without depending on a live LLM?</p>
+</div>
+</section>
+<div class="CaseStudy-module__iWgjwW__plates">
+<figure id="plate-i" class="Plate-module__fncsWa__plate PlateFigure-module__eLGjUG__frame" aria-labelledby="cap-I">
+<div class="Plate-module__fncsWa__in">
+<div class="PlateView-module__wO3Pfq__opens Figure-module__x9GQFq__fig PlateFigure-module__eLGjUG__art">
+<a class="Figure-module__x9GQFq__link PlateFigure-module__eLGjUG__link" tabindex="-1" href="/work/helpdesk-triage"><span class="Press-module__DZssAa__press "><img alt="Helpdesk triage dashboard showing category accuracy, SLA compliance and monthly ticket analytics." loading="lazy" width="1600" height="1000" decoding="async" src="/assets/shots/helpdesk-triage.jpg"/></span></a>
+</div>
+<figcaption id="cap-I" class="PlateFigure-module__eLGjUG__caption"><b>Plate I.</b> The Helpdesk Triage & SLA dashboard, captured from the reproducible synthetic dataset run.</figcaption>
+</div>
+</figure>
+</div>
+</div>
+<div class="Entry-module__IISk4a__row CaseStudy-module__iWgjwW__sense">
+<section class="Entry-module__IISk4a__entry" id="entry-built" data-entry="built" aria-labelledby="h-built">
+<div class="CaseStudy-module__iWgjwW__senseHead">
+<span class="CaseStudy-module__iWgjwW__senseN" aria-hidden="true">2</span>
+<h2 id="h-built">What I built</h2>
+<p class="CaseStudy-module__iWgjwW__gloss">what is in the repository</p>
+</div>
+<div class="CaseStudy-module__iWgjwW__senseBody">
+<p>A Python application with a FastAPI web form, CLI and static report generator, demonstrated on a reproducible synthetic dataset.</p>
+<ul><li><b>Intake:</b> offline .eml folder or IMAP plus a FastAPI form; parses and normalises, dedupes thread replies, strips quoted text, records attachment metadata, flags suspicious attachments and detects reopens within 7 days.</li>
+<li><b>Classification:</b> a rules-first classifier over 12 categories and 4 priorities; an optional local LLM fallback is wired in but disabled for this run.</li>
+<li><b>KB and routing:</b> a BM25 index suggests the top-3 knowledge-base articles; queue routing by service and user; SLA due times on a business calendar with breach-risk scoring.</li>
+<li><b>Storage and outputs:</b> JSONL store and event log, HTML dashboard, static monthly report and ServiceNow CSV / Jira dry-run payloads.</li></ul>
+<ol class="CaseStudy-module__iWgjwW__subs" aria-label="Decisions"><li class="CaseStudy-module__iWgjwW__sub"><span class="CaseStudy-module__iWgjwW__subL" aria-hidden="true">a</span><div><h3>Intake without duplicates</h3><p>Thread replies, quoted text and reopens are handled before classification.</p></div></li>
+<li class="CaseStudy-module__iWgjwW__sub"><span class="CaseStudy-module__iWgjwW__subL" aria-hidden="true">b</span><div><h3>Rules first, LLM optional</h3><p>A rules-only classifier runs the demo with the LLM fallback disabled.</p></div></li>
+<li class="CaseStudy-module__iWgjwW__sub"><span class="CaseStudy-module__iWgjwW__subL" aria-hidden="true">c</span><div><h3>Watch the SLA clock</h3><p>Due times are computed on a business calendar with breach-risk scoring.</p></div></li></ol>
+</div>
+</section>
+<div class="CaseStudy-module__iWgjwW__plates">
+<figure id="plate-ii" class="Plate-module__fncsWa__plate PlateFigure-module__eLGjUG__frame" aria-labelledby="cap-II">
+<div class="Plate-module__fncsWa__in">
+<div class="PlateView-module__wO3Pfq__opens Figure-module__x9GQFq__fig PlateFigure-module__eLGjUG__art">
+<div style="padding:1.1rem 1.2rem 1.3rem">
+<p class="sc" style="font-size:.78rem;letter-spacing:.2em;border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:.6rem">Measured outputs</p>
+<dl class="facts facts-lg"><div><dt>100% category</dt><dd>held-out split, macro-F1 1.000</dd></div>
+<div><dt>98.5% KB top-1</dt><dd>100% top-3; priority 70.5%</dd></div>
+<div><dt>1.1 ms median</dt><dd>triage latency; 120 tests</dd></div>
+<div><dt>82.7% SLA</dt><dd>resolution-SLA compliance on 400 tickets</dd></div></dl>
+</div>
+</div>
+<figcaption id="cap-II" class="PlateFigure-module__eLGjUG__caption"><b>Plate II.</b> What the held-out test split and March 2026 report show on synthetic tickets.</figcaption>
+</div>
+</figure>
+</div>
+</div>
+<div class="Entry-module__IISk4a__row CaseStudy-module__iWgjwW__sense">
+<section class="Entry-module__IISk4a__entry" id="entry-result" data-entry="result" aria-labelledby="h-result">
+<div class="CaseStudy-module__iWgjwW__senseHead">
+<span class="CaseStudy-module__iWgjwW__senseN" aria-hidden="true">3</span>
+<h2 id="h-result">What came out of it</h2>
+<p class="CaseStudy-module__iWgjwW__gloss">what was measured, and its limit</p>
+</div>
+<div class="CaseStudy-module__iWgjwW__senseBody">
+<p>On the held-out 193-ticket test split the rules-only classifier reached 100% category accuracy (macro-F1 1.000) and 98.5% KB top-1 (100% top-3); priority accuracy was 70.5% with 100% within one level and 100% P1 recall. Median triage latency was 1.1 ms and 120 pytest tests pass.</p>
+<p>The March 2026 monthly report on 400 synthetic tickets showed 82.7% resolution-SLA compliance, a 36-minute median first response, a 23.8-hour median resolution and an 8.9% reopen rate.</p>
+<p><b>Limit.</b> All metrics are on synthetic tickets and a hand-written sanity set from a rules-only run — no Ollama or real LLM was used, and these numbers show pipeline correctness, not production accuracy.</p>
+<p><a class="ArrowLink-module__W-qu5W__inline" href="https://github.com/0xHarshdeep/helpdesk-triage" target="_blank" rel="noopener noreferrer">Source on GitHub<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></p>
+</div>
+</section>
+<div class="CaseStudy-module__iWgjwW__plates">
+<figure id="plate-iii" class="Plate-module__fncsWa__plate PlateFigure-module__eLGjUG__frame" aria-labelledby="cap-III">
+<div class="Plate-module__fncsWa__in">
+<h2 class="Plate-module__fncsWa__hw">Sources <i>and further reading</i></h2>
+<div class="Entry-module__IISk4a__body">
+<ul style="list-style:none;padding:0;margin:0;display:grid;gap:.55rem"><li><a class="ArrowLink-module__W-qu5W__inline" href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">FastAPI documentation<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></li>
+<li><a class="ArrowLink-module__W-qu5W__inline" href="https://en.wikipedia.org/wiki/Okapi_BM25" target="_blank" rel="noopener noreferrer">Okapi BM25 — ranking function<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></li>
+<li><a class="ArrowLink-module__W-qu5W__inline" href="https://github.com/dorianbrown/rank_bm25" target="_blank" rel="noopener noreferrer">rank_bm25 — BM25 implementation in Python<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></li>
+<li><a class="ArrowLink-module__W-qu5W__inline" href="https://docs.servicenow.com/" target="_blank" rel="noopener noreferrer">ServiceNow documentation<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></li></ul>
+</div>
+<figcaption id="cap-III" class="PlateFigure-module__eLGjUG__caption"><b>Plate III.</b> The standards and primary references behind the work.</figcaption>
+</div>
+</figure>
+</div>
+</div>
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowLast CaseStudy-module__iWgjwW__next" id="entry-next" data-entry="next">
+<a class="CaseStudy-module__iWgjwW__nextEntry" href="/work/detection-as-code">
+<span class="CaseStudy-module__iWgjwW__nextName">Detection-as-code
+<i>n., the next entry</i>
+<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg>
+</span>
+</a>
+<div class="CaseStudy-module__iWgjwW__nextAct">
+<div class="Entry-module__IISk4a__ctas">
+<a class="ArrowLink-module__W-qu5W__btn" href="/contact">Tell me what you’re building<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+<div class="CaseStudy-module__iWgjwW__more">
+<a class="ArrowLink-module__W-qu5W__inline" href="/work">All work<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="CaseStudy-module__iWgjwW__end"></div>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>© <span id="year">2026</span> Harshdeep Singh · Static HTML, CSS and JS. No trackers.</p>
-    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
-  </div>
+</div>
+<footer class="Foot-module__zEI0dW__foot">
+<p>© 2026 Harshdeep Singh · Phagwara, Punjab</p>
+<p>Phagwara, Punjab, India · UTC+5:30</p>
+<p class="Foot-module__zEI0dW__links">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/blog/">Writing</a>
+<a href="/certificates/">Certificates</a>
+</p>
 </footer>
-
-<script src="/script.js"></script>
 </body>
 </html>

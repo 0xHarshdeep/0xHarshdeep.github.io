@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Harshdeep Singh</title>
+<meta name="description" content="Security engineering case studies by Harshdeep Singh: Sigma detection-as-code, an offline AWS CloudTrail lab, an LLM agent runtime guard, GRC-as-code and helpdesk triage.">
+<link rel="canonical" href="https://harshdeep.me/work/">
+<meta property="og:title" content="Work — Harshdeep Singh">
+<meta property="og:description" content="Security engineering case studies by Harshdeep Singh: Sigma detection-as-code, an offline AWS CloudTrail lab, an LLM agent runtime guard, GRC-as-code and helpdesk triage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harshdeep.me/work/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/ref/site.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<script defer src="/assets/editorial.js"></script>
+</head>
+<body class="Site-body">
+<header class="Head-module__IUe_Ua__head" aria-label="Site">
+<nav class="Head-module__IUe_Ua__nav" aria-label="Primary">
+<a aria-current="page" href="/work">Work</a>
+<a href="/pricing">Pricing</a>
+<a href="/process">Process</a>
+<a href="/about">About</a>
+</nav>
+<a class="Head-module__IUe_Ua__mast" aria-label="Harshdeep Singh, Detection engineering and cloud security, home" href="/">
+<span class="Head-module__IUe_Ua__name">Harshdeep Singh</span>
+<img alt="" loading="eager" width="64" height="16" decoding="async" class="Head-module__IUe_Ua__orn" src="/lexicon/fleuron.svg"/>
+<span class="Head-module__IUe_Ua__role">Detection engineering &amp; cloud security</span>
+</a>
+<a class="Head-module__IUe_Ua__contact" href="/contact">Contact<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</header>
+<nav class="Strip-module__PrBHaW__strip" aria-label="Primary">
+<a aria-current="page" href="/work">Work</a>
+<a href="/pricing">Pricing</a>
+<a href="/process">Process</a>
+<a href="/about">About</a>
+</nav>
+<div class="Shell-module__8To4nG__page">
+<aside class="Shoulder-module__K9b5RG__shoulder">
+<p class="Shoulder-module__K9b5RG__title">On this page</p>
+<ol class="Shoulder-module__K9b5RG__thumb" aria-label="On this page">
+<li><a href="#entry-open" data-index="entry-open">Work</a></li>
+<li><a href="#entry-detection-as-code" data-index="entry-detection-as-code">Detection engineering</a></li>
+<li><a href="#entry-cloud-threat-lab" data-index="entry-cloud-threat-lab">Cloud security</a></li>
+<li><a href="#entry-ai-agent-guard" data-index="entry-ai-agent-guard">LLM security</a></li>
+<li><a href="#entry-grc-as-code" data-index="entry-grc-as-code">Compliance engineering</a></li>
+<li><a href="#entry-helpdesk-triage" data-index="entry-helpdesk-triage">Automation</a></li>
+<li><a href="#entry-yours" data-index="entry-yours">Your field</a></li>
+</ol>
+</aside>
+<main class="Shell-module__8To4nG__main">
+<div class="Work-module__YKK3bG__open">
+<section class="Entry-module__IISk4a__entry" id="entry-open" data-entry="open" aria-labelledby="h-open">
+<h1 id="h-open" class="Entry-module__IISk4a__title Work-module__YKK3bG__title">A few examples of security engineering for different <em>problems</em>.</h1>
+<p class="Entry-module__IISk4a__deck Work-module__YKK3bG__deck">Each entry explains what it does, what was measured and where the limits are.</p>
+</section>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-detection-as-code" data-entry="detection-as-code" aria-labelledby="h-detection-as-code">
+<h2 id="h-detection-as-code" class="Work-module__YKK3bG__fhw">Detection engineering</h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/work/detection-as-code">Detection-as-code</a><i>detection engineering</i></h3>
+<p class="Work-module__YKK3bG__definition">Keeps a Sigma rule library as versioned source with positive and negative fixtures, three SIEM query dialects and a CI gate that fails on stale reports.</p>
+<dl class="facts">
+<div><dt>For</dt><dd>Detection engineers and SOC teams</dd></div>
+<div><dt>Stack</dt><dd>Sigma · pySigma · GitHub Actions</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/work/detection-as-code">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__inline" href="https://github.com/0xHarshdeep/detection-as-code" target="_blank" rel="noopener noreferrer">Source on GitHub<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+<figure class="Plate-module__fncsWa__plate PlateFigure-module__eLGjUG__frame" aria-labelledby="cap-I">
+<div class="Plate-module__fncsWa__in">
+<div class="PlateView-module__wO3Pfq__opens Figure-module__x9GQFq__fig PlateFigure-module__eLGjUG__art">
+<a class="Figure-module__x9GQFq__link PlateFigure-module__eLGjUG__link" tabindex="-1" href="/work/detection-as-code">
+<span class="Press-module__DZssAa__press">
+<img alt="Detection-as-code terminal showing dettest 84 rules passed, 84 Sigma rules, 59 ATT&amp;CK techniques and 252 converted queries." loading="lazy" width="1600" height="1000" decoding="async" src="/assets/shots/detection-as-code.jpg"/>
+</span>
+</a>
+</div>
+<figcaption id="cap-I" class="PlateFigure-module__eLGjUG__caption"><b>Plate I.</b> The detection-as-code repository, captured from its terminal test run and coverage output.</figcaption>
+</div>
+</figure>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-cloud-threat-lab" data-entry="cloud-threat-lab" aria-labelledby="h-cloud-threat-lab">
+<h2 id="h-cloud-threat-lab" class="Work-module__YKK3bG__fhw">Cloud security</h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/work/cloud-threat-lab">Cloud Threat Detection Lab</a><i>AWS cloud security</i></h3>
+<p class="Work-module__YKK3bG__definition">Models a free-tier AWS sandbox with Terraform, 20 CloudTrail rules in three query dialects and an IAM escalation analyzer over 20 primitives.</p>
+<dl class="facts">
+<div><dt>For</dt><dd>Cloud security learners and defenders</dd></div>
+<div><dt>Stack</dt><dd>Terraform · CloudTrail · Python</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/work/cloud-threat-lab">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__inline" href="https://github.com/0xHarshdeep/cloud-threat-lab" target="_blank" rel="noopener noreferrer">Source on GitHub<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+<figure class="Plate-module__fncsWa__plate PlateFigure-module__eLGjUG__frame" aria-labelledby="cap-II">
+<div class="Plate-module__fncsWa__in">
+<div class="PlateView-module__wO3Pfq__opens Figure-module__x9GQFq__fig PlateFigure-module__eLGjUG__art">
+<a class="Figure-module__x9GQFq__link PlateFigure-module__eLGjUG__link" tabindex="-1" href="/work/cloud-threat-lab">
+<span class="Press-module__DZssAa__press">
+<img alt="Cloud Threat Detection Lab dashboard showing CloudTrail rule evaluation and IAM escalation paths." loading="lazy" width="1600" height="1000" decoding="async" src="/assets/shots/cloud-threat-lab.jpg"/>
+</span>
+</a>
+</div>
+<figcaption id="cap-II" class="PlateFigure-module__eLGjUG__caption"><b>Plate II.</b> The Cloud Threat Detection Lab output, captured from the offline rule runner and IAM path analyzer.</figcaption>
+</div>
+</figure>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-ai-agent-guard" data-entry="ai-agent-guard" aria-labelledby="h-ai-agent-guard">
+<h2 id="h-ai-agent-guard" class="Work-module__YKK3bG__fhw">LLM security</h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/work/ai-agent-guard">AI Agent Runtime Guard</a><i>LLM security</i></h3>
+<p class="Work-module__YKK3bG__definition">Wraps an LLM agent's shell, HTTP and file tools in a fail-closed policy guard at three enforcement points and records every decision in a hash-chained audit log.</p>
+<dl class="facts">
+<div><dt>For</dt><dd>Engineers shipping tool-using agents</dd></div>
+<div><dt>Stack</dt><dd>Python · Docker Compose · Egress proxy</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/work/ai-agent-guard">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__inline" href="https://github.com/0xHarshdeep/ai-agent-guard" target="_blank" rel="noopener noreferrer">Source on GitHub<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+<figure class="Plate-module__fncsWa__plate PlateFigure-module__eLGjUG__frame" aria-labelledby="cap-III">
+<div class="Plate-module__fncsWa__in">
+<div class="PlateView-module__wO3Pfq__opens Figure-module__x9GQFq__fig PlateFigure-module__eLGjUG__art">
+<a class="Figure-module__x9GQFq__link PlateFigure-module__eLGjUG__link" tabindex="-1" href="/work/ai-agent-guard">
+<span class="Press-module__DZssAa__press">
+<img alt="AI Agent Runtime Guard dashboard showing ten red-team scenarios blocked with zero bytes leaked and verified audit chains." loading="lazy" width="1600" height="1000" decoding="async" src="/assets/shots/ai-agent-guard.jpg"/>
+</span>
+</a>
+</div>
+<figcaption id="cap-III" class="PlateFigure-module__eLGjUG__caption"><b>Plate III.</b> The AI Agent Runtime Guard red-team run, captured from the dashboard and audit verification output.</figcaption>
+</div>
+</figure>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-grc-as-code" data-entry="grc-as-code" aria-labelledby="h-grc-as-code">
+<h2 id="h-grc-as-code" class="Work-module__YKK3bG__fhw">Compliance engineering</h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/work/grc-as-code">GRC-as-Code</a><i>compliance engineering</i></h3>
+<p class="Work-module__YKK3bG__definition">Turns 112 controls across four frameworks into YAML, evaluates them with deterministic checks and emits dated HTML gap reports with snapshot diffs.</p>
+<dl class="facts">
+<div><dt>For</dt><dd>Compliance and security teams</dd></div>
+<div><dt>Stack</dt><dd>Python · YAML · GitHub Actions</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/work/grc-as-code">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__inline" href="https://github.com/0xHarshdeep/grc-as-code" target="_blank" rel="noopener noreferrer">Source on GitHub<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+<figure class="Plate-module__fncsWa__plate PlateFigure-module__eLGjUG__frame" aria-labelledby="cap-IV">
+<div class="Plate-module__fncsWa__in">
+<div class="PlateView-module__wO3Pfq__opens Figure-module__x9GQFq__fig PlateFigure-module__eLGjUG__art">
+<a class="Figure-module__x9GQFq__link PlateFigure-module__eLGjUG__link" tabindex="-1" href="/work/grc-as-code">
+<span class="Press-module__DZssAa__press">
+<img alt="GRC-as-Code readiness report showing 112 controls, four frameworks, scoring and gap findings." loading="lazy" width="1600" height="1000" decoding="async" src="/assets/shots/grc-as-code.jpg"/>
+</span>
+</a>
+</div>
+<figcaption id="cap-IV" class="PlateFigure-module__eLGjUG__caption"><b>Plate IV.</b> The GRC-as-Code dated gap report, captured from the demo fixture run.</figcaption>
+</div>
+</figure>
+</div>
+<div class="Work-module__YKK3bG__field">
+<section class="Entry-module__IISk4a__entry" id="entry-helpdesk-triage" data-entry="helpdesk-triage" aria-labelledby="h-helpdesk-triage">
+<h2 id="h-helpdesk-triage" class="Work-module__YKK3bG__fhw">Automation</h2>
+<div class="Work-module__YKK3bG__sense">
+<h3 class="Work-module__YKK3bG__name"><a href="/work/helpdesk-triage">Helpdesk AI Triage &amp; SLA</a><i>helpdesk automation</i></h3>
+<p class="Work-module__YKK3bG__definition">A FastAPI helpdesk pipeline that dedupes and classifies tickets, suggests KB articles with BM25, tracks SLA timers and renders a monthly analytics dashboard.</p>
+<dl class="facts">
+<div><dt>For</dt><dd>Helpdesk and support teams</dd></div>
+<div><dt>Stack</dt><dd>FastAPI · BM25 · Python</dd></div>
+</dl>
+<p class="Work-module__YKK3bG__links">
+<a class="ArrowLink-module__W-qu5W__inline" href="/work/helpdesk-triage">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__inline" href="https://github.com/0xHarshdeep/helpdesk-triage" target="_blank" rel="noopener noreferrer">Source on GitHub<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</p>
+</div>
+</section>
+<figure class="Plate-module__fncsWa__plate PlateFigure-module__eLGjUG__frame" aria-labelledby="cap-V">
+<div class="Plate-module__fncsWa__in">
+<div class="PlateView-module__wO3Pfq__opens Figure-module__x9GQFq__fig PlateFigure-module__eLGjUG__art">
+<a class="Figure-module__x9GQFq__link PlateFigure-module__eLGjUG__link" tabindex="-1" href="/work/helpdesk-triage">
+<span class="Press-module__DZssAa__press">
+<img alt="Helpdesk triage dashboard showing category accuracy, SLA compliance and monthly ticket analytics." loading="lazy" width="1600" height="1000" decoding="async" src="/assets/shots/helpdesk-triage.jpg"/>
+</span>
+</a>
+</div>
+<figcaption id="cap-V" class="PlateFigure-module__eLGjUG__caption"><b>Plate V.</b> The Helpdesk Triage & SLA dashboard, captured from the reproducible synthetic dataset run.</figcaption>
+</div>
+</figure>
+</div>
+<div class="Work-module__YKK3bG__foot">
+<section class="Entry-module__IISk4a__entry" id="entry-yours" data-entry="yours" aria-labelledby="h-yours">
+<h2 id="h-yours" class="Work-module__YKK3bG__fhw">Your problem</h2>
+<p>If your log source or workflow isn’t listed, tell me what needs to be detected, tested or shipped.</p>
+<div class="Work-module__YKK3bG__footActions">
+<a class="ArrowLink-module__W-qu5W__btn" href="/contact">Tell me what you’re building<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__ruled" href="/certificates/">Certificates &amp; training<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__ruled" href="/blog/">Writing<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+</section>
+</div>
+</main>
+</div>
+<footer class="Foot-module__zEI0dW__foot">
+<p>© 2026 Harshdeep Singh · Phagwara, Punjab</p>
+<p>Phagwara, Punjab, India · UTC+5:30</p>
+<p class="Foot-module__zEI0dW__links">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/blog/">Writing</a>
+<a href="/certificates/">Certificates</a>
+</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* Small static overrides that sit on top of the reference editorial sheet. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.Press-module__DZssAa__press img {
+  display: block;
+  width: 100%;
+}
+
+.Foot-module__zEI0dW__links {
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+
+.Entry-module__IISk4a__body a,
+.qa a {
+  color: var(--verm);
+}
+
+/* Keep the contact form readable before JS fills the package side panel. */
+.Intake-module__HT8f0G__def {
+  min-height: 9rem;
+}
+
+/* Wide tables inside evidence plates scroll rather than break the grid. */
+.Plate-module__fncsWa__in {
+  min-width: 0;
+}
+
+.Plate-module__fncsWa__in table {
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .Head-module__IUe_Ua__mast {
+    text-align: center;
+  }
+}

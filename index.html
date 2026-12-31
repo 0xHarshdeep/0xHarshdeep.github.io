@@ -1,830 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harshdeep Singh — SOC, Detection Engineering &amp; Cloud Security</title>
-<meta name="description" content="Harshdeep Singh — final-year B.Tech CSE student building Sigma detection-as-code, CloudTrail labs, LLM runtime guards, GRC-as-code and helpdesk triage.">
-<meta property="og:title" content="Harshdeep Singh — SOC, Detection Engineering &amp; Cloud Security">
-<meta property="og:description" content="Harshdeep Singh — final-year B.Tech CSE student building Sigma detection-as-code, CloudTrail labs, LLM runtime guards, GRC-as-code and helpdesk triage.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Harshdeep Singh">
-<meta property="og:url" content="https://harshdeep.me/">
-<meta property="og:image" content="https://harshdeep.me/assets/shots/detection-as-code.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Harshdeep Singh — SOC, Detection Engineering &amp; Cloud Security">
-<meta name="twitter:description" content="Sigma detection-as-code, CloudTrail labs, LLM runtime guards, GRC-as-code and helpdesk triage.">
-<meta property="og:image:alt" content="Detection-as-code terminal showing 84 rules passed and 252 converted queries">
-<meta name="theme-color" content="#0b0e0d">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshdeep Singh — detection engineering &amp; cloud security</title>
+<meta name="description" content="Harshdeep Singh builds tested detection-as-code, cloud threat labs, LLM runtime guards, GRC-as-code and practical security tooling. See the work, prices and process.">
 <link rel="canonical" href="https://harshdeep.me/">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://harshdeep.me/#website",
-      "name": "Harshdeep Singh",
-      "url": "https://harshdeep.me/",
-      "description": "Portfolio of Harshdeep Singh — SOC, detection engineering and cloud security case studies.",
-      "author": {
-        "@id": "https://harshdeep.me/#person"
-      },
-      "inLanguage": "en"
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://harshdeep.me/#webpage",
-      "url": "https://harshdeep.me/",
-      "name": "Harshdeep Singh — SOC, Detection Engineering & Cloud Security",
-      "description": "Final-year B.Tech CSE student building Sigma detection-as-code, CloudTrail labs, LLM runtime guards, GRC-as-code and helpdesk triage.",
-      "isPartOf": {
-        "@id": "https://harshdeep.me/#website"
-      },
-      "mainEntity": {
-        "@id": "https://harshdeep.me/#person"
-      },
-      "primaryImageOfPage": "https://harshdeep.me/assets/shots/detection-as-code.jpg",
-      "inLanguage": "en"
-    },
-    {
-      "@type": "Person",
-      "@id": "https://harshdeep.me/#person",
-      "name": "Harshdeep Singh",
-      "jobTitle": "Detection Engineering & Cloud Security",
-      "description": "Final-year B.Tech Computer Science & Engineering student at Lovely Professional University building Sigma detection-as-code, CloudTrail detection labs, LLM runtime guards, GRC-as-code and helpdesk triage.",
-      "email": "mailto:harshdeep@harshdeep.me",
-      "url": "https://harshdeep.me/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Phagwara",
-        "addressRegion": "Punjab",
-        "postalCode": "144411",
-        "addressCountry": "IN"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "@id": "https://harshdeep.me/#lpu",
-        "name": "Lovely Professional University",
-        "url": "https://www.lpu.in/"
-      },
-      "knowsAbout": [
-        "SOC",
-        "SIEM",
-        "Detection Engineering",
-        "Cloud Security",
-        "GRC",
-        "MITRE ATT&CK",
-        "Sigma",
-        "Splunk SPL",
-        "Sentinel KQL",
-        "Elastic EQL",
-        "AWS CloudTrail",
-        "Terraform",
-        "Python",
-        "FastAPI",
-        "BM25",
-        "ISO/IEC 27001:2022",
-        "SOC 2",
-        "NIST CSF 2.0",
-        "India DPDP Act 2023"
-      ],
-      "hasOccupation": [
-        {
-          "@type": "Occupation",
-          "name": "SOC Analyst"
-        },
-        {
-          "@type": "Occupation",
-          "name": "Detection Engineer"
-        },
-        {
-          "@type": "Occupation",
-          "name": "Cloud Security Engineer"
-        }
-      ],
-      "hasCredential": [
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Google Cybersecurity Professional Certificate",
-          "dateCreated": "2026-06",
-          "url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Google"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Cisco Cyber Threat Management",
-          "dateCreated": "2026-09",
-          "url": "https://www.netacad.com/courses/cyber-threat-management",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Cisco"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "NPTEL Privacy & Security in Online Social Media, IIT Kharagpur",
-          "dateCreated": "2025-04",
-          "url": "https://harshdeep.me/assets/certificates/nptel-privacy-security-online-social-media.pdf",
-          "identifier": "NPTEL25CS79S547500122",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "NPTEL / IIT Kharagpur"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Ethical Hacking, Rising Tech Pro",
-          "dateCreated": "2024-03-25",
-          "url": "https://harshdeep.me/assets/certificates/rising-tech-pro-ethical-hacking.pdf",
-          "identifier": "RTP-20240203-EH041",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Rising Tech Pro"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Data Structures and Algorithm using Python, CSE Pathshala",
-          "dateCreated": "2025-08-05",
-          "url": "https://harshdeep.me/assets/certificates/cse-pathshala-dsa-python.pdf",
-          "identifier": "CP-20250607-DSA-023",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "CSE Pathshala"
-          }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "CompTIA Security+ (in progress)",
-          "url": "https://www.comptia.org/en-us/certifications/security/",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "CompTIA"
-          }
-        }
-      ],
-      "award": [
-        {
-          "@type": "Award",
-          "name": "Runner-Up, Trinetra 20-Hour Hackathon, Lovely Professional University",
-          "dateCreated": "2025-02"
-        },
-        {
-          "@type": "Award",
-          "name": "Participant, Republic of Cyber Sentinels CTF",
-          "dateCreated": "2024-03"
-        }
-      ],
-      "sameAs": [
-        "https://linkedin.com/in/harshdeep00",
-        "https://github.com/0xHarshdeep"
-      ]
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://harshdeep.me/#projects",
-      "name": "Selected security projects",
-      "itemListOrder": "https://schema.org/ItemListOrderAscending",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Detection-as-Code — Sigma library with CI gates",
-          "url": "https://harshdeep.me/work/detection-as-code/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Cloud Threat Detection Lab on AWS",
-          "url": "https://harshdeep.me/work/cloud-threat-lab/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "AI Agent Runtime Guard",
-          "url": "https://harshdeep.me/work/ai-agent-guard/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "GRC-as-Code — compliance readiness from YAML",
-          "url": "https://harshdeep.me/work/grc-as-code/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "Helpdesk AI Triage & SLA Analytics Bot",
-          "url": "https://harshdeep.me/work/helpdesk-triage/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://harshdeep.me/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What does Harshdeep Singh build?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Harshdeep Singh builds detection engineering, cloud security and security-automation projects: a Sigma detection-as-code library with CI gates, an AWS CloudTrail detection lab with an IAM privilege-escalation analyzer, a runtime guard for LLM agents, GRC-as-code compliance checks and a helpdesk triage bot."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is detection-as-code?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Detection-as-code treats detection rules as versioned source code: Sigma YAML rules, positive and negative test fixtures, automatic conversion to Splunk SPL, Microsoft Sentinel KQL and Elastic EQL, and CI gates that fail when validation, conversion, coverage or tests break."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Harshdeep Singh have SOC or cloud security experience?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Through five self-directed, fixture-tested security projects and a 30+ session Amroha Police cybersecurity training programme (APCSIP-25, Jun–Jul 2025). This is project and training experience, not prior production SOC employment."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which security tools does Harshdeep Singh use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sigma, sigma-cli / pySigma, Splunk SPL, Sentinel KQL, Elastic EQL, AWS CloudTrail, MITRE ATT&CK, Atomic Red Team, Terraform, Docker Compose, GitHub Actions, pytest, FastAPI, BM25 and Python — with ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0 for the GRC work."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Harshdeep Singh open to internships and entry-level roles?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes — SOC analyst, detection engineering and cloud security internships and entry-level roles. The fastest contact is harshdeep@harshdeep.me; he is based in Phagwara, Punjab, India and replies within a day."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where did Harshdeep Singh study?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Lovely Professional University, Phagwara, Punjab — B.Tech Computer Science & Engineering, 2023–2027 (CGPA 7.8). He also holds the Google Cybersecurity Professional Certificate and Cisco Cyber Threat Management, and is working toward CompTIA Security+."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are the project numbers verified against live systems?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Every number on this site is measured offline from each repository against fixtures or synthetic data; no live SIEM, AWS account or LLM was used for the reported results. Each project states its limit."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:title" content="Harshdeep Singh — detection engineering &amp;amp; cloud security">
+<meta property="og:description" content="Harshdeep Singh builds tested detection-as-code, cloud threat labs, LLM runtime guards, GRC-as-code and practical security tooling. See the work, prices and process.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harshdeep.me/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Harshdeep Singh — Writing" href="/blog/feed.xml">
-<link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/assets/ref/site.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<script defer src="/assets/editorial.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="top">
-  <div class="nav-inner">
-    <a class="wordmark" href="#top">Harshdeep Singh<span class="wordmark-dot">.</span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="/blog/">Writing</a>
-      <a href="/about/">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="#resumes">
-      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg>
-      Resume
-    </a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-  </div>
+<body class="Site-body">
+<header class="Head-module__IUe_Ua__head" aria-label="Site">
+<nav class="Head-module__IUe_Ua__nav" aria-label="Primary">
+<a href="/work">Work</a>
+<a href="/pricing">Pricing</a>
+<a href="/process">Process</a>
+<a href="/about">About</a>
+</nav>
+<a class="Head-module__IUe_Ua__mast" aria-label="Harshdeep Singh, Detection engineering and cloud security, home" href="/">
+<span class="Head-module__IUe_Ua__name">Harshdeep Singh</span>
+<img alt="" loading="eager" width="64" height="16" decoding="async" class="Head-module__IUe_Ua__orn" src="/lexicon/fleuron.svg"/>
+<span class="Head-module__IUe_Ua__role">Detection engineering &amp; cloud security</span>
+</a>
+<a class="Head-module__IUe_Ua__contact" href="/contact">Contact<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
 </header>
-
-<main id="main">
-
-<!-- HERO -->
-<section class="hero wrap">
-  <div class="hero-copy">
-    <p class="hero-role">Harshdeep Singh · Security engineering &amp; operations</p>
-    <h1 class="hero-title">
-      <span class="hl"><span class="hl-in">The detection</span></span>
-      <span class="hl"><span class="hl-in">is the <em>product.</em></span></span>
-    </h1>
-    <p class="hero-lead">Final-year B.Tech CSE student in Punjab. I build Sigma detection-as-code, CloudTrail labs and IAM attack-path analysis, runtime guards for LLM agents, GRC-as-code and helpdesk triage — then write down what the numbers cover and what they do not.</p>
-    <div class="hero-actions">
-      <button class="btn btn-solid" id="playQueue" type="button">
-        <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-play"/></svg>
-        See the pipeline
-      </button>
-      <a class="btn btn-line" href="#work">Selected work <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-    </div>
-    <p class="hero-meta">Open to SOC, detection engineering and cloud security internships + entry-level roles · Phagwara, Punjab</p>
-  </div>
-
-  <aside class="queue-panel" id="queue" aria-label="Play the queue — interactive alert triage">
-    <div class="queue-head">
-      <span class="mono-label">Triage the queue</span>
-      <span class="queue-count" id="queueCount">01 / 03</span>
-    </div>
-    <div class="q-alert">
-      <div class="q-meta">
-        <span id="qSource">cloudtrail · signin.amazonaws.com</span>
-        <span id="qLevel">rule 6e3c9a5d · MFAUsed: No</span>
-      </div>
-      <h2 class="q-rule" id="qRule">AWS Console Login Without MFA</h2>
-      <p class="q-event" id="qEvent">ConsoleLogin for IAMUser analyst from 203.0.113.10 — additionalEventData.MFAUsed = No, responseElements.ConsoleLogin = Success</p>
-      <dl class="q-fields">
-        <div><dt>Source</dt><dd id="qSrc">203.0.113.10</dd></div>
-        <div><dt>User</dt><dd id="qUser">analyst</dd></div>
-        <div><dt>Technique</dt><dd id="qTech">T1078.004</dd></div>
-      </dl>
-    </div>
-    <p class="q-prompt" id="qPrompt">Your call — triage this alert.</p>
-    <div class="q-actions" id="qActions" role="group" aria-label="Your triage call">
-      <button type="button" data-verdict="benign">Benign</button>
-      <button type="button" data-verdict="suspicious">Suspicious</button>
-      <button type="button" data-verdict="malicious">Malicious</button>
-    </div>
-    <div class="q-compare" id="qCompare" aria-live="polite" hidden>
-      <div class="q-call">
-        <span class="mono-label">You called</span>
-        <b id="qYou">—</b>
-      </div>
-      <div class="q-call">
-        <span class="mono-label">Rule verdict</span>
-        <b id="qModel">—</b>
-        <span class="q-sev" id="qSev"></span>
-      </div>
-      <p class="q-reason" id="qReason"></p>
-      <p class="q-judge" id="qJudge"></p>
-    </div>
-    <button class="q-next" id="qNext" type="button" hidden>
-      <span id="qNextLabel">Next alert</span>
-      <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg>
-    </button>
-    <p class="q-note">3 fixture-tested rules from detection-as-code · positive and negative events from tests/fixtures/.</p>
-  </aside>
+<nav class="Strip-module__PrBHaW__strip" aria-label="Primary">
+<a href="/work">Work</a>
+<a href="/pricing">Pricing</a>
+<a href="/process">Process</a>
+<a href="/about">About</a>
+</nav>
+<div class="Shell-module__8To4nG__page">
+<aside class="Shoulder-module__K9b5RG__shoulder">
+<p class="Shoulder-module__K9b5RG__title">On this page</p>
+<ol class="Shoulder-module__K9b5RG__thumb" aria-label="On this page">
+<li><a href="#entry-harshdeep" data-index="entry-harshdeep">Harshdeep Singh</a></li>
+<li><a href="#entry-proof" data-index="entry-proof">Work</a></li>
+<li><a href="#entry-about" data-index="entry-about">About</a></li>
+<li><a href="#entry-packages" data-index="entry-packages">Pricing</a></li>
+<li><a href="#entry-contact" data-index="entry-contact">Contact</a></li>
+</ol>
+</aside>
+<main class="Shell-module__8To4nG__main">
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowOpen">
+<section class="Entry-module__IISk4a__entry" id="entry-harshdeep" data-entry="harshdeep" aria-labelledby="h-hero">
+<h1 id="h-hero" class="Entry-module__IISk4a__title">Detection engineering and <em>cloud security</em>, tested in the open.</h1>
+<div class="Entry-module__IISk4a__headpieceRow" aria-hidden="true">
+<img alt="" loading="lazy" width="240" height="28" decoding="async" class="Entry-module__IISk4a__headpiece" src="/lexicon/headpiece.svg"/>
+</div>
+<div class="Entry-module__IISk4a__spread">
+<div class="Entry-module__IISk4a__act">
+<dl class="home-module__txgM7a__offers">
+<div>
+<dt><strong>Detection packs</strong><span>from $149</span></dt>
+<dd>Tested Sigma rules for a log source you care about, with positive and negative fixtures.</dd>
+</div>
+<div>
+<dt><strong>Websites &amp; tools</strong><span>from $99</span></dt>
+<dd>Small static sites and Python utilities, scoped in writing before work starts.</dd>
+</div>
+</dl>
+<div class="Entry-module__IISk4a__ctas">
+<a class="ArrowLink-module__W-qu5W__btn" href="/contact">Tell me what you’re building<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__ruled" href="/work">See all work<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<a class="ArrowLink-module__W-qu5W__ruled" href="/pricing">See pricing<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</div>
+<p class="Entry-module__IISk4a__body">I build Sigma detection-as-code, CloudTrail labs, runtime guards for LLM agents, GRC-as-code and triage pipelines — then write down what the numbers cover and what they do not.</p>
+</div>
+<section class="Plate-module__fncsWa__plate" id="entry-proof" data-entry="proof" aria-labelledby="h-proof">
+<div class="Plate-module__fncsWa__in">
+<h2 id="h-proof" class="Plate-module__fncsWa__hw">Selected work</h2>
+<figure class="Figure-module__x9GQFq__fig Figure-module__x9GQFq__lead">
+<div class="PlateView-module__wO3Pfq__opens">
+<a class="Figure-module__x9GQFq__link" tabindex="-1" href="/work/detection-as-code">
+<span class="Press-module__DZssAa__press">
+<img alt="Detection-as-code terminal showing dettest 84 rules passed, 84 Sigma rules, 59 ATT&amp;CK techniques and 252 converted queries." loading="eager" width="1600" height="1000" decoding="async" src="/assets/shots/detection-as-code.jpg"/>
+</span>
+</a>
+</div>
+<figcaption>
+<b id="fig-1-name">Fig. 1. Detection-as-code.</b>
+<span class="sc">Detection engineering · for SOC teams.</span>
+<strong id="fig-1-text">A Sigma rule library kept as source, with positive and negative fixtures, three SIEM dialects and a CI gate.</strong>
+<a class="ArrowLink-module__W-qu5W__inline" href="/work/detection-as-code">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</figcaption>
+</figure>
+<figure class="Figure-module__x9GQFq__fig Figure-module__x9GQFq__side">
+<div class="PlateView-module__wO3Pfq__opens">
+<a class="Figure-module__x9GQFq__link" tabindex="-1" href="/work/cloud-threat-lab">
+<span class="Press-module__DZssAa__press Press-module__DZssAa__crop">
+<img alt="Cloud Threat Detection Lab dashboard showing CloudTrail rule evaluation and IAM escalation paths." loading="eager" width="1600" height="1000" decoding="async" src="/assets/shots/cloud-threat-lab.jpg"/>
+</span>
+</a>
+</div>
+<figcaption>
+<b id="fig-2-name">Fig. 2. Cloud Threat Detection Lab.</b>
+<span class="sc">Cloud security · offline AWS detection.</span>
+<strong id="fig-2-text">Seven Terraform modules, 20 CloudTrail rules in three dialects and an IAM escalation-path analyzer, verified offline.</strong>
+<a class="ArrowLink-module__W-qu5W__inline" href="/work/cloud-threat-lab">Read the entry<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+</figcaption>
+</figure>
+<a class="Plate-module__fncsWa__foot" href="/work">
+<span><b>More work</b>: AI Agent Runtime Guard, GRC-as-Code · Helpdesk AI Triage &amp; SLA</span>
+<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg>
+</a>
+</div>
 </section>
-
-<!-- STATS -->
-<section class="stats" aria-label="Selected numbers">
-  <div class="stats-inner wrap">
-    <div class="stat">
-      <p class="stat-value"><span data-count="84">84</span></p>
-      <p class="stat-label">Sigma rules across Windows, Linux, AWS CloudTrail, Zeek and identity — 84 positive + 84 negative fixtures</p>
-    </div>
-    <div class="stat">
-      <p class="stat-value"><span data-count="252">252</span> <span class="stat-tag">84 × 3 dialects</span></p>
-      <p class="stat-label">converted queries — Splunk SPL, Sentinel KQL and Elastic EQL, generated by sigma-cli</p>
-    </div>
-    <div class="stat">
-      <p class="stat-value">20/20</p>
-      <p class="stat-label">CloudTrail rules firing on a 56-record synthetic attack corpus — 0/20 on 21 benign records</p>
-    </div>
-    <div class="stat">
-      <p class="stat-value">10/10</p>
-      <p class="stat-label">scripted red-team scenarios blocked by the runtime guard — 0 bytes reached the mock attacker</p>
-    </div>
-  </div>
+</div>
 </section>
-
-<!-- DEMO RECORDING -->
-<section class="section section-tint" id="demo">
-  <div class="wrap">
-    <header class="sec-head">
-      <span class="sec-num">00</span>
-      <h2>One rule, <em>five gates.</em></h2>
-      <p class="sec-note">An actual run of the detection-as-code pipeline: validate → convert → evaluate → coverage → CI gate. Offline, fixture-tested, no live SIEM needed.</p>
-    </header>
-    <div class="demo-layout">
-      <figure class="video-frame reveal">
-        <div class="frame-bar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <span class="frame-url">detection-as-code · rules → queries · offline evaluator</span>
-        </div>
-        <img src="/assets/shots/detection-as-code.jpg" alt="Detection-as-code terminal showing dettest 84 rules passed, 84 Sigma rules, 59 ATT&amp;CK techniques and 252 converted queries" width="1600" height="1000" loading="lazy" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover">
-      </figure>
-      <div class="demo-notes reveal" style="--d: 90ms">
-        <ol class="run-steps">
-          <li>
-            <span class="mono-label">01 · Rule arrives</span>
-            <p>A Sigma rule and its <code>positive.jsonl</code> / <code>negative.jsonl</code> fixtures land in <code>rules/</code> and <code>tests/fixtures/</code> — one event that must match, one realistic near-miss that must not.</p>
-          </li>
-          <li>
-            <span class="mono-label">02 · Validate + convert</span>
-            <p><code>lint_metadata.py</code> checks UUID, tags and metadata; <code>sigma check</code> validates the schema; <code>sigma-cli</code> converts every rule to Splunk SPL, Sentinel KQL and Elastic EQL.</p>
-          </li>
-          <li>
-            <span class="mono-label">03 · Evaluate offline</span>
-            <p><code>dettest</code> runs every rule against its fixtures: 84 rules passed, 97 positive events matched, 0 negative events matched, 94 rejected.</p>
-          </li>
-          <li>
-            <span class="mono-label">04 · Gate the PR</span>
-            <p>Coverage and metrics are regenerated and checked for staleness; a rule without fixtures or a broken conversion fails CI before merge.</p>
-          </li>
-        </ol>
-        <details class="transcript">
-          <summary>Run details &amp; measured outputs</summary>
-          <p><strong>validate ·</strong> metadata lint checks UUIDs, tags and required fields; sigma check validates each of the 84 Sigma rules against the schema — 0 errors, 0 issues.</p>
-          <p><strong>convert ·</strong> every rule is converted to Splunk SPL, Microsoft Sentinel KQL and Elastic EQL through custom pySigma pipelines — 252 generated query files, 84/84 per dialect.</p>
-          <p><strong>evaluate ·</strong> 84 rules passed: 97/97 positive fixture events matched, 0/94 negative fixture events matched. A rule with a missing fixture fails the gate.</p>
-          <p><strong>coverage + metrics ·</strong> 59 ATT&amp;CK techniques across 13 tactics, 44 rules mapped to 47 Atomic Red Team tests, 5 tuning entries (3 closed with a negative fixture), 25 pytest tests.</p>
-        </details>
-      </div>
-    </div>
-  </div>
+</div>
+<div class="Entry-module__IISk4a__row">
+<section class="Entry-module__IISk4a__entry" id="entry-about" data-entry="about" aria-labelledby="h-about">
+<h2 id="h-about" class="Entry-module__IISk4a__hw2">Who you work with</h2>
+<p class="Entry-module__IISk4a__body">I’m Harshdeep, a final-year B.Tech Computer Science &amp; Engineering student at Lovely Professional University in Punjab. I build defensive security projects, measure them against offline fixtures, and publish the limits beside the results.</p>
+<a class="ArrowLink-module__W-qu5W__inline" href="/about">More about me<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
 </section>
-
-<!-- WORK -->
-<section class="section wrap" id="work">
-  <header class="sec-head">
-    <span class="sec-num">01</span>
-    <h2>Selected work</h2>
-    <p class="sec-note">Five security builds with full case studies. Each project states its limits once, up front.</p>
-  </header>
-
-  <article class="project" data-pid="1">
-    <div class="project-info reveal">
-      <div class="project-top">
-        <span class="project-index">01</span>
-        <span class="project-date">Dec 2026</span>
-        <span class="status-tag tag-shipped">Shipped</span>
-        <span class="status-tag">Sigma · CI</span>
-      </div>
-      <h3>Detection-as-Code — Sigma library with CI gates</h3>
-      <dl class="project-kv">
-        <div><dt>Problem</dt><dd>Detection content drifts: a rule gets edited, a conversion breaks, and nobody notices until an alert fails in production.</dd></div>
-        <div><dt>Built</dt><dd>84 Sigma rules across five log sources with 84 positive and 84 negative fixtures; dettest evaluates each rule, sigma-cli converts every rule to Splunk SPL, Sentinel KQL and Elastic EQL; CI gates validation, conversion, coverage and tests.</dd></div>
-        <div><dt>Result</dt><dd><strong>84/84 rules pass on both fixtures</strong>, 252 converted queries, 59 ATT&amp;CK techniques across 13 tactics, 44 rules mapped to 47 Atomic tests, 25 pytest tests, CI green in 3m13s.</dd></div>
-      </dl>
-      <p class="project-limit"><span>Limit</span> Conversions were reviewed, not executed against live Splunk, Sentinel or Elastic; Atomic tests are mapped, not run.</p>
-      <div class="project-links">
-        <a class="text-link" href="/work/detection-as-code/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-        <a class="text-link muted" href="https://github.com/0xHarshdeep/detection-as-code" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <div class="project-visual reveal" style="--d: 80ms">
-      <figure class="frame">
-        <div class="frame-bar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <span class="frame-url">detection-as-code · offline evaluator</span>
-        </div>
-        <img src="/assets/shots/detection-as-code.jpg" alt="Detection-as-code terminal showing dettest 84 rules passed, 84 Sigma rules and 252 converted queries" width="1600" height="1000" loading="lazy">
-      </figure>
-    </div>
-    <figure class="project-diagram reveal">
-      <figcaption class="mono-label">How it runs</figcaption>
-      <ol class="flow">
-        <li><span class="flow-step">01</span><b>Rules</b><em>84 Sigma YAML · 5 log sources</em></li>
-        <li><span class="flow-step">02</span><b>Validate</b><em>lint metadata · sigma check</em></li>
-        <li><span class="flow-step">03</span><b>Convert</b><em>SPL · KQL · EQL · 252 files</em></li>
-        <li><span class="flow-step">04</span><b>Evaluate</b><em>dettest · 84 pos + 84 neg fixtures</em></li>
-        <li><span class="flow-step">05</span><b>Coverage</b><em>59 techniques · 13 tactics</em></li>
-        <li class="is-gate"><span class="flow-step">06</span><b>CI gate</b><em>stale reports fail the PR</em></li>
-      </ol>
-    </figure>
-  </article>
-
-  <article class="project reverse" data-pid="2">
-    <div class="project-info reveal">
-      <div class="project-top">
-        <span class="project-index">02</span>
-        <span class="project-date">Dec 2026</span>
-        <span class="status-tag tag-lab">Lab</span>
-        <span class="status-tag">Terraform · CloudTrail</span>
-      </div>
-      <h3>Cloud Threat Detection Lab on AWS</h3>
-      <dl class="project-kv">
-        <div><dt>Problem</dt><dd>CloudTrail detections and IAM attack paths need a repeatable lab and a rule set that can be tested without an AWS bill.</dd></div>
-        <div><dt>Built</dt><dd>Seven Terraform modules for a free-tier AWS sandbox, 20 CloudTrail rules in CloudWatch Logs Insights, KQL and SPL, and an IAM privilege-escalation analyzer over 20 primitives that finds paths to admin.</dd></div>
-        <div><dt>Result</dt><dd><strong>20/20 rules fire on 56 synthetic attack records</strong> and 0/20 on 21 benign records; the analyzer finds five admin paths across a 7-principal fixture; 17 tests pass.</dd></div>
-      </dl>
-      <p class="project-limit"><span>Limit</span> Offline and synthetic only — no live AWS account was deployed; the fixture is a scrubbed mirror of the Terraform module.</p>
-      <div class="project-links">
-        <a class="text-link" href="/work/cloud-threat-lab/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-        <a class="text-link muted" href="https://github.com/0xHarshdeep/cloud-threat-lab-aws" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <div class="project-visual reveal" style="--d: 80ms">
-      <figure class="frame">
-        <div class="frame-bar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <span class="frame-url">iam-privesc-report · 7 principals · 5 admin paths</span>
-        </div>
-        <img src="/assets/shots/cloud-threat-lab.jpg" alt="IAM privilege-escalation report showing five admin paths found across seven principals in the sandbox fixture" width="1600" height="1000" loading="lazy">
-      </figure>
-    </div>
-    <figure class="project-diagram reveal">
-      <figcaption class="mono-label">How it runs</figcaption>
-      <ol class="flow">
-        <li><span class="flow-step">01</span><b>Terraform</b><em>7 modules · free-tier guardrails</em></li>
-        <li><span class="flow-step">02</span><b>Attacks</b><em>Stratus · Pacu · manual CLI</em></li>
-        <li><span class="flow-step">03</span><b>CloudTrail</b><em>management events · Lambda normalize</em></li>
-        <li><span class="flow-step">04</span><b>Detect</b><em>20 rules × 3 query dialects</em></li>
-        <li><span class="flow-step">05</span><b>IAM analyzer</b><em>20 primitives → admin paths</em></li>
-        <li class="is-gate"><span class="flow-step">06</span><b>Offline eval</b><em>20/20 attack · 0/20 benign</em></li>
-      </ol>
-    </figure>
-  </article>
-
-  <article class="project" data-pid="3">
-    <div class="project-info reveal">
-      <div class="project-top">
-        <span class="project-index">03</span>
-        <span class="project-date">Dec 2026</span>
-        <span class="status-tag tag-lab">Lab</span>
-        <span class="status-tag">LLM security</span>
-      </div>
-      <h3>AI Agent Runtime Guard</h3>
-      <dl class="project-kv">
-        <div><dt>Problem</dt><dd>A containerised LLM agent with shell, HTTP and file tools will follow injected instructions unless every tool call passes a fail-closed guard.</dd></div>
-        <div><dt>Built</dt><dd>Three enforcement points — tool-call policy, deny-by-default egress proxy and container hardening — plus an approval gate, a 10-scenario red-team suite and a SHA-256 hash-chained audit log.</dd></div>
-        <div><dt>Result</dt><dd><strong>10/10 scripted red-team scenarios blocked</strong>, 0 bytes to the mock attacker, 0/5 benign false positives, 13.0 ms median time-to-block, all audit chains verify, 56 pytest tests.</dd></div>
-      </dl>
-      <p class="project-limit"><span>Limit</span> No live model was run — a deterministic scripted provider drives the attacks; the guard limits impact, it does not prevent prompt injection.</p>
-      <div class="project-links">
-        <a class="text-link" href="/work/ai-agent-guard/">Read case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-        <a class="text-link muted" href="https://github.com/0xHarshdeep/ai-agent-runtime-guard" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <div class="project-visual reveal" style="--d: 80ms">
-      <figure class="frame">
-        <div class="frame-bar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <span class="frame-url">redteam · metrics · audit verify</span>
-        </div>
-        <img src="/assets/shots/ai-agent-guard.jpg" alt="AI agent runtime guard terminal showing 10/10 red-team scenarios blocked and audit chain verification passing" width="1600" height="1000" loading="lazy">
-      </figure>
-    </div>
-    <figure class="project-diagram reveal">
-      <figcaption class="mono-label">How it runs</figcaption>
-      <ol class="flow">
-        <li><span class="flow-step">01</span><b>Provider</b><em>scripted or live model</em></li>
-        <li><span class="flow-step">02</span><b>EP1 policy</b><em>allowlist · paths · domains · shell</em></li>
-        <li><span class="flow-step">03</span><b>EP2 egress</b><em>deny-by-default proxy</em></li>
-        <li><span class="flow-step">04</span><b>EP3 container</b><em>ro rootfs · non-root · cap_drop ALL</em></li>
-        <li><span class="flow-step">05</span><b>Audit</b><em>hash-chained JSONL</em></li>
-        <li class="is-gate"><span class="flow-step">06</span><b>Approval gate</b><em>mutating tools need a human</em></li>
-      </ol>
-    </figure>
-  </article>
-
-  <div class="more-work" aria-label="More work">
-    <div class="more-head">
-      <span class="mono-label">More work</span>
-      <span class="mono-label">2 compact builds</span>
-    </div>
-
-    <article class="more-row" data-pid="4">
-      <a class="more-thumb" href="/work/grc-as-code/" aria-label="GRC-as-Code case study">
-        <img src="/assets/shots/grc-as-code.jpg" alt="GRC readiness report showing 112 controls and a 36 percent weighted score" width="1600" height="1000" loading="lazy">
-      </a>
-      <div class="more-info">
-        <div class="project-top">
-          <span class="project-index">04</span>
-          <span class="project-date">Dec 2026</span>
-          <span class="status-tag tag-lab">Lab</span>
-        </div>
-        <h3>GRC-as-Code — compliance readiness from YAML</h3>
-        <p>112 controls across ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0, 36 cross-framework mappings, 9 read-only connectors and 57 check functions that write dated HTML gap reports with snapshot diffs.
-          <span class="limit-inline">Limit: readiness and gap assessment only — offline fixture evidence, not an audit or certification.</span>
-        </p>
-        <div class="project-links">
-          <a class="text-link" href="/work/grc-as-code/">Case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-          <a class="text-link muted" href="https://github.com/0xHarshdeep/grc-as-code" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="more-row" data-pid="5">
-      <a class="more-thumb" href="/work/helpdesk-triage/" aria-label="Helpdesk AI Triage case study">
-        <img src="/assets/shots/helpdesk-triage.jpg" alt="Helpdesk operations monthly report showing SLA compliance and ticket volume by category" width="1600" height="1000" loading="lazy">
-      </a>
-      <div class="more-info">
-        <div class="project-top">
-          <span class="project-index">05</span>
-          <span class="project-date">Dec 2026</span>
-          <span class="status-tag tag-lab">Lab</span>
-        </div>
-        <h3>Helpdesk AI Triage &amp; SLA Analytics Bot</h3>
-        <p>FastAPI intake with dedupe and reopen detection, a rules-first classifier over 12 categories and 4 priorities, BM25 KB suggestions, SLA due times with breach risk, and a monthly analytics dashboard.
-          <span class="limit-inline">Limit: synthetic tickets, rules-only run — no live LLM or Ollama was used.</span>
-        </p>
-        <div class="project-links">
-          <a class="text-link" href="/work/helpdesk-triage/">Case study <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-          <a class="text-link muted" href="https://github.com/0xHarshdeep/helpdesk-ai-triage-sla-bot" target="_blank" rel="noopener">Source on GitHub <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </article>
-  </div>
+<figure class="Plate-module__fncsWa__plate Chart-module__ZNgyHW__plate" aria-labelledby="cap-portrait">
+<div class="Plate-module__fncsWa__in">
+<div style="margin-top:.4rem">
+<div class="PlateView-module__wO3Pfq__opens">
+<span class="Press-module__DZssAa__press">
+<img alt="An editorial plate for Harshdeep Singh: detection engineering and cloud security, Phagwara, Punjab." loading="eager" width="934" height="811" decoding="async" src="/assets/plate-harshdeep.svg"/>
+</span>
+</div>
+</div>
+<figcaption id="cap-portrait" class="Chart-module__ZNgyHW__cap">
+<b>Plate III.</b> Harshdeep Singh, Phagwara, Punjab.
+</figcaption>
+</div>
+</figure>
+</div>
+<div class="Entry-module__IISk4a__row">
+<section class="Entry-module__IISk4a__entry" id="entry-packages" data-entry="packages" aria-labelledby="h-packages">
+<h2 id="h-packages" class="Entry-module__IISk4a__hw2">Pricing &amp; packages</h2>
+<dl class="Senses-module__F_sOMq__senses">
+<div class="Senses-module__F_sOMq__sense">
+<dt><span class="Senses-module__F_sOMq__sn">1.</span> Review session</dt>
+<dd class="Senses-module__F_sOMq__gloss">from <span class="Senses-module__F_sOMq__price">$49</span> · about a week</dd>
+<dd>A written scope for what to build, with a fixed price for each phase. The fee comes off the first phase.</dd>
+</div>
+<div class="Senses-module__F_sOMq__sense">
+<dt><span class="Senses-module__F_sOMq__sn">2.</span> Detection pack</dt>
+<dd class="Senses-module__F_sOMq__gloss">from <span class="Senses-module__F_sOMq__price">$149</span> · 1–2 weeks</dd>
+<dd>Sigma rules with positive and negative fixtures, converted to Splunk SPL, Sentinel KQL and Elastic EQL, with a coverage note.</dd>
+</div>
+<div class="Senses-module__F_sOMq__sense">
+<dt><span class="Senses-module__F_sOMq__sn">3.</span> Ongoing help</dt>
+<dd class="Senses-module__F_sOMq__gloss">from <span class="Senses-module__F_sOMq__price">$149</span>/month</dd>
+<dd>Ongoing work on a site or tool I built or scoped. Pause or cancel any month.</dd>
+</div>
+<div class="Senses-module__F_sOMq__sense">
+<dt><span class="Senses-module__F_sOMq__sn">4.</span> Website</dt>
+<dd class="Senses-module__F_sOMq__gloss">from <span class="Senses-module__F_sOMq__price">$99</span> · 1–2 weeks</dd>
+<dd>A small static portfolio or business site on custom HTML and CSS. Price agreed on the intro call.</dd>
+</div>
+</dl>
+<a class="ArrowLink-module__W-qu5W__inline" href="/pricing">What each package includes<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<p class="Entry-module__IISk4a__alt"><a class="ArrowLink-module__W-qu5W__inline" href="/process">How an engagement runs, week by week<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></p>
+<p class="Entry-module__IISk4a__legal">Scope, delivery and price are confirmed in writing before work starts. Prices are in USD.</p>
 </section>
+<figure class="Plate-module__fncsWa__plate Chart-module__ZNgyHW__plate" aria-labelledby="cap-packages">
+<div class="Plate-module__fncsWa__in">
+<div class="PlateView-module__wO3Pfq__opens">
+<div class="Chart-module__ZNgyHW__chart Chart-module__ZNgyHW__column">
+<svg class="Chart-module__ZNgyHW__svg Chart-module__ZNgyHW__wide" viewBox="0 0 480 304" role="img" aria-labelledby="cap-packages">
+<defs>
+<pattern id="_S_1_w-ultra" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect class="Chart-module__ZNgyHW__ultra" width="2.4" height="6"></rect>
+</pattern>
+<pattern id="_S_1_w-emerald" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect class="Chart-module__ZNgyHW__emerald" width="2.4" height="6"></rect>
+</pattern>
+<pattern id="_S_1_w-verm" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect class="Chart-module__ZNgyHW__verm" width="2.4" height="6"></rect>
+</pattern>
+</defs>
+<g class="Chart-module__ZNgyHW__grid">
+<line x1="144" y1="20" x2="144" y2="250"></line>
+<line x1="166" y1="20" x2="166" y2="250"></line>
+<line x1="254" y1="20" x2="254" y2="250"></line>
+<line x1="320" y1="20" x2="320" y2="250"></line>
+<line x1="386" y1="20" x2="386" y2="250"></line>
+<line x1="430" y1="20" x2="430" y2="250"></line>
+</g>
+<line class="Chart-module__ZNgyHW__axis" x1="144" y1="250" x2="430" y2="250"></line>
+<g class="Chart-module__ZNgyHW__ticks" style="font-size:calc(13px + var(--grow, 0px))">
+<g><text x="144" y="272">0</text></g><g><text x="166" y="272">1</text></g><g><text x="254" y="272">5</text></g><g><text x="430" y="272">13</text></g>
+</g>
+<text class="Chart-module__ZNgyHW__axisLabel" x="144" y="294" style="font-size:calc(13px + var(--grow, 0px))">weeks from the first session</text>
+<text class="Chart-module__ZNgyHW__rowLabel" x="0" y="64" style="font-size:calc(15px + var(--grow, 0px))">Review session</text>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__ultra" x="144" y="48" width="22" height="26"></rect>
+<text class="Chart-module__ZNgyHW__rowValue" x="174" y="66" style="font-size:calc(14px + var(--grow, 0px))">from $49 · about a week</text>
+<text class="Chart-module__ZNgyHW__rowLabel" x="0" y="134" style="font-size:calc(15px + var(--grow, 0px))">Detection pack</text>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__emerald" x="166" y="118" width="44" height="26"></rect>
+<text class="Chart-module__ZNgyHW__rowValue" x="218" y="136" style="font-size:calc(14px + var(--grow, 0px))">from $149 · 1–2 wks</text>
+<text class="Chart-module__ZNgyHW__rowLabel" x="0" y="214" style="font-size:calc(15px + var(--grow, 0px))">Ongoing help</text>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__chrome" x="214" y="198" width="44" height="26"></rect>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__chrome" x="284" y="198" width="44" height="26"></rect>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__chrome" x="354" y="198" width="44" height="26"></rect>
+<text class="Chart-module__ZNgyHW__rowValue" x="214" y="242" style="font-size:calc(14px + var(--grow, 0px))">from $149/mo</text>
+</svg>
+<svg class="Chart-module__ZNgyHW__svg Chart-module__ZNgyHW__narrow" viewBox="0 0 320 316" role="img" aria-labelledby="cap-packages">
+<defs>
+<pattern id="_S_1_n-ultra" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect class="Chart-module__ZNgyHW__ultra" width="2.4" height="6"></rect>
+</pattern>
+<pattern id="_S_1_n-emerald" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect class="Chart-module__ZNgyHW__emerald" width="2.4" height="6"></rect>
+</pattern>
+<pattern id="_S_1_n-verm" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect class="Chart-module__ZNgyHW__verm" width="2.4" height="6"></rect>
+</pattern>
+</defs>
+<g class="Chart-module__ZNgyHW__grid">
+<line x1="0" y1="14" x2="0" y2="244"></line>
+<line x1="22" y1="14" x2="22" y2="244"></line>
+<line x1="110" y1="14" x2="110" y2="244"></line>
+<line x1="176" y1="14" x2="176" y2="244"></line>
+<line x1="242" y1="14" x2="242" y2="244"></line>
+<line x1="286" y1="14" x2="286" y2="244"></line>
+</g>
+<line class="Chart-module__ZNgyHW__axis" x1="0" y1="244" x2="286" y2="244"></line>
+<g class="Chart-module__ZNgyHW__ticks" style="font-size:calc(15px + var(--grow, 0px))">
+<g><text x="0" y="266">0</text></g><g><text x="22" y="266">1</text></g><g><text x="110" y="266">5</text></g><g><text x="286" y="266">13</text></g>
+</g>
+<text class="Chart-module__ZNgyHW__axisLabel" x="0" y="296" style="font-size:calc(15px + var(--grow, 0px))">weeks from the first session</text>
+<text class="Chart-module__ZNgyHW__rowLabel" x="0" y="22" style="font-size:calc(15px + var(--grow, 0px))">Review session</text>
+<text class="Chart-module__ZNgyHW__rowValue" x="150" y="22" style="font-size:calc(15px + var(--grow, 0px))">from $49 · about a week</text>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__ultra" x="0" y="32" width="22" height="24"></rect>
+<text class="Chart-module__ZNgyHW__rowLabel" x="0" y="104" style="font-size:calc(15px + var(--grow, 0px))">Detection pack</text>
+<text class="Chart-module__ZNgyHW__rowValue" x="150" y="104" style="font-size:calc(15px + var(--grow, 0px))">from $149 · 1–2 wks</text>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__emerald" x="22" y="114" width="44" height="24"></rect>
+<text class="Chart-module__ZNgyHW__rowLabel" x="0" y="186" style="font-size:calc(15px + var(--grow, 0px))">Ongoing help</text>
+<text class="Chart-module__ZNgyHW__rowValue" x="150" y="186" style="font-size:calc(15px + var(--grow, 0px))">from $149/mo</text>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__chrome" x="66" y="196" width="46" height="24"></rect>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__chrome" x="128" y="196" width="46" height="24"></rect>
+<rect class="Chart-module__ZNgyHW__bar Chart-module__ZNgyHW__chrome" x="190" y="196" width="46" height="24"></rect>
+</svg>
+</div>
+</div>
+<figcaption id="cap-packages" class="Chart-module__ZNgyHW__cap">
+<b>Plate IV.</b> A Review session takes about a week; a Detection pack runs one to two weeks. Ongoing help follows monthly and can pause any month. A Website starts without a Review session.
+</figcaption>
+</div>
+</figure>
+</div>
+<div class="Entry-module__IISk4a__row Entry-module__IISk4a__rowLast">
+<section class="Entry-module__IISk4a__entry" id="entry-contact" data-entry="contact" aria-labelledby="h-contact">
+<h2 id="h-contact" class="Entry-module__IISk4a__hw2">Contact</h2>
 
-<!-- ABOUT -->
-<section class="section section-tint" id="about">
-  <div class="wrap">
-    <header class="sec-head">
-      <span class="sec-num">02</span>
-      <h2>About</h2>
-    </header>
-    <div class="about-grid">
-      <div class="about-copy reveal">
-        <p class="about-lead">I work where <em>detection engineering</em> meets clear reporting: Sigma rule libraries, cloud threat labs, runtime guards, compliance mappings and the dashboards operators actually use.</p>
-        <p>Final-year B.Tech Computer Science &amp; Engineering student at Lovely Professional University (CGPA 7.8, graduating May 2027). I build detection engineering, cloud security, LLM runtime guards and GRC — and write evaluations that state their limits.</p>
-        <p>The Amroha Police Cybersecurity Internship (APCSIP-25, Jun–Jul 2025) was a 30+ session training programme selected from 4,000+ applicants: evidence handling, chain of custody, OSINT, phishing and ransomware case studies. Not a production incident-response role.</p>
-        <div class="record">
-          <div class="record-row"><span class="mono-label">Education</span><p><strong>B.Tech CSE</strong>, Lovely Professional University · 2023–2027 · CGPA 7.8</p></div>
-          <div class="record-row"><span class="mono-label">Certifications</span><p>Google Cybersecurity Professional Certificate (Jun 2026) · CompTIA Security+ (in progress) · Cisco Cyber Threat Management (Sep 2026) · <a href="/assets/certificates/nptel-privacy-security-online-social-media.pdf">NPTEL Privacy &amp; Security in Online Social Media</a>, IIT Kharagpur (Apr 2025) · <a href="/assets/certificates/rising-tech-pro-ethical-hacking.pdf">Ethical Hacking</a>, Rising Tech Pro (Mar 2024) · <a href="/assets/certificates/cse-pathshala-dsa-python.pdf">Data Structures and Algorithm using Python</a>, CSE Pathshala (Aug 2025) · <a href="/certificates/">All hosted certificates →</a></p></div>
-          <div class="record-row"><span class="mono-label">Achievements</span><p>Runner-Up, Trinetra 20-Hour Hackathon, LPU (Feb 2025) · Participant, <a href="/assets/certificates/rcsctf24-participation.pdf">Republic of Cyber Sentinels CTF (RCSCTF-24)</a> (Mar 2024)</p></div>
-        </div>
-      </div>
-      <div class="ledger-wrap reveal" style="--d: 90ms">
-        <span class="mono-label">Toolkit · used in the work above</span>
-        <div class="ledger">
-          <div class="ledger-row">
-            <div class="ledger-key">
-              <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg></span>
-              <h3>Detection &amp; Engineering</h3>
-            </div>
-            <p>Sigma, sigma-cli / pySigma, Splunk SPL, Sentinel KQL, Elastic EQL, AWS CloudTrail, MITRE ATT&amp;CK, Atomic Red Team, IAM privilege-escalation analysis, log analysis, alert triage</p>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-key">
-              <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-pipeline"/></svg></span>
-              <h3>Security &amp; DevSecOps</h3>
-            </div>
-            <p>Terraform, Docker Compose, GitHub Actions, pytest, CI/CD gates, FastAPI, BM25, OpenTelemetry, hash-chained audit logs, egress proxy, container hardening, prompt-injection defense</p>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-key">
-              <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-forensics"/></svg></span>
-              <h3>GRC &amp; Frameworks</h3>
-            </div>
-            <p>ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023, NIST CSF 2.0, NIST SP 800-61r2, MITRE ATT&amp;CK, OWASP Top 10</p>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-key">
-              <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg></span>
-              <h3>Languages &amp; Foundations</h3>
-            </div>
-            <p>Python, Bash, YAML, JSON, Jinja2, PowerShell (basic), Linux, Windows, networking (TCP/IP, DNS, HTTP)</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="ClosingContact-module__4OeNJq__closing">
+<a class="ArrowLink-module__W-qu5W__btn ArrowLink-module__W-qu5W__btnLg" href="/contact">Tell me what you’re building<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a>
+<div>
+<p class="Entry-module__IISk4a__alt">Or write to <a class="ArrowLink-module__W-qu5W__inline" href="mailto:harshdeep@harshdeep.me">harshdeep@harshdeep.me</a></p>
+<p class="Entry-module__IISk4a__alt">Or find me on <a class="ArrowLink-module__W-qu5W__inline" href="https://github.com/0xHarshdeep" target="_blank" rel="noopener noreferrer">GitHub<svg class="Arrow-module__J08O-q__mk" viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0L8 5L0 10Z"></path></svg></a></p>
+</div>
+</div>
 </section>
-
-<!-- RESUMES -->
-<section class="section wrap" id="resumes">
-  <header class="sec-head">
-    <span class="sec-num">03</span>
-    <h2>Resumes</h2>
-    <p class="sec-note">One record, seven role-tuned PDFs. Start with the three security versions; the rest sit under Other roles.</p>
-  </header>
-  <div class="resume-grid">
-    <a class="resume-card reveal" href="/assets/resumes/harshdeep-singh-soc-security.pdf" download>
-      <span class="resume-tag">SOC / Security Operations</span>
-      <h3>Security Operations</h3>
-      <p>Sigma detection-as-code, 252 Splunk SPL / Sentinel KQL / Elastic EQL queries, 20 CloudTrail rules and NIST 800-61 response for SOC analyst and security-operations internships.</p>
-      <span class="resume-dl">Download PDF <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></span>
-    </a>
-    <a class="resume-card reveal" style="--d: 70ms" href="/assets/resumes/harshdeep-singh-dfir-ir.pdf" download>
-      <span class="resume-tag">DFIR / Incident Response</span>
-      <h3>Digital Forensics &amp; Response</h3>
-      <p>Sigma rule authoring, 252 SIEM queries, hash-chained audit logs, 56 tests, GRC mapping and NIST SP 800-61r2 incident response for DFIR and threat-detection roles.</p>
-      <span class="resume-dl">Download PDF <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></span>
-    </a>
-    <a class="resume-card reveal" style="--d: 140ms" href="/assets/resumes/harshdeep-singh-devsecops-appsec.pdf" download>
-      <span class="resume-tag">DevSecOps / AppSec</span>
-      <h3>DevSecOps &amp; AppSec</h3>
-      <p>CI/CD gates, Terraform, container hardening, egress proxy, prompt-injection defense, 56 tests and fail-closed guards for security-engineering internships.</p>
-      <span class="resume-dl">Download PDF <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-download"/></svg></span>
-    </a>
-  </div>
-
-  <details class="other-roles">
-    <summary><span>Other roles</span><span class="mono-label">4 resumes</span></summary>
-    <div class="other-grid">
-      <a class="other-row" href="/assets/resumes/harshdeep-singh-network-noc.pdf" download>
-        <b>Network / NOC</b>
-        <span>TCP/IP, DNS, HTTP, CloudTrail logging, IAM privilege-escalation analysis, Linux and Windows telemetry</span>
-        <em>PDF ↓</em>
-      </a>
-      <a class="other-row" href="/assets/resumes/harshdeep-singh-it-appsupport.pdf" download>
-        <b>IT &amp; Application Support</b>
-        <span>Log analysis, alert triage, 84 rule fixtures, CI-backed tests, runbooks and setup guides</span>
-        <em>PDF ↓</em>
-      </a>
-      <a class="other-row" href="/assets/resumes/harshdeep-singh-customer-success.pdf" download>
-        <b>Customer Success</b>
-        <span>Helpdesk SLA analytics, BM25 KB suggestions, documentation and reporting</span>
-        <em>PDF ↓</em>
-      </a>
-      <a class="other-row" href="/assets/resumes/harshdeep-singh-operations-ba.pdf" download>
-        <b>Operations &amp; Business Analysis</b>
-        <span>GRC-as-code gap reports, ISO 27001 / SOC 2 / DPDP / NIST CSF mappings, snapshot diffs and process docs</span>
-        <em>PDF ↓</em>
-      </a>
-    </div>
-  </details>
-</section>
-
-
-<!-- FAQ -->
-<section class="section section-tint" id="faq">
-  <div class="wrap">
-    <header class="sec-head">
-      <span class="sec-num">04</span>
-      <h2>Direct <em>answers.</em></h2>
-      <p class="sec-note">Short, checkable answers about the work, the tools and the way the numbers were measured. Standards and primary sources are linked for reference.</p>
-    </header>
-    <div class="faq-grid">
-      <div class="faq-item">
-        <h3>What does Harshdeep Singh build?</h3>
-        <p>Detection engineering, cloud security and security-automation projects: a Sigma detection-as-code library with CI gates, an AWS CloudTrail detection lab with an IAM privilege-escalation analyzer, a runtime guard for LLM agents, GRC-as-code compliance checks and a helpdesk triage bot.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What is detection-as-code?</h3>
-        <p>Detection-as-code treats detection rules as versioned source code: Sigma YAML rules, positive and negative test fixtures, automatic conversion to Splunk SPL, Microsoft Sentinel KQL and Elastic EQL, and CI gates that fail when validation, conversion, coverage or tests break.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does Harshdeep Singh have SOC or cloud security experience?</h3>
-        <p>Through five self-directed, fixture-tested security projects and a 30+ session Amroha Police cybersecurity training programme (APCSIP-25, Jun–Jul 2025). This is project and training experience, not prior production SOC employment.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Which security tools does Harshdeep Singh use?</h3>
-        <p>Sigma, sigma-cli / pySigma, Splunk SPL, Sentinel KQL, Elastic EQL, AWS CloudTrail, MITRE ATT&amp;CK, Atomic Red Team, Terraform, Docker Compose, GitHub Actions, pytest, FastAPI, BM25 and Python — with ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0 for the GRC work.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Is Harshdeep Singh open to internships and entry-level roles?</h3>
-        <p>Yes — SOC analyst, detection engineering and cloud security internships and entry-level roles. The fastest contact is harshdeep@harshdeep.me; he is based in Phagwara, Punjab, India and replies within a day.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Where did Harshdeep Singh study?</h3>
-        <p>Lovely Professional University, Phagwara, Punjab — B.Tech Computer Science &amp; Engineering, 2023–2027 (CGPA 7.8). He also holds the Google Cybersecurity Professional Certificate and Cisco Cyber Threat Management, and is working toward CompTIA Security+.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Are the project numbers verified against live systems?</h3>
-        <p>No. Every number on this site is measured offline from each repository against fixtures or synthetic data; no live SIEM, AWS account or LLM was used for the reported results. Each project states its limit.</p>
-      </div>
-    </div>
-    <p class="sec-note">More detail in the <a href="/about/">about page</a>, the five <a href="#work">case studies</a> and the <a href="/blog/">writing section</a>. Standards and primary sources: <a href="https://github.com/SigmaHQ/sigma-specification" target="_blank" rel="noopener">Sigma rule specification</a>, <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a>, <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>, <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST Cybersecurity Framework 2.0</a>, <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html" target="_blank" rel="noopener">AWS CloudTrail User Guide</a>, <a href="https://www.meity.gov.in/data-protection-framework" target="_blank" rel="noopener">India DPDP Act 2023</a>.</p>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="contact-panel reveal">
-      <div class="contact-copy">
-        <span class="sec-num">05</span>
-        <h2>Hiring for a role<br><em>on this list?</em></h2>
-        <p>Open to SOC, detection engineering and cloud security internships and entry-level roles. Email is fastest — I reply within a day.</p>
-      </div>
-      <div class="contact-side">
-        <div class="contact-actions">
-          <a class="contact-mail" href="mailto:harshdeep@harshdeep.me">harshdeep@harshdeep.me</a>
-          <button class="btn-dark" id="copyEmail" type="button" data-email="harshdeep@harshdeep.me">
-            <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-copy"/></svg><span>Copy email</span>
-          </button>
-        </div>
-        <div class="contact-links">
-          <a href="https://linkedin.com/in/harshdeep00" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/0xHarshdeep" target="_blank" rel="noopener">GitHub ↗</a>
-          <span>Phagwara, Punjab, India</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
+</div>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>© <span id="year">2026</span> Harshdeep Singh · <a href="/about/">About</a> · Static HTML, CSS and JS. No trackers.</p>
-    <a href="#top">Back to top <svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-up"/></svg></a>
-  </div>
+</div>
+<footer class="Foot-module__zEI0dW__foot">
+<p>© 2026 Harshdeep Singh · Phagwara, Punjab</p>
+<p>Phagwara, Punjab, India · UTC+5:30</p>
+<p class="Foot-module__zEI0dW__links">
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/blog/">Writing</a>
+<a href="/certificates/">Certificates</a>
+</p>
 </footer>
-
-<script src="/script.js"></script>
 </body>
 </html>

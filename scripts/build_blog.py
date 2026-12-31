@@ -517,14 +517,20 @@ WORK_PAGES = (
     "grc-as-code",
     "helpdesk-triage",
 )
-SITE_REVISED = "2026-12-30"
+SITE_REVISED = "2026-12-31"
 
 
 def render_sitemap(posts: list[dict]) -> str:
     latest_post = max((p["date_iso"] for p in posts), default=SITE_REVISED)
     urls = [
         (f"{SITE_URL}/", SITE_REVISED),
+        (f"{SITE_URL}/work/", SITE_REVISED),
+        (f"{SITE_URL}/pricing/", SITE_REVISED),
+        (f"{SITE_URL}/process/", SITE_REVISED),
         (f"{SITE_URL}/about/", SITE_REVISED),
+        (f"{SITE_URL}/contact/", SITE_REVISED),
+        (f"{SITE_URL}/privacy/", SITE_REVISED),
+        (f"{SITE_URL}/terms/", SITE_REVISED),
         (f"{SITE_URL}/certificates/", SITE_REVISED),
         (f"{SITE_URL}/blog/", latest_post),
     ]
